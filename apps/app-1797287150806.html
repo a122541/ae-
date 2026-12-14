@@ -1,0 +1,2534 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>עורך מסמכי Word בדפדפן (RTL)</title>
+  <style>
+    /* ==========================================================================
+       1. Reset & Base Variables (100% Standalone CSS - Zero External Dependencies)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-app: #eef2f6;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-hover: #f1f5f9;
+      --border-color: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #059669;
+      --success-hover: #047857;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-paper: 0 10px 30px rgba(15, 23, 42, 0.12), 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Hebrew", sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    svg, .icon {
+      width: 16px;
+      height: 16px;
+      min-width: 16px;
+      min-height: 16px;
+      max-width: 24px;
+      max-height: 24px;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       2. Top Header Bar
+       ========================================================================== */
+    .app-header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+      flex-shrink: 0;
+    }
+
+    .doc-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .doc-title-input {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 2px 8px;
+      min-width: 180px;
+      max-width: 280px;
+      transition: all 0.15s ease;
+    }
+
+    .doc-title-input:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-light);
+    }
+
+    .doc-title-input:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ==========================================================================
+       3. Buttons & Form Controls
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn:hover { background-color: var(--bg-hover); border-color: #94a3b8; }
+    .btn.active { background-color: var(--primary-soft); border-color: var(--primary); color: var(--primary-hover); }
+    .btn-primary { background-color: var(--primary); border-color: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background-color: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-success { background-color: var(--success); border-color: var(--success); color: #ffffff; box-shadow: 0 1px 3px rgba(5, 150, 105, 0.25); }
+    .btn-success:hover { background-color: var(--success-hover); border-color: var(--success-hover); }
+    .btn-ghost { border-color: transparent; background-color: transparent; color: var(--text-secondary); padding: 6px 8px; }
+    .btn-ghost:hover { background-color: var(--bg-hover); color: var(--text-main); }
+    .btn-sm { padding: 4px 8px; font-size: 12px; }
+
+    /* ==========================================================================
+       4. Formatting Toolbar
+       ========================================================================== */
+    .toolbar {
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      padding: 6px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      position: sticky;
+      top: 57px;
+      z-index: 35;
+    }
+
+    .toolbar-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 4px;
+      border-left: 1px solid var(--border-light);
+    }
+
+    .toolbar-group:last-child { border-left: none; }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 7px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .tool-btn:hover { background-color: #e2e8f0; }
+    .tool-btn.active { background-color: #dbeafe; color: var(--primary-hover); border-color: #93c5fd; }
+
+    .tool-select {
+      height: 30px;
+      padding: 0 6px;
+      font-size: 12.5px;
+      color: var(--text-main);
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .tool-select:focus { outline: none; border-color: var(--primary); }
+
+    .color-picker-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 30px;
+      padding: 0 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .color-picker-wrap:hover { background-color: #e2e8f0; }
+    .color-picker-wrap input[type="color"] { width: 18px; height: 18px; border: none; padding: 0; background: transparent; cursor: pointer; }
+
+    /* ==========================================================================
+       5. Advanced Find & Replace Bar
+       ========================================================================== */
+    .find-replace-bar {
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      z-index: 30;
+    }
+
+    .fr-field {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 3px 8px;
+    }
+
+    .fr-field input[type="text"] { border: none; background: transparent; font-size: 13px; color: var(--text-main); width: 160px; }
+    .fr-field input[type="text"]:focus { outline: none; }
+    .fr-counter { font-size: 12px; color: var(--text-muted); min-width: 52px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .fr-checkbox { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-secondary); cursor: pointer; user-select: none; }
+
+    /* ==========================================================================
+       6. Editor Shell: Navigation Pane + Main Workspace + Ruler + A4 Sheet
+       ========================================================================== */
+    .editor-shell {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+    }
+
+    .nav-pane {
+      width: 260px;
+      background-color: var(--bg-surface);
+      border-left: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+      z-index: 25;
+    }
+
+    .nav-pane-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text-main);
+      background-color: var(--bg-subtle);
+    }
+
+    .nav-pane-actions { padding: 8px 12px; border-bottom: 1px solid var(--border-light); display: flex; gap: 6px; }
+    .nav-pane-list { flex: 1; overflow-y: auto; padding: 10px 8px; display: flex; flex-direction: column; gap: 3px; }
+    .nav-empty-state { font-size: 12.5px; color: var(--text-muted); text-align: center; padding: 24px 12px; line-height: 1.6; }
+
+    .nav-item {
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      font-size: 13px;
+      color: var(--text-main);
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .nav-item:hover { background-color: var(--primary-soft); color: var(--primary-hover); }
+    .nav-item.level-1 { font-weight: 700; padding-right: 10px; }
+    .nav-item.level-2 { font-weight: 500; padding-right: 24px; font-size: 12.5px; color: var(--text-secondary); }
+    .nav-item.level-3 { font-weight: 400; padding-right: 38px; font-size: 12px; color: var(--text-muted); }
+
+    .workspace {
+      flex: 1;
+      padding: 16px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .drop-banner {
+      width: 100%;
+      max-width: 210mm;
+      margin-bottom: 12px;
+      padding: 9px 16px;
+      background-color: rgba(255, 255, 255, 0.85);
+      border: 1.5px dashed #94a3b8;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .drop-banner:hover, .drop-banner.drag-over {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+      color: var(--primary-hover);
+    }
+
+    .paper-zoom-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      transform-origin: top center;
+      transition: transform 0.12s ease-out;
+    }
+
+    /* Top Document Ruler */
+    .document-ruler {
+      width: 100%;
+      max-width: 210mm;
+      height: 26px;
+      background-color: #ffffff;
+      border: 1px solid var(--border-color);
+      border-bottom: none;
+      border-radius: 4px 4px 0 0;
+      position: relative;
+      user-select: none;
+      box-shadow: var(--shadow-sm);
+      overflow: visible;
+    }
+
+    .ruler-margin-shade { position: absolute; top: 0; bottom: 0; background-color: #e2e8f0; pointer-events: none; }
+    .ruler-margin-shade.right { right: 0; width: 83px; }
+    .ruler-margin-shade.left { left: 0; width: 83px; }
+
+    .ruler-ticks {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 8px 2px;
+      pointer-events: none;
+      font-size: 9.5px;
+      color: #64748b;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ruler-handle { position: absolute; width: 14px; height: 14px; z-index: 10; cursor: ew-resize; display: flex; align-items: center; justify-content: center; }
+    .ruler-handle.margin-right { bottom: 0; right: 83px; transform: translateX(50%); }
+    .ruler-handle.margin-left { bottom: 0; left: 83px; transform: translateX(-50%); }
+    .ruler-handle.first-indent { top: 1px; right: 83px; transform: translateX(50%); }
+
+    .ruler-triangle-up { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 9px solid #2563eb; }
+    .ruler-triangle-down { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 9px solid #059669; }
+
+    .paper-sheet {
+      width: 100%;
+      max-width: 210mm;
+      min-height: 297mm;
+      background-color: #ffffff;
+      color: #111827;
+      box-shadow: var(--shadow-paper);
+      border-radius: 0 0 3px 3px;
+      padding: 20mm 83px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .paper-sheet.drag-over-paper {
+      outline: 3px dashed var(--primary);
+      outline-offset: -6px;
+    }
+
+    /* Focus Mode */
+    body.focus-mode { background-color: #e2e8f0; }
+    body.focus-mode .app-header,
+    body.focus-mode .toolbar,
+    body.focus-mode .find-replace-bar,
+    body.focus-mode .drop-banner,
+    body.focus-mode .status-bar,
+    body.focus-mode .nav-pane { display: none !important; }
+    body.focus-mode .workspace { padding: 36px 16px 60px; }
+
+    .exit-focus-fab {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 120;
+      background-color: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+      display: none;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(6px);
+    }
+
+    body.focus-mode .exit-focus-fab { display: inline-flex; }
+
+    .page-header-zone { border-bottom: 1px dashed #cbd5e1; padding-bottom: 8px; margin-bottom: 18px; font-size: 12px; color: #64748b; display: flex; justify-content: space-between; align-items: center; }
+    .page-footer-zone { border-top: 1px dashed #cbd5e1; padding-top: 8px; margin-top: 24px; font-size: 12px; color: #64748b; display: flex; justify-content: space-between; align-items: center; }
+
+    /* Editable Document Content Area */
+    .document-body {
+      flex: 1;
+      outline: none;
+      font-size: 16px;
+      line-height: 1.7;
+      color: #111827 !important;
+      background-color: #ffffff !important;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .document-body.format-painter-active { cursor: cell !important; }
+    .document-body:empty::before { content: attr(data-placeholder); color: #94a3b8; pointer-events: none; display: block; }
+
+    .document-body h1 { font-size: 26px; font-weight: 800; margin: 16px 0 8px; color: #0f172a; line-height: 1.3; }
+    .document-body h2 { font-size: 21px; font-weight: 700; margin: 14px 0 6px; color: #1e293b; line-height: 1.35; }
+    .document-body h3 { font-size: 18px; font-weight: 700; margin: 12px 0 5px; color: #334155; line-height: 1.4; }
+    .document-body p { margin: 0 0 10px; }
+    .document-body ul, .document-body ol { margin: 8px 0 12px; padding-inline-start: 26px; }
+    .document-body li { margin-bottom: 4px; }
+
+    /* Automatic Table of Contents */
+    .toc-block {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-right: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin: 0 0 20px 0;
+      user-select: none;
+      clear: both;
+    }
+
+    .toc-header-row { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 10px; }
+    .toc-title { font-size: 17px; font-weight: 800; color: #0f172a; }
+    .toc-actions { display: flex; gap: 6px; }
+    .toc-mini-btn { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 2px 8px; font-size: 11.5px; font-weight: 600; color: #334155; cursor: pointer; }
+    .toc-mini-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-hover); }
+    .toc-list { list-style: none !important; padding: 0 !important; margin: 0 !important; display: flex; flex-direction: column; gap: 5px; }
+    .toc-entry { display: flex; align-items: baseline; gap: 8px; font-size: 14px; color: #1e293b; cursor: pointer; text-decoration: none; padding: 2px 4px; border-radius: 4px; }
+    .toc-entry:hover { background-color: #eff6ff; color: var(--primary); }
+    .toc-entry.lvl-1 { font-weight: 700; }
+    .toc-entry.lvl-2 { padding-right: 20px; font-weight: 500; }
+    .toc-entry.lvl-3 { padding-right: 40px; font-size: 13px; color: #475569; }
+    .toc-dots { flex: 1; border-bottom: 1px dotted #94a3b8; margin: 0 4px; }
+
+    /* Tables */
+    .document-body table { width: 100%; border-collapse: collapse; margin: 14px 0; clear: both; }
+    .document-body th, .document-body td { border: 1px solid #94a3b8; padding: 8px 10px; text-align: inherit; vertical-align: top; position: relative; }
+    .document-body th { background-color: #f1f5f9; font-weight: 700; }
+    .document-body td.active-cell, .document-body th.active-cell { outline: 2px solid var(--primary); outline-offset: -2px; }
+
+    /* Images, Wrapping, Borders & Captions */
+    .document-body img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+      margin: 8px 0;
+      cursor: pointer;
+      transition: box-shadow 0.15s ease, border 0.15s ease;
+    }
+
+    .document-body img.selected-img {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .document-body img.img-framed {
+      border: 2px solid #cbd5e1;
+      padding: 4px;
+      background-color: #ffffff;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+    }
+
+    .document-body img.wrap-right {
+      float: right;
+      margin: 4px 0 12px 18px;
+      clear: right;
+    }
+
+    .document-body img.wrap-left {
+      float: left;
+      margin: 4px 18px 12px 0;
+      clear: left;
+    }
+
+    .image-figure-box {
+      display: table;
+      margin: 12px auto;
+      text-align: center;
+      max-width: 100%;
+    }
+
+    .image-figure-box.wrap-right {
+      float: right;
+      margin: 4px 0 12px 18px;
+    }
+
+    .image-figure-box.wrap-left {
+      float: left;
+      margin: 4px 18px 12px 0;
+    }
+
+    .image-figure-box img {
+      margin: 0 !important;
+      float: none !important;
+    }
+
+    .image-caption-text {
+      display: block;
+      margin-top: 6px;
+      font-size: 13px;
+      font-style: italic;
+      color: #475569;
+      text-align: center;
+      outline: none;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .image-caption-text:focus {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    .document-body a { color: #2563eb; text-decoration: underline; }
+
+    /* Search Highlighting */
+    mark.search-hit { background-color: #fef08a; color: #111827; border-radius: 2px; padding: 0 1px; }
+    mark.search-hit.current-hit { background-color: #f97316; color: #ffffff; outline: 2px solid #ea580c; }
+
+    /* Floating Toolbars */
+    .floating-context-bar {
+      position: fixed;
+      z-index: 80;
+      background-color: #1e293b;
+      color: #ffffff;
+      padding: 5px 8px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      max-width: 96vw;
+      animation: fadeIn 0.14s ease-out;
+    }
+
+    .floating-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #f8fafc;
+      padding: 4px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .floating-btn:hover { background-color: #334155; border-color: #475569; }
+    .floating-btn.active { background-color: #2563eb; border-color: #60a5fa; color: #ffffff; }
+    .floating-btn.danger:hover { background-color: #991b1b; border-color: #dc2626; }
+    .floating-sep { width: 1px; height: 18px; background-color: #475569; margin: 0 2px; }
+
+    .cell-color-picker { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 4px; cursor: pointer; }
+    .cell-color-picker:hover { background-color: #334155; }
+    .cell-color-picker input[type="color"] { width: 16px; height: 16px; border: none; padding: 0; background: transparent; cursor: pointer; }
+
+    /* Image Resize Handles Overlay */
+    .image-resizer-box { position: fixed; z-index: 75; border: 2px solid var(--primary); pointer-events: none; }
+    .resize-handle { position: absolute; width: 12px; height: 12px; background-color: #ffffff; border: 2px solid var(--primary); border-radius: 50%; pointer-events: auto; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); }
+    .resize-handle.nw { top: -6px; left: -6px; cursor: nwse-resize; }
+    .resize-handle.ne { top: -6px; right: -6px; cursor: nesw-resize; }
+    .resize-handle.sw { bottom: -6px; left: -6px; cursor: nesw-resize; }
+    .resize-handle.se { bottom: -6px; right: -6px; cursor: nwse-resize; }
+
+    /* Visual Page Break Styling */
+    .page-break-marker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 24px 0;
+      border-top: 2px dashed #94a3b8;
+      position: relative;
+      user-select: none;
+      page-break-after: always;
+      break-after: page;
+      clear: both;
+    }
+
+    .page-break-badge { background-color: #f1f5f9; color: #475569; font-size: 11px; font-weight: 600; padding: 2px 12px; border-radius: 999px; border: 1px solid #cbd5e1; margin-top: -11px; display: inline-flex; align-items: center; gap: 6px; }
+    .page-break-del { cursor: pointer; color: #ef4444; font-weight: bold; }
+
+    .document-body[data-force-clean="true"] * {
+      color: #111827 !important;
+      background-color: transparent !important;
+      font-family: inherit !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    /* Footnotes Styling */
+    .footnote-ref { color: #1d4ed8; font-weight: 700; cursor: pointer; padding: 0 2px; border-radius: 3px; user-select: none; }
+    .footnotes-container { margin-top: 32px; padding-top: 12px; border-top: 1.5px solid #94a3b8; font-size: 13px; color: #334155; clear: both; }
+    .footnote-item { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; line-height: 1.5; }
+    .footnote-backlink { color: #1d4ed8; font-weight: 700; cursor: pointer; flex-shrink: 0; text-decoration: none; }
+    .footnote-text { flex: 1; outline: none; border-bottom: 1px dashed transparent; padding: 0 4px; }
+
+    /* ==========================================================================
+       7. Bottom Status Bar & Zoom Slider
+       ========================================================================== */
+    .status-bar {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      padding: 6px 16px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 40;
+    }
+
+    .status-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .sep { color: var(--border-color); }
+
+    .zoom-controls { display: inline-flex; align-items: center; gap: 6px; background-color: var(--bg-subtle); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border-light); }
+    .zoom-btn { background: transparent; border: none; color: var(--text-main); font-weight: 700; font-size: 14px; width: 20px; height: 20px; border-radius: 50%; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .zoom-btn:hover { background-color: #e2e8f0; }
+    .zoom-slider { width: 90px; height: 4px; accent-color: var(--primary); cursor: pointer; }
+    .zoom-label { min-width: 38px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; color: var(--text-main); }
+
+    /* ==========================================================================
+       8. Modals (Including Image Crop & Adjustments Studio)
+       ========================================================================== */
+    .modal-backdrop { position: fixed; inset: 0; background-color: rgba(15, 23, 42, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-card { background-color: #ffffff; border-radius: var(--radius-lg); width: 100%; max-width: 560px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25); overflow: hidden; display: flex; flex-direction: column; max-height: 90vh; }
+    .modal-header { padding: 14px 18px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; }
+    .modal-title { font-size: 16px; font-weight: 700; color: var(--text-main); }
+    .modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .modal-footer { padding: 12px 18px; border-top: 1px solid var(--border-light); background-color: var(--bg-subtle); display: flex; justify-content: flex-end; gap: 8px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-label { font-size: 13px; font-weight: 600; color: var(--text-main); }
+    .form-input, .form-select { width: 100%; padding: 8px 10px; font-size: 13.5px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit; color: var(--text-main); }
+
+    .crop-preview-stage {
+      background-color: #0f172a;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      max-height: 300px;
+      overflow: hidden;
+    }
+
+    .crop-preview-stage canvas {
+      max-width: 100%;
+      max-height: 270px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 4px;
+    }
+
+    .slider-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 44px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .symbols-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+    .symbol-btn { height: 38px; font-size: 18px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-subtle); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.12s ease; }
+    .symbol-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); transform: scale(1.06); }
+
+    .template-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .template-card { border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 12px; text-align: right; background-color: var(--bg-subtle); cursor: pointer; transition: all 0.15s ease; }
+    .template-card:hover { border-color: var(--primary); background-color: var(--primary-soft); }
+    .template-card-title { font-weight: 700; font-size: 14px; color: var(--text-main); margin-bottom: 4px; }
+    .template-card-desc { font-size: 12px; color: var(--text-secondary); }
+
+    .toast-container { position: fixed; bottom: 42px; left: 16px; z-index: 200; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast { background-color: #1e293b; color: #ffffff; padding: 10px 14px; border-radius: var(--radius-md); font-size: 13px; font-weight: 500; box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 8px; max-width: 380px; animation: fadeIn 0.18s ease-out; }
+    .toast.success { background-color: #065f46; border-right: 4px solid #34d399; }
+    .toast.warning { background-color: #92400e; border-right: 4px solid #fbbf24; }
+    .toast.error   { background-color: #991b1b; border-right: 4px solid #f87171; }
+    .toast.info    { background-color: #1e3a8a; border-right: 4px solid #60a5fa; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .nav-pane { position: fixed; top: 57px; bottom: 34px; right: 0; z-index: 60; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; }
+      .no-print { display: none !important; }
+      .workspace { padding: 0 !important; }
+      .paper-zoom-wrapper { transform: none !important; margin-bottom: 0 !important; }
+      .paper-sheet { box-shadow: none !important; max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; }
+      .page-break-marker { border: none !important; margin: 0 !important; height: 0 !important; }
+      .page-break-badge, .toc-actions { display: none !important; }
+      .document-body td.active-cell, .document-body th.active-cell, .document-body img.selected-img { outline: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Exit Button for Focus Mode -->
+  <button type="button" id="exitFocusFab" class="exit-focus-fab no-print" title="יציאה ממצב ריכוז (Esc)">
+    <span>✕ יציאה ממצב ריכוז (Esc)</span>
+  </button>
+
+  <!-- Top Header Bar -->
+  <header class="app-header no-print">
+    <div class="brand-area">
+      <div class="brand-logo" title="עורך Word מקומי">W</div>
+      <div class="doc-title-group">
+        <input type="text" id="docTitleInput" class="doc-title-input" value="מסמך ללא שם" aria-label="שם המסמך">
+        <div style="font-size: 11.5px; color: var(--text-muted); padding-right: 8px;">
+          עורך מסמכי Word (.docx) מלא — כולל הטמעת תמונות אמיתית ב-DOCX, הדבקה מ-Ctrl+V וחיתוך
+        </div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <input type="file" id="imageInput" accept="image/png,image/jpeg,image/gif,image/webp" class="hidden">
+
+      <button type="button" id="toggleNavPaneBtn" class="btn" title="הצג/הסתר חלונית מתאר (Navigation Pane)">
+        <span>☰ חלונית מתאר</span>
+      </button>
+      <button type="button" id="focusModeBtn" class="btn" title="מצב ריכוז ומסך מלא לכתיבה נקייה">
+        <span>⛶ מצב ריכוז</span>
+      </button>
+      <button type="button" id="newDocBtn" class="btn">מסמך חדש</button>
+      <button type="button" id="templatesBtn" class="btn">תבניות מסמכים</button>
+      <button type="button" id="saveOriginalBtn" class="btn btn-success">שמור קובץ Word</button>
+      <button type="button" id="exportDocxBtn" class="btn btn-primary">הורד DOCX</button>
+      <button type="button" id="printBtn" class="btn btn-ghost" title="הדפסה או שמירה כ-PDF">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Formatting Toolbar -->
+  <nav class="toolbar no-print" aria-label="סרגל עיצוב">
+    <div class="toolbar-group">
+      <button type="button" class="tool-btn" data-cmd="undo" title="בטל (Ctrl+Z)">↶</button>
+      <button type="button" class="tool-btn" data-cmd="redo" title="בצע שוב (Ctrl+Y)">↷</button>
+      <button type="button" id="formatPainterBtn" class="tool-btn" title="מברשת עיצוב">
+        <span>🖌️ מברשת עיצוב</span>
+      </button>
+    </div>
+
+    <div class="toolbar-group">
+      <select id="headingSelect" class="tool-select" title="סגנון פסקה / כותרת">
+        <option value="P">טקסט רגיל</option>
+        <option value="H1">כותרת 1</option>
+        <option value="H2">כותרת 2</option>
+        <option value="H3">כותרת 3</option>
+      </select>
+
+      <select id="fontFamilySelect" class="tool-select" title="סוג גופן">
+        <option value="Arial">Arial</option>
+        <option value="David">David</option>
+        <option value="Rubik">Rubik</option>
+        <option value="Heebo">Heebo</option>
+        <option value="Assistant">Assistant</option>
+        <option value="Times New Roman">Times New Roman</option>
+        <option value="Courier New">Courier New</option>
+      </select>
+
+      <select id="fontSizeSelect" class="tool-select" title="גודל גופן">
+        <option value="2">קטן (13px)</option>
+        <option value="3" selected>רגיל (16px)</option>
+        <option value="4">בינוני (18px)</option>
+        <option value="5">גדול (24px)</option>
+        <option value="6">ענק (32px)</option>
+      </select>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" class="tool-btn" data-cmd="bold" title="מודגש (Ctrl+B)"><strong>B</strong></button>
+      <button type="button" class="tool-btn" data-cmd="italic" title="נטוי (Ctrl+I)"><em>I</em></button>
+      <button type="button" class="tool-btn" data-cmd="underline" title="קו תחתון (Ctrl+U)"><u>U</u></button>
+      <button type="button" class="tool-btn" data-cmd="strikeThrough" title="קו חוצה"><s>S</s></button>
+    </div>
+
+    <div class="toolbar-group">
+      <label class="color-picker-wrap" title="צבע טקסט">
+        <span style="border-bottom: 2px solid #dc2626;">A</span>
+        <input type="color" id="foreColorInput" value="#111827">
+      </label>
+      <label class="color-picker-wrap" title="צבע הדגשה (מרקר)">
+        <span style="background: #fef08a; padding: 0 3px; border-radius: 2px;">ab</span>
+        <input type="color" id="hiliteColorInput" value="#fef08a">
+      </label>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" class="tool-btn" data-cmd="justifyRight" title="יישור לימין">ימין</button>
+      <button type="button" class="tool-btn" data-cmd="justifyCenter" title="יישור למרכז">מרכז</button>
+      <button type="button" class="tool-btn" data-cmd="justifyLeft" title="יישור לשמאל">שמאל</button>
+      <button type="button" class="tool-btn" data-cmd="justifyFull" title="יישור מלא">מלא</button>
+      <button type="button" class="tool-btn" data-cmd="indent" title="הגדל הזחה">⇥</button>
+      <button type="button" class="tool-btn" data-cmd="outdent" title="הקטן הזחה">⇤</button>
+
+      <select id="lineSpacingSelect" class="tool-select" title="מרווח בין שורות">
+        <option value="">מרווח שורות</option>
+        <option value="1.0">שורות: 1.0</option>
+        <option value="1.15">שורות: 1.15</option>
+        <option value="1.5">שורות: 1.5</option>
+        <option value="2.0">שורות: 2.0</option>
+      </select>
+
+      <select id="paraSpacingSelect" class="tool-select" title="מרווח לפני/אחרי פסקה">
+        <option value="">מרווח פסקה</option>
+        <option value="0">ללא מרווח (0px)</option>
+        <option value="6">קטן (6px)</option>
+        <option value="12">רגיל (12px)</option>
+        <option value="20">גדול (20px)</option>
+      </select>
+
+      <button type="button" id="dirRtlBtn" class="tool-btn" title="כיוון מימין לשמאל">RTL</button>
+      <button type="button" id="dirLtrBtn" class="tool-btn" title="כיוון משמאל לימין">LTR</button>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" class="tool-btn" data-cmd="insertUnorderedList" title="רשימת תבליטים">• רשימה</button>
+      <button type="button" class="tool-btn" data-cmd="insertOrderedList" title="רשימה ממוספרת">1. רשימה</button>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="insertTocBtn" class="tool-btn" title="הוסף תוכן עניינים אוטומטי בראש המסמך">📑 תוכן עניינים</button>
+      <button type="button" id="insertTableBtn" class="tool-btn" title="הוספת טבלה">טבלה</button>
+      <button type="button" id="insertImageBtn" class="tool-btn" title="הוספת תמונה מהמחשב (או הדבק Ctrl+V)">🖼️ תמונה</button>
+      <button type="button" id="insertLinkBtn" class="tool-btn" title="הוספת קישור">קישור</button>
+      <button type="button" id="insertSymbolBtn" class="tool-btn" title="תווים מיוחדים וסימנים">Ω סימנים</button>
+      <button type="button" id="insertPageBreakBtn" class="tool-btn" title="מעבר עמוד">📄 מעבר עמוד</button>
+    </div>
+
+    <div class="toolbar-group">
+      <button type="button" id="insertFootnoteBtn" class="tool-btn" title="הערת שוליים">[1] הערת שוליים</button>
+      <button type="button" id="headerFooterBtn" class="tool-btn" title="כותרת עליונה ותחתונה">כותרת ומספור</button>
+      <button type="button" id="toggleFindBtn" class="tool-btn" title="חיפוש והחלפה מתקדם (Ctrl+F)">🔍 חיפוש והחלפה</button>
+      <button type="button" id="cleanFormatBtn" class="tool-btn" title="הסרת עיצוב חוסם">נקה עיצוב</button>
+    </div>
+  </nav>
+
+  <!-- Floating Table Toolbar -->
+  <div id="tableFloatingBar" class="floating-context-bar hidden no-print" role="toolbar" aria-label="כלי עריכת טבלה">
+    <button type="button" class="floating-btn" data-tbl-action="addRowAbove">+ שורה מעל</button>
+    <button type="button" class="floating-btn" data-tbl-action="addRowBelow">+ שורה מתחת</button>
+    <button type="button" class="floating-btn" data-tbl-action="addColRight">+ עמודה מימין</button>
+    <button type="button" class="floating-btn" data-tbl-action="addColLeft">+ עמודה משמאל</button>
+    <div class="floating-sep"></div>
+    <button type="button" class="floating-btn" data-tbl-action="mergeRight">מזג תאים</button>
+    <label class="cell-color-picker" title="צבע רקע לתא">
+      <span>רקע תא:</span>
+      <input type="color" id="cellBgColorInput" value="#fef08a">
+    </label>
+    <div class="floating-sep"></div>
+    <button type="button" class="floating-btn danger" data-tbl-action="delRow">מחק שורה</button>
+    <button type="button" class="floating-btn danger" data-tbl-action="delCol">מחק עמודה</button>
+    <button type="button" class="floating-btn danger" data-tbl-action="delTable">✕</button>
+  </div>
+
+  <!-- Enhanced Floating Image Toolbar (Alignment, Text Wrapping, Crop/Filters, Rotate, Border, Caption) -->
+  <div id="imageFloatingBar" class="floating-context-bar hidden no-print" role="toolbar" aria-label="כלי עריכת תמונה">
+    <button type="button" class="floating-btn" data-img-wrap="block" title="תמונה בשורה נפרדת">בשורה נפרדת</button>
+    <button type="button" class="floating-btn" data-img-wrap="right" title="גלישת טקסט סביב התמונה מימין">גלישה מימין</button>
+    <button type="button" class="floating-btn" data-img-wrap="left" title="גלישת טקסט סביב התמונה משמאל">גלישה משמאל</button>
+    <div class="floating-sep"></div>
+    <button type="button" class="floating-btn" data-img-size="30%">30%</button>
+    <button type="button" class="floating-btn" data-img-size="50%">50%</button>
+    <button type="button" class="floating-btn" data-img-size="100%">100%</button>
+    <div class="floating-sep"></div>
+    <button type="button" class="floating-btn" id="rotateImgBtn" title="סובב תמונה ב-90 מעלות">↻ סובב 90°</button>
+    <button type="button" class="floating-btn" id="cropFilterImgBtn" title="חיתוך, בהירות וניגודיות">✂️ חיתוך ופילטרים</button>
+    <button type="button" class="floating-btn" id="toggleImgBorderBtn" title="מסגרת וצל לתמונה">🖼️ מסגרת</button>
+    <button type="button" class="floating-btn" id="addImgCaptionBtn" title="הוסף כיתוב ממוספר מתחת לתמונה">+ כיתוב (איור)</button>
+    <div class="floating-sep"></div>
+    <button type="button" class="floating-btn danger" id="deleteSelectedImgBtn" title="מחק תמונה">✕</button>
+  </div>
+
+  <div id="imageResizerBox" class="image-resizer-box hidden no-print">
+    <div class="resize-handle nw" data-handle="nw"></div>
+    <div class="resize-handle ne" data-handle="ne"></div>
+    <div class="resize-handle sw" data-handle="sw"></div>
+    <div class="resize-handle se" data-handle="se"></div>
+  </div>
+
+  <!-- Advanced Find & Replace Bar -->
+  <section id="findReplaceBar" class="find-replace-bar hidden no-print" aria-label="חיפוש והחלפה מתקדם">
+    <div class="fr-field">
+      <span style="font-size: 12px; color: var(--text-muted);">חפש:</span>
+      <input type="text" id="findInput" placeholder="הקלד טקסט לחיפוש...">
+      <span id="findCounter" class="fr-counter">0 / 0</span>
+    </div>
+    <button type="button" id="findPrevBtn" class="btn btn-sm" title="התוצאה הקודמת">הקודם ↑</button>
+    <button type="button" id="findNextBtn" class="btn btn-sm" title="התוצאה הבאה">הבא ↓</button>
+    <div class="fr-field">
+      <span style="font-size: 12px; color: var(--text-muted);">החלף ב:</span>
+      <input type="text" id="replaceInput" placeholder="טקסט חלופי...">
+    </div>
+    <button type="button" id="replaceOneBtn" class="btn btn-sm" title="החלף את המופע המסומן כעת">החלף</button>
+    <button type="button" id="replaceAllBtn" class="btn btn-sm btn-primary" title="החלף את כל המופעים במסמך">החלף הכל</button>
+    <label class="fr-checkbox">
+      <input type="checkbox" id="matchCaseCheckbox">
+      <span>התאם רישיות</span>
+    </label>
+    <button type="button" id="closeFindBtn" class="btn btn-ghost btn-sm" title="סגור חיפוש">✕</button>
+  </section>
+
+  <!-- Editor Shell: Navigation Pane + Main Document Workspace -->
+  <div class="editor-shell">
+    <!-- Navigation Pane Sidebar -->
+    <aside id="navigationPane" class="nav-pane hidden no-print" aria-label="חלונית מתאר">
+      <div class="nav-pane-header">
+        <span>ניווט ומבנה המסמך</span>
+        <button type="button" id="closeNavPaneBtn" class="btn btn-ghost btn-sm" title="סגור חלונית מתאר">✕</button>
+      </div>
+      <div class="nav-pane-actions">
+        <button type="button" id="navInsertTocBtn" class="btn btn-sm btn-primary" style="width: 100%;">
+          + הוסף תוכן עניינים למסמך
+        </button>
+      </div>
+      <div id="navPaneList" class="nav-pane-list">
+        <div class="nav-empty-state">
+          הוסף כותרות (כותרת 1, 2, 3) למסמך כדי לראות כאן את מבנה הפרקים ולנווט ביניהם במהירות.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Document Workspace -->
+    <main class="workspace" id="workspace">
+      <div id="dropZone" class="drop-banner no-print">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span>טיפ: אפשר להדביק צילומי מסך ישירות לדף עם <strong>Ctrl+V</strong> או לגרור תמונות לכאן</span>
+        </div>
+        <span style="font-size: 12px; color: var(--primary); font-weight: 600;">הוסף תמונה מהמחשב ←</span>
+      </div>
+
+      <div class="paper-zoom-wrapper" id="paperZoomWrapper">
+        <!-- Top Interactive Document Ruler -->
+        <div id="documentRuler" class="document-ruler no-print" title="סרגל מדידה: גרור את המשולשים הכחולים לשינוי שולי הדף, ואת המשולש הירוק להזחת שורה ראשונה">
+          <div id="rulerRightShade" class="ruler-margin-shade right"></div>
+          <div id="rulerLeftShade" class="ruler-margin-shade left"></div>
+          <div id="rulerTicks" class="ruler-ticks"></div>
+
+          <div id="handleMarginRight" class="ruler-handle margin-right" title="גרור לשינוי שוליים ימניים">
+            <div class="ruler-triangle-up"></div>
+          </div>
+          <div id="handleFirstIndent" class="ruler-handle first-indent" title="גרור להזחת שורה ראשונה של הפסקה">
+            <div class="ruler-triangle-down"></div>
+          </div>
+          <div id="handleMarginLeft" class="ruler-handle margin-left" title="גרור לשינוי שוליים שמאליים">
+            <div class="ruler-triangle-up"></div>
+          </div>
+        </div>
+
+        <!-- Realistic A4 Paper Sheet -->
+        <article class="paper-sheet" id="paperSheet">
+          <div id="pageHeaderPreview" class="page-header-zone hidden">
+            <span id="headerTextDisplay"></span>
+            <span id="headerPageNumDisplay"></span>
+          </div>
+
+          <div id="editor" class="document-body" contenteditable="true" dir="rtl" data-placeholder="התחל להקליד כאן... הדבק תמונות ישירות עם Ctrl+V, לחץ על תמונה לחיתוך, סיבוב, גלישת טקסט או כיתוב — וכל התמונות יוטמעו אוטומטית בתוך קובץ ה-DOCX שתוריד."></div>
+
+          <div id="footnotesSection" class="footnotes-container hidden">
+            <div style="font-size: 11.5px; font-weight: 700; color: #64748b; margin-bottom: 6px;">הערות שוליים</div>
+            <div id="footnotesList"></div>
+          </div>
+
+          <div id="pageFooterPreview" class="page-footer-zone hidden">
+            <span id="footerTextDisplay"></span>
+            <span id="footerPageNumDisplay"></span>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <!-- Bottom Status Bar with Zoom Slider -->
+  <footer class="status-bar no-print">
+    <div class="status-group">
+      <span>מילים: <strong id="wordCount">0</strong></span>
+      <span class="sep">|</span>
+      <span>תווים: <strong id="charCount">0</strong></span>
+      <span class="sep">|</span>
+      <span>עמודים משוערים: <strong id="pageCount">1</strong></span>
+      <span class="sep">|</span>
+      <span id="marginsInfoLabel">שוליים: ימין 2.2 ס"מ | שמאל 2.2 ס"מ</span>
+      <span class="sep">|</span>
+      <span id="saveStateLabel">מוכן לעריכה</span>
+    </div>
+
+    <div class="status-group">
+      <div class="zoom-controls" title="זום תצוגת עמוד (75% - 150%)">
+        <button type="button" id="zoomOutBtn" class="zoom-btn" title="הקטן תצוגה">−</button>
+        <input type="range" id="zoomSlider" class="zoom-slider" min="75" max="150" step="5" value="100" aria-label="זום עמוד">
+        <button type="button" id="zoomInBtn" class="zoom-btn" title="הגדל תצוגה">+</button>
+        <span id="zoomPercentLabel" class="zoom-label" title="לחץ לאיפוס ל-100%">100%</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div id="modalBackdrop" class="modal-backdrop hidden no-print">
+    <!-- Image Crop & Filters Studio Modal -->
+    <div id="imageEditorModal" class="modal-card hidden">
+      <div class="modal-header">
+        <h2 class="modal-title">עריכת תמונה — חיתוך, בהירות וניגודיות</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="crop-preview-stage">
+          <canvas id="imageEditCanvas"></canvas>
+        </div>
+
+        <div class="slider-row">
+          <label for="cropTopRange">חיתוך מלמעלה:</label>
+          <input type="range" id="cropTopRange" min="0" max="40" value="0">
+          <span id="cropTopVal">0%</span>
+        </div>
+        <div class="slider-row">
+          <label for="cropBottomRange">חיתוך מלמטה:</label>
+          <input type="range" id="cropBottomRange" min="0" max="40" value="0">
+          <span id="cropBottomVal">0%</span>
+        </div>
+        <div class="slider-row">
+          <label for="cropLeftRange">חיתוך משמאל:</label>
+          <input type="range" id="cropLeftRange" min="0" max="40" value="0">
+          <span id="cropLeftVal">0%</span>
+        </div>
+        <div class="slider-row">
+          <label for="cropRightRange">חיתוך מימין:</label>
+          <input type="range" id="cropRightRange" min="0" max="40" value="0">
+          <span id="cropRightVal">0%</span>
+        </div>
+        <hr style="border: none; border-top: 1px solid var(--border-light);">
+        <div class="slider-row">
+          <label for="brightnessRange">בהירות:</label>
+          <input type="range" id="brightnessRange" min="50" max="150" value="100">
+          <span id="brightnessVal">100%</span>
+        </div>
+        <div class="slider-row">
+          <label for="contrastRange">ניגודיות:</label>
+          <input type="range" id="contrastRange" min="50" max="150" value="100">
+          <span id="contrastVal">100%</span>
+        </div>
+        <label class="fr-checkbox">
+          <input type="checkbox" id="grayscaleCheckbox">
+          <span>המר לשחור-לבן (Grayscale)</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="resetImageEditBtn" class="btn">איפוס</button>
+        <button type="button" class="btn" data-close-modal>ביטול</button>
+        <button type="button" id="applyImageEditBtn" class="btn btn-primary">החל שינויים על התמונה</button>
+      </div>
+    </div>
+
+    <!-- Special Characters Modal -->
+    <div id="symbolsModal" class="modal-card hidden">
+      <div class="modal-header">
+        <h2 class="modal-title">תווים מיוחדים וסימנים</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal>✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 12.5px; color: var(--text-secondary);">לחץ על סימן להוספה מיידית במיקום הסמן במסמך:</p>
+        <div id="symbolsGrid" class="symbols-grid"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal>סגור</button>
+      </div>
+    </div>
+
+    <!-- Templates Modal -->
+    <div id="templatesModal" class="modal-card hidden">
+      <div class="modal-header">
+        <h2 class="modal-title">בחירת תבנית מסמך בעברית</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="template-grid">
+          <button type="button" class="template-card" data-template="letter">
+            <div class="template-card-title">מכתב רשמי</div>
+            <div class="template-card-desc">תבנית למכתב עסקי או רשמי עם תאריך, נמען וחתימה.</div>
+          </button>
+          <button type="button" class="template-card" data-template="protocol">
+            <div class="template-card-title">פרוטוקול ישיבה</div>
+            <div class="template-card-desc">סיכום פגישה מסודר עם משתתפים והחלטות.</div>
+          </button>
+          <button type="button" class="template-card" data-template="agreement">
+            <div class="template-card-title">הסכם / חוזה</div>
+            <div class="template-card-desc">מבנה משפטי בסיסי להסכם בין שני צדדים.</div>
+          </button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal>ביטול</button>
+      </div>
+    </div>
+
+    <!-- Insert Table Modal -->
+    <div id="tableModal" class="modal-card hidden">
+      <div class="modal-header">
+        <h2 class="modal-title">הוספת טבלה חדשה</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="tableRowsInput">מספר שורות:</label>
+          <input type="number" id="tableRowsInput" class="form-input" value="3" min="1" max="30">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tableColsInput">מספר עמודות:</label>
+          <input type="number" id="tableColsInput" class="form-input" value="3" min="1" max="15">
+        </div>
+        <label class="fr-checkbox">
+          <input type="checkbox" id="tableHeaderCheckbox" checked>
+          <span>כלול שורת כותרת מודגשת</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal>ביטול</button>
+        <button type="button" id="confirmInsertTableBtn" class="btn btn-primary">הוסף טבלה</button>
+      </div>
+    </div>
+
+    <!-- Header & Footer Modal -->
+    <div id="headerFooterModal" class="modal-card hidden">
+      <div class="modal-header">
+        <h2 class="modal-title">כותרת עליונה, כותרת תחתונה ומספור עמודים</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-close-modal>✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="headerTextInput">טקסט כותרת עליונה (Header):</label>
+          <input type="text" id="headerTextInput" class="form-input" placeholder="לדוגמה: שם החברה / כותרת המסמך">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="footerTextInput">טקסט כותרת תחתונה (Footer):</label>
+          <input type="text" id="footerTextInput" class="form-input" placeholder="לדוגמה: סודי - לשימוש פנימי בלבד">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pageNumberPosSelect">מיקום מספור עמודים:</label>
+          <select id="pageNumberPosSelect" class="form-select">
+            <option value="none">ללא מספור עמודים</option>
+            <option value="footer" selected>בכותרת התחתונה (עמוד 1 מתוך X)</option>
+            <option value="header">בכותרת העליונה (עמוד 1 מתוך X)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-close-modal>ביטול</button>
+        <button type="button" id="saveHeaderFooterBtn" class="btn btn-primary">החל הגדרות</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container no-print"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const state = {
+        isDirty: false,
+        savedRange: null,
+        headerText: '',
+        footerText: '',
+        pageNumPosition: 'none',
+        footnotes: [],
+        formatPainterStyles: null,
+        activeCell: null,
+        selectedImg: null,
+        zoomLevel: 100,
+        isFocusMode: false,
+        marginRightPx: 83,
+        marginLeftPx: 83,
+        firstLineIndentPx: 0,
+        searchHits: [],
+        currentHitIndex: -1,
+        sourceEditImageObj: null
+      };
+
+      const editor = document.getElementById('editor');
+      const paperSheet = document.getElementById('paperSheet');
+      const workspace = document.getElementById('workspace');
+      const docTitleInput = document.getElementById('docTitleInput');
+      const imageInput = document.getElementById('imageInput');
+      const modalBackdrop = document.getElementById('modalBackdrop');
+
+      const tableFloatingBar = document.getElementById('tableFloatingBar');
+      const imageFloatingBar = document.getElementById('imageFloatingBar');
+      const imageResizerBox = document.getElementById('imageResizerBox');
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        toast.className = 'toast ' + type;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 220);
+        }, 3200);
+      }
+
+      function markDirty(dirty = true) {
+        state.isDirty = dirty;
+        document.getElementById('saveStateLabel').textContent = dirty ? 'שינויים שטרם נשמרו' : 'המסמך מעודכן';
+        updateStats();
+        refreshNavigationPane();
+        renumberFigureCaptions();
+      }
+
+      function updateStats() {
+        const text = (editor.innerText || '').trim();
+        const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+        const chars = text.length;
+        const manualBreaks = editor.querySelectorAll('.page-break-marker').length;
+        const estimatedPages = Math.max(1, manualBreaks + Math.ceil(chars / 1800));
+
+        document.getElementById('wordCount').textContent = words.toLocaleString('he-IL');
+        document.getElementById('charCount').textContent = chars.toLocaleString('he-IL');
+        document.getElementById('pageCount').textContent = estimatedPages.toLocaleString('he-IL');
+      }
+
+      // ========================================================================
+      // 1. Complete Image Suite: Paste (Ctrl+V), Drag & Drop, Wrapping, Rotate, Crop, Filters & Captions
+      // ========================================================================
+      function insertImageDataUrl(dataUrl, altText = 'תמונה') {
+        restoreSelection();
+        const html = `<img src="${dataUrl}" alt="${escapeHtml(altText)}" style="width: 55%; display: block; margin-right: auto; margin-left: auto;"><p dir="rtl"><br></p>`;
+        execCmd('insertHTML', html);
+        showToast('התמונה נוספה למסמך ותיכלל בייצוא ה-DOCX', 'success');
+      }
+
+      function handleImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => insertImageDataUrl(ev.target.result, file.name);
+        reader.readAsDataURL(file);
+      }
+
+      // Paste Screenshot / Image directly from Clipboard (Ctrl+V)
+      editor.addEventListener('paste', (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].type.indexOf('image') !== -1) {
+            e.preventDefault();
+            const file = items[i].getAsFile();
+            saveSelection();
+            handleImageFile(file);
+            return;
+          }
+        }
+      });
+
+      // Drag & Drop Image Files directly onto Paper or Banner
+      const dropZone = document.getElementById('dropZone');
+      dropZone.addEventListener('click', () => { saveSelection(); imageInput.click(); });
+
+      [dropZone, paperSheet].forEach(zone => {
+        zone.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          zone.classList.add(zone === paperSheet ? 'drag-over-paper' : 'drag-over');
+        });
+        zone.addEventListener('dragleave', () => {
+          zone.classList.remove('drag-over-paper', 'drag-over');
+        });
+        zone.addEventListener('drop', (e) => {
+          e.preventDefault();
+          zone.classList.remove('drag-over-paper', 'drag-over');
+          const files = e.dataTransfer && e.dataTransfer.files;
+          if (files && files.length > 0 && files[0].type.startsWith('image/')) {
+            saveSelection();
+            handleImageFile(files[0]);
+          }
+        });
+      });
+
+      document.getElementById('insertImageBtn').addEventListener('click', () => { saveSelection(); imageInput.click(); });
+      imageInput.addEventListener('change', (e) => {
+        if (e.target.files[0]) handleImageFile(e.target.files[0]);
+        imageInput.value = '';
+      });
+
+      // Image Selection & Floating Overlay
+      function clearSelectedImage() {
+        if (state.selectedImg) {
+          state.selectedImg.classList.remove('selected-img');
+          state.selectedImg = null;
+        }
+        imageResizerBox.classList.add('hidden');
+        imageFloatingBar.classList.add('hidden');
+      }
+
+      function updateImageOverlay() {
+        const img = state.selectedImg;
+        if (!img || !document.body.contains(img)) { clearSelectedImage(); return; }
+        const rect = img.getBoundingClientRect();
+        imageResizerBox.classList.remove('hidden');
+        imageResizerBox.style.left = rect.left + 'px';
+        imageResizerBox.style.top = rect.top + 'px';
+        imageResizerBox.style.width = rect.width + 'px';
+        imageResizerBox.style.height = rect.height + 'px';
+
+        imageFloatingBar.classList.remove('hidden');
+        const barWidth = imageFloatingBar.offsetWidth || 540;
+        const left = Math.max(12, Math.min(window.innerWidth - barWidth - 12, rect.left + (rect.width - barWidth) / 2));
+        const top = Math.max(12, rect.top - 46);
+        imageFloatingBar.style.left = left + 'px';
+        imageFloatingBar.style.top = top + 'px';
+
+        document.getElementById('toggleImgBorderBtn').classList.toggle('active', img.classList.contains('img-framed'));
+      }
+
+      function selectImage(img) {
+        clearActiveCell();
+        if (state.selectedImg && state.selectedImg !== img) state.selectedImg.classList.remove('selected-img');
+        state.selectedImg = img;
+        img.classList.add('selected-img');
+        updateImageOverlay();
+      }
+
+      // Corner Drag Resizing
+      let isResizingImg = false;
+      let resizeStartX = 0;
+      let resizeStartWidth = 0;
+      let resizeHandleType = 'se';
+
+      imageResizerBox.addEventListener('mousedown', (e) => {
+        const handle = e.target.closest('.resize-handle');
+        if (!handle || !state.selectedImg) return;
+        e.preventDefault();
+        e.stopPropagation();
+        isResizingImg = true;
+        resizeHandleType = handle.getAttribute('data-handle');
+        resizeStartX = e.clientX;
+        resizeStartWidth = state.selectedImg.getBoundingClientRect().width / (state.zoomLevel / 100);
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isResizingImg || !state.selectedImg) return;
+        const scale = state.zoomLevel / 100;
+        const dx = (e.clientX - resizeStartX) / scale;
+        const delta = (resizeHandleType === 'ne' || resizeHandleType === 'se') ? dx : -dx;
+        const maxWidth = editor.clientWidth - 10;
+        const newWidth = Math.max(40, Math.min(maxWidth, resizeStartWidth + delta));
+        state.selectedImg.style.width = Math.round(newWidth) + 'px';
+        state.selectedImg.style.height = 'auto';
+        const fig = state.selectedImg.closest('.image-figure-box');
+        if (fig) fig.style.width = Math.round(newWidth) + 'px';
+        updateImageOverlay();
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isResizingImg) { isResizingImg = false; markDirty(true); }
+      });
+
+      // Text Wrapping (Block / Float Right / Float Left) & Presets
+      imageFloatingBar.addEventListener('click', (e) => {
+        if (!state.selectedImg) return;
+        const wrapBtn = e.target.closest('[data-img-wrap]');
+        const sizeBtn = e.target.closest('[data-img-size]');
+
+        if (wrapBtn) {
+          const mode = wrapBtn.getAttribute('data-img-wrap');
+          const fig = state.selectedImg.closest('.image-figure-box');
+          const target = fig || state.selectedImg;
+
+          target.classList.remove('wrap-right', 'wrap-left');
+          if (mode === 'right') {
+            target.classList.add('wrap-right');
+            target.style.display = fig ? 'table' : 'inline-block';
+            target.style.marginRight = '';
+            target.style.marginLeft = '';
+          } else if (mode === 'left') {
+            target.classList.add('wrap-left');
+            target.style.display = fig ? 'table' : 'inline-block';
+            target.style.marginRight = '';
+            target.style.marginLeft = '';
+          } else {
+            target.style.display = fig ? 'table' : 'block';
+            target.style.marginRight = 'auto';
+            target.style.marginLeft = 'auto';
+          }
+          updateImageOverlay();
+          markDirty(true);
+        } else if (sizeBtn) {
+          const pct = sizeBtn.getAttribute('data-img-size');
+          const fig = state.selectedImg.closest('.image-figure-box');
+          if (fig) {
+            fig.style.width = pct;
+            state.selectedImg.style.width = '100%';
+          } else {
+            state.selectedImg.style.width = pct;
+          }
+          state.selectedImg.style.height = 'auto';
+          updateImageOverlay();
+          markDirty(true);
+        }
+      });
+
+      // Rotate Image 90° (Canvas-backed so DOCX export keeps rotation)
+      document.getElementById('rotateImgBtn').addEventListener('click', () => {
+        if (!state.selectedImg) return;
+        const img = state.selectedImg;
+        const tempImg = new Image();
+        tempImg.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = tempImg.naturalHeight;
+          canvas.height = tempImg.naturalWidth;
+          const ctx = canvas.getContext('2d');
+          ctx.translate(canvas.width / 2, canvas.height / 2);
+          ctx.rotate(Math.PI / 2);
+          ctx.drawImage(tempImg, -tempImg.naturalWidth / 2, -tempImg.naturalHeight / 2);
+          img.src = canvas.toDataURL('image/png');
+          setTimeout(updateImageOverlay, 30);
+          markDirty(true);
+        };
+        tempImg.src = img.src;
+      });
+
+      // Toggle Framed Border & Shadow
+      document.getElementById('toggleImgBorderBtn').addEventListener('click', () => {
+        if (!state.selectedImg) return;
+        state.selectedImg.classList.toggle('img-framed');
+        updateImageOverlay();
+        markDirty(true);
+      });
+
+      // Add / Renumber Automatic Figure Caption
+      function renumberFigureCaptions() {
+        const captions = editor.querySelectorAll('.image-caption-text');
+        captions.forEach((cap, idx) => {
+          const num = idx + 1;
+          const raw = cap.innerText.replace(/^איור\s+\d+:\s*/, '').trim();
+          cap.setAttribute('data-fig-num', num);
+          if (!cap.matches(':focus')) {
+            cap.innerText = `איור ${num}: ${raw || 'תיאור התמונה'}`;
+          }
+        });
+      }
+
+      document.getElementById('addImgCaptionBtn').addEventListener('click', () => {
+        if (!state.selectedImg) return;
+        const img = state.selectedImg;
+        if (img.closest('.image-figure-box')) {
+          const cap = img.closest('.image-figure-box').querySelector('.image-caption-text');
+          if (cap) cap.focus();
+          return;
+        }
+        const figure = document.createElement('figure');
+        figure.className = 'image-figure-box';
+        figure.setAttribute('contenteditable', 'false');
+        if (img.classList.contains('wrap-right')) figure.classList.add('wrap-right');
+        if (img.classList.contains('wrap-left')) figure.classList.add('wrap-left');
+        figure.style.width = img.style.width || '55%';
+
+        img.parentNode.insertBefore(figure, img);
+        img.classList.remove('wrap-right', 'wrap-left');
+        img.style.width = '100%';
+        figure.appendChild(img);
+
+        const caption = document.createElement('figcaption');
+        caption.className = 'image-caption-text';
+        caption.setAttribute('contenteditable', 'true');
+        caption.innerText = 'איור 1: הקלד תיאור לתמונה...';
+        caption.addEventListener('input', () => { state.isDirty = true; updateStats(); });
+        figure.appendChild(caption);
+
+        renumberFigureCaptions();
+        selectImage(img);
+        caption.focus();
+        markDirty(true);
+      });
+
+      document.getElementById('deleteSelectedImgBtn').addEventListener('click', () => {
+        if (!state.selectedImg) return;
+        const fig = state.selectedImg.closest('.image-figure-box');
+        if (fig) fig.remove();
+        else state.selectedImg.remove();
+        clearSelectedImage();
+        markDirty(true);
+      });
+
+      // Crop & Filters Modal Studio
+      const imageEditCanvas = document.getElementById('imageEditCanvas');
+      const cropTopRange = document.getElementById('cropTopRange');
+      const cropBottomRange = document.getElementById('cropBottomRange');
+      const cropLeftRange = document.getElementById('cropLeftRange');
+      const cropRightRange = document.getElementById('cropRightRange');
+      const brightnessRange = document.getElementById('brightnessRange');
+      const contrastRange = document.getElementById('contrastRange');
+      const grayscaleCheckbox = document.getElementById('grayscaleCheckbox');
+
+      function renderImageEditPreview() {
+        const srcImg = state.sourceEditImageObj;
+        if (!srcImg) return;
+        const topPct = parseInt(cropTopRange.value, 10) / 100;
+        const bottomPct = parseInt(cropBottomRange.value, 10) / 100;
+        const leftPct = parseInt(cropLeftRange.value, 10) / 100;
+        const rightPct = parseInt(cropRightRange.value, 10) / 100;
+
+        document.getElementById('cropTopVal').textContent = cropTopRange.value + '%';
+        document.getElementById('cropBottomVal').textContent = cropBottomRange.value + '%';
+        document.getElementById('cropLeftVal').textContent = cropLeftRange.value + '%';
+        document.getElementById('cropRightVal').textContent = cropRightRange.value + '%';
+        document.getElementById('brightnessVal').textContent = brightnessRange.value + '%';
+        document.getElementById('contrastVal').textContent = contrastRange.value + '%';
+
+        const sx = Math.round(srcImg.naturalWidth * leftPct);
+        const sy = Math.round(srcImg.naturalHeight * topPct);
+        const sw = Math.max(10, Math.round(srcImg.naturalWidth * (1 - leftPct - rightPct)));
+        const sh = Math.max(10, Math.round(srcImg.naturalHeight * (1 - topPct - bottomPct)));
+
+        imageEditCanvas.width = sw;
+        imageEditCanvas.height = sh;
+        const ctx = imageEditCanvas.getContext('2d');
+        ctx.filter = `brightness(${brightnessRange.value}%) contrast(${contrastRange.value}%) grayscale(${grayscaleCheckbox.checked ? 100 : 0}%)`;
+        ctx.drawImage(srcImg, sx, sy, sw, sh, 0, 0, sw, sh);
+      }
+
+      function resetImageEditSliders() {
+        cropTopRange.value = 0;
+        cropBottomRange.value = 0;
+        cropLeftRange.value = 0;
+        cropRightRange.value = 0;
+        brightnessRange.value = 100;
+        contrastRange.value = 100;
+        grayscaleCheckbox.checked = false;
+        renderImageEditPreview();
+      }
+
+      [cropTopRange, cropBottomRange, cropLeftRange, cropRightRange, brightnessRange, contrastRange].forEach(sl => {
+        sl.addEventListener('input', renderImageEditPreview);
+      });
+      grayscaleCheckbox.addEventListener('change', renderImageEditPreview);
+      document.getElementById('resetImageEditBtn').addEventListener('click', resetImageEditSliders);
+
+      document.getElementById('cropFilterImgBtn').addEventListener('click', () => {
+        if (!state.selectedImg) return;
+        const imgObj = new Image();
+        imgObj.onload = () => {
+          state.sourceEditImageObj = imgObj;
+          openModal('imageEditorModal');
+          resetImageEditSliders();
+        };
+        imgObj.src = state.selectedImg.src;
+      });
+
+      document.getElementById('applyImageEditBtn').addEventListener('click', () => {
+        if (!state.selectedImg || !state.sourceEditImageObj) return;
+        state.selectedImg.src = imageEditCanvas.toDataURL('image/png');
+        closeAllModals();
+        setTimeout(updateImageOverlay, 30);
+        markDirty(true);
+        showToast('החיתוך והפילטרים הוחלו על התמונה', 'success');
+      });
+
+      // ========================================================================
+      // 2. Top Interactive Ruler
+      // ========================================================================
+      const documentRuler = document.getElementById('documentRuler');
+      const rulerRightShade = document.getElementById('rulerRightShade');
+      const rulerLeftShade = document.getElementById('rulerLeftShade');
+      const handleMarginRight = document.getElementById('handleMarginRight');
+      const handleMarginLeft = document.getElementById('handleMarginLeft');
+      const handleFirstIndent = document.getElementById('handleFirstIndent');
+      const rulerTicks = document.getElementById('rulerTicks');
+
+      for (let cm = 21; cm >= 0; cm--) {
+        const tick = document.createElement('span');
+        tick.textContent = cm % 2 === 0 ? cm : '·';
+        rulerTicks.appendChild(tick);
+      }
+
+      function syncRulerUI() {
+        rulerRightShade.style.width = state.marginRightPx + 'px';
+        rulerLeftShade.style.width = state.marginLeftPx + 'px';
+        handleMarginRight.style.right = state.marginRightPx + 'px';
+        handleMarginLeft.style.left = state.marginLeftPx + 'px';
+        handleFirstIndent.style.right = (state.marginRightPx + state.firstLineIndentPx) + 'px';
+
+        paperSheet.style.paddingRight = state.marginRightPx + 'px';
+        paperSheet.style.paddingLeft = state.marginLeftPx + 'px';
+
+        const rCm = (state.marginRightPx / 37.8).toFixed(1);
+        const lCm = (state.marginLeftPx / 37.8).toFixed(1);
+        document.getElementById('marginsInfoLabel').textContent = `שוליים: ימין ${rCm} ס"מ | שמאל ${lCm} ס"מ`;
+      }
+
+      let activeRulerDrag = null;
+      handleMarginRight.addEventListener('mousedown', (e) => { e.preventDefault(); e.stopPropagation(); activeRulerDrag = 'right'; });
+      handleMarginLeft.addEventListener('mousedown', (e) => { e.preventDefault(); e.stopPropagation(); activeRulerDrag = 'left'; });
+      handleFirstIndent.addEventListener('mousedown', (e) => { e.preventDefault(); e.stopPropagation(); activeRulerDrag = 'indent'; });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!activeRulerDrag) return;
+        const rect = documentRuler.getBoundingClientRect();
+        const scale = state.zoomLevel / 100;
+        const maxMargin = Math.floor((rect.width / scale) * 0.42);
+
+        if (activeRulerDrag === 'right') {
+          state.marginRightPx = Math.max(24, Math.min(maxMargin, Math.round((rect.right - e.clientX) / scale)));
+        } else if (activeRulerDrag === 'left') {
+          state.marginLeftPx = Math.max(24, Math.min(maxMargin, Math.round((e.clientX - rect.left) / scale)));
+        } else if (activeRulerDrag === 'indent') {
+          const indent = Math.round((rect.right - e.clientX) / scale) - state.marginRightPx;
+          state.firstLineIndentPx = Math.max(0, Math.min(180, indent));
+          const blocks = getSelectedBlocks();
+          if (blocks.length > 0) blocks.forEach(b => b.style.textIndent = state.firstLineIndentPx + 'px');
+          else editor.style.textIndent = state.firstLineIndentPx + 'px';
+        }
+        syncRulerUI();
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (activeRulerDrag) { activeRulerDrag = null; markDirty(true); }
+      });
+      syncRulerUI();
+
+      // ========================================================================
+      // 3. Navigation Pane & Automatic Table of Contents
+      // ========================================================================
+      const navigationPane = document.getElementById('navigationPane');
+      const navPaneList = document.getElementById('navPaneList');
+      const toggleNavPaneBtn = document.getElementById('toggleNavPaneBtn');
+
+      function scanHeadings() {
+        return Array.from(editor.querySelectorAll('h1, h2, h3')).map((h, idx) => {
+          if (!h.id) h.id = 'sec_heading_' + Date.now() + '_' + idx;
+          return { id: h.id, level: parseInt(h.tagName.substring(1), 10), text: (h.innerText || '').trim() || '(כותרת ריקה)', el: h };
+        });
+      }
+
+      function refreshNavigationPane() {
+        const items = scanHeadings();
+        navPaneList.innerHTML = '';
+        if (items.length === 0) {
+          navPaneList.innerHTML = `<div class="nav-empty-state">הוסף כותרות (כותרת 1, 2, 3) למסמך כדי לראות כאן את מבנה הפרקים ולנווט ביניהם במהירות.</div>`;
+          return;
+        }
+        items.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'nav-item level-' + item.level;
+          btn.textContent = item.text;
+          btn.addEventListener('click', () => {
+            item.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            item.el.style.backgroundColor = '#dbeafe';
+            setTimeout(() => { item.el.style.backgroundColor = ''; }, 900);
+          });
+          navPaneList.appendChild(btn);
+        });
+      }
+
+      toggleNavPaneBtn.addEventListener('click', () => {
+        const isHidden = navigationPane.classList.toggle('hidden');
+        toggleNavPaneBtn.classList.toggle('active', !isHidden);
+        if (!isHidden) refreshNavigationPane();
+      });
+      document.getElementById('closeNavPaneBtn').addEventListener('click', () => {
+        navigationPane.classList.add('hidden');
+        toggleNavPaneBtn.classList.remove('active');
+      });
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function insertOrUpdateToc() {
+        const items = scanHeadings();
+        let tocBlock = editor.querySelector('.toc-block');
+        if (!tocBlock) {
+          tocBlock = document.createElement('div');
+          tocBlock.className = 'toc-block';
+          tocBlock.setAttribute('contenteditable', 'false');
+          tocBlock.setAttribute('data-toc-block', 'true');
+          editor.insertBefore(tocBlock, editor.firstChild);
+        }
+        let bodyHtml = items.length === 0
+          ? `<div style="font-size: 13px; color: #64748b;">לא נמצאו כותרות (H1, H2, H3) במסמך. הגדר כותרות ולחץ על "רענן".</div>`
+          : '<ul class="toc-list">' + items.map((item, idx) => `<li><a class="toc-entry lvl-${item.level}" data-target-id="${item.id}"><span>${escapeHtml(item.text)}</span><span class="toc-dots"></span><span style="font-size: 12px; color: #64748b;">${Math.max(1, Math.ceil((idx + 1) / 3))}</span></a></li>`).join('') + '</ul>';
+
+        tocBlock.innerHTML = `<div class="toc-header-row"><span class="toc-title">תוכן עניינים</span><div class="toc-actions"><button type="button" class="toc-mini-btn" data-toc-refresh>↻ רענן</button><button type="button" class="toc-mini-btn" data-toc-remove>✕</button></div></div><div class="toc-body">${bodyHtml}</div>`;
+        tocBlock.querySelector('[data-toc-refresh]').addEventListener('click', (e) => { e.stopPropagation(); insertOrUpdateToc(); });
+        tocBlock.querySelector('[data-toc-remove]').addEventListener('click', (e) => { e.stopPropagation(); tocBlock.remove(); markDirty(true); });
+        tocBlock.querySelectorAll('.toc-entry').forEach(link => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetEl = document.getElementById(link.getAttribute('data-target-id'));
+            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        });
+        markDirty(true);
+      }
+
+      document.getElementById('insertTocBtn').addEventListener('click', insertOrUpdateToc);
+      document.getElementById('navInsertTocBtn').addEventListener('click', insertOrUpdateToc);
+
+      // ========================================================================
+      // 4. Advanced Find & Replace
+      // ========================================================================
+      const findReplaceBar = document.getElementById('findReplaceBar');
+      const findInput = document.getElementById('findInput');
+      const replaceInput = document.getElementById('replaceInput');
+      const findCounter = document.getElementById('findCounter');
+      const matchCaseCheckbox = document.getElementById('matchCaseCheckbox');
+
+      function clearSearchHighlights() {
+        editor.querySelectorAll('mark.search-hit').forEach(mark => {
+          const parent = mark.parentNode;
+          parent.replaceChild(document.createTextNode(mark.textContent), mark);
+          parent.normalize();
+        });
+        state.searchHits = [];
+        state.currentHitIndex = -1;
+        findCounter.textContent = '0 / 0';
+      }
+
+      function performSearch(keepIndex = false) {
+        const prevIdx = state.currentHitIndex;
+        clearSearchHighlights();
+        const query = findInput.value;
+        if (!query) return;
+        const regex = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), matchCaseCheckbox.checked ? 'g' : 'gi');
+        const walker = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            if (node.parentElement && node.parentElement.closest('[contenteditable="false"]')) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        const textNodes = [];
+        let n;
+        while ((n = walker.nextNode())) textNodes.push(n);
+        textNodes.forEach(textNode => {
+          const text = textNode.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const frag = document.createDocumentFragment();
+          let lastIdx = 0, match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIdx) frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+            const mark = document.createElement('mark');
+            mark.className = 'search-hit';
+            mark.textContent = match[0];
+            frag.appendChild(mark);
+            state.searchHits.push(mark);
+            lastIdx = match.index + match[0].length;
+          }
+          if (lastIdx < text.length) frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+          textNode.parentNode.replaceChild(frag, textNode);
+        });
+        if (state.searchHits.length > 0) activateSearchHit(keepIndex && prevIdx >= 0 ? Math.min(prevIdx, state.searchHits.length - 1) : 0);
+      }
+
+      function activateSearchHit(index) {
+        if (state.searchHits.length === 0) { findCounter.textContent = '0 / 0'; return; }
+        state.searchHits.forEach(m => m.classList.remove('current-hit'));
+        state.currentHitIndex = ((index % state.searchHits.length) + state.searchHits.length) % state.searchHits.length;
+        const activeMark = state.searchHits[state.currentHitIndex];
+        activeMark.classList.add('current-hit');
+        activeMark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        findCounter.textContent = `${state.currentHitIndex + 1} / ${state.searchHits.length}`;
+      }
+
+      findInput.addEventListener('input', () => performSearch(false));
+      matchCaseCheckbox.addEventListener('change', () => performSearch(false));
+      document.getElementById('findNextBtn').addEventListener('click', () => state.searchHits.length === 0 ? performSearch(false) : activateSearchHit(state.currentHitIndex + 1));
+      document.getElementById('findPrevBtn').addEventListener('click', () => state.searchHits.length === 0 ? performSearch(false) : activateSearchHit(state.currentHitIndex - 1));
+      document.getElementById('replaceOneBtn').addEventListener('click', () => {
+        if (state.searchHits.length === 0 || state.currentHitIndex < 0) return;
+        const activeMark = state.searchHits[state.currentHitIndex];
+        activeMark.parentNode.replaceChild(document.createTextNode(replaceInput.value), activeMark);
+        markDirty(true);
+        performSearch(true);
+      });
+      document.getElementById('replaceAllBtn').addEventListener('click', () => {
+        if (state.searchHits.length === 0) performSearch(false);
+        const count = state.searchHits.length;
+        if (count === 0) return;
+        state.searchHits.forEach(mark => { const p = mark.parentNode; p.replaceChild(document.createTextNode(replaceInput.value), mark); p.normalize(); });
+        state.searchHits = [];
+        state.currentHitIndex = -1;
+        findCounter.textContent = '0 / 0';
+        markDirty(true);
+        showToast(`הוחלפו ${count} מופעים`, 'success');
+      });
+      document.getElementById('toggleFindBtn').addEventListener('click', () => {
+        const isHidden = findReplaceBar.classList.toggle('hidden');
+        if (!isHidden) { findInput.focus(); if (findInput.value) performSearch(false); } else clearSearchHighlights();
+      });
+      document.getElementById('closeFindBtn').addEventListener('click', () => { findReplaceBar.classList.add('hidden'); clearSearchHighlights(); });
+
+      // ========================================================================
+      // 5. Zoom, Focus Mode, Auto-Text & Table Tab Navigation
+      // ========================================================================
+      const zoomSlider = document.getElementById('zoomSlider');
+      const zoomPercentLabel = document.getElementById('zoomPercentLabel');
+      const paperZoomWrapper = document.getElementById('paperZoomWrapper');
+
+      function applyZoom(val) {
+        const clamped = Math.max(75, Math.min(150, parseInt(val, 10) || 100));
+        state.zoomLevel = clamped;
+        zoomSlider.value = clamped;
+        zoomPercentLabel.textContent = clamped + '%';
+        const scale = clamped / 100;
+        paperZoomWrapper.style.transform = `scale(${scale})`;
+        paperZoomWrapper.style.marginBottom = Math.round((documentRuler.offsetHeight + paperSheet.offsetHeight) * (scale - 1)) + 'px';
+        if (state.activeCell) positionTableToolbar(state.activeCell);
+        if (state.selectedImg) updateImageOverlay();
+      }
+
+      zoomSlider.addEventListener('input', (e) => applyZoom(e.target.value));
+      document.getElementById('zoomInBtn').addEventListener('click', () => applyZoom(state.zoomLevel + 5));
+      document.getElementById('zoomOutBtn').addEventListener('click', () => applyZoom(state.zoomLevel - 5));
+      zoomPercentLabel.addEventListener('click', () => applyZoom(100));
+
+      function setFocusMode(enabled) {
+        state.isFocusMode = enabled;
+        document.body.classList.toggle('focus-mode', enabled);
+        clearActiveCell();
+        clearSelectedImage();
+        if (enabled) editor.focus();
+      }
+      document.getElementById('focusModeBtn').addEventListener('click', () => setFocusMode(true));
+      document.getElementById('exitFocusFab').addEventListener('click', () => setFocusMode(false));
+
+      const AUTO_REPLACEMENTS = [{ trigger: '--', replacement: '—' }, { trigger: '...', replacement: '…' }, { trigger: '->', replacement: '→' }, { trigger: '<-', replacement: '←' }];
+      editor.addEventListener('input', () => {
+        markDirty(true);
+        const sel = window.getSelection();
+        if (!sel || !sel.isCollapsed || sel.rangeCount === 0) return;
+        const range = sel.getRangeAt(0);
+        const node = range.startContainer;
+        if (node.nodeType !== 3) return;
+        const offset = range.startOffset;
+        const textBefore = node.textContent.slice(0, offset);
+        for (const rule of AUTO_REPLACEMENTS) {
+          if (textBefore.endsWith(rule.trigger)) {
+            const r = document.createRange();
+            r.setStart(node, offset - rule.trigger.length);
+            r.setEnd(node, offset);
+            sel.removeAllRanges();
+            sel.addRange(r);
+            document.execCommand('insertText', false, rule.replacement);
+            break;
+          }
+        }
+      });
+
+      editor.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+          const sel = window.getSelection();
+          if (sel && sel.rangeCount > 0) {
+            let el = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+            const cell = el.closest('td, th');
+            if (cell && editor.contains(cell)) {
+              e.preventDefault();
+              const table = cell.closest('table');
+              const allCells = Array.from(table.querySelectorAll('td, th'));
+              const idx = allCells.indexOf(cell);
+              if (e.shiftKey) {
+                if (idx > 0) focusTableCell(allCells[idx - 1]);
+              } else if (idx < allCells.length - 1) {
+                focusTableCell(allCells[idx + 1]);
+              } else {
+                const lastRow = table.rows[table.rows.length - 1];
+                const newRow = document.createElement('tr');
+                const cols = Array.from(lastRow.cells).reduce((s, c) => s + (c.colSpan || 1), 0);
+                for (let i = 0; i < cols; i++) { const td = document.createElement('td'); td.innerHTML = '<br>'; newRow.appendChild(td); }
+                (table.querySelector('tbody') || table).appendChild(newRow);
+                focusTableCell(newRow.cells[0]);
+                markDirty(true);
+              }
+            }
+          }
+        }
+      });
+
+      function focusTableCell(cell) {
+        selectTableCell(cell);
+        const r = document.createRange();
+        r.selectNodeContents(cell);
+        r.collapse(false);
+        const s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (state.isFocusMode) setFocusMode(false);
+          else if (!modalBackdrop.classList.contains('hidden')) closeAllModals();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          downloadDocx();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
+          e.preventDefault();
+          if (state.isFocusMode) setFocusMode(false);
+          findReplaceBar.classList.remove('hidden');
+          findInput.focus();
+        }
+      });
+
+      // ========================================================================
+      // 6. Standard Formatting, Tables & Modals
+      // ========================================================================
+      function saveSelection() {
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0 && editor.contains(sel.getRangeAt(0).commonAncestorContainer)) {
+          state.savedRange = sel.getRangeAt(0).cloneRange();
+        }
+      }
+
+      function restoreSelection() {
+        if (state.savedRange) {
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(state.savedRange);
+        } else editor.focus();
+      }
+
+      function openModal(modalId) {
+        saveSelection();
+        modalBackdrop.classList.remove('hidden');
+        document.querySelectorAll('.modal-card').forEach(c => c.classList.add('hidden'));
+        document.getElementById(modalId).classList.remove('hidden');
+      }
+
+      function closeAllModals() {
+        modalBackdrop.classList.add('hidden');
+        document.querySelectorAll('.modal-card').forEach(c => c.classList.add('hidden'));
+      }
+      document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', closeAllModals));
+
+      function execCmd(cmd, value = null) {
+        editor.focus();
+        document.execCommand(cmd, false, value);
+        markDirty(true);
+      }
+
+      document.querySelectorAll('.tool-btn[data-cmd]').forEach(btn => btn.addEventListener('click', () => execCmd(btn.getAttribute('data-cmd'))));
+      document.getElementById('headingSelect').addEventListener('change', (e) => { execCmd('formatBlock', '<' + e.target.value + '>'); refreshNavigationPane(); });
+      document.getElementById('fontFamilySelect').addEventListener('change', (e) => execCmd('fontName', e.target.value));
+      document.getElementById('fontSizeSelect').addEventListener('change', (e) => execCmd('fontSize', e.target.value));
+      document.getElementById('foreColorInput').addEventListener('input', (e) => execCmd('foreColor', e.target.value));
+      document.getElementById('hiliteColorInput').addEventListener('input', (e) => { if (!document.execCommand('hiliteColor', false, e.target.value)) execCmd('backColor', e.target.value); });
+
+      function getSelectedBlocks() {
+        const sel = window.getSelection();
+        if (!sel || sel.rangeCount === 0) return [];
+        let node = sel.getRangeAt(0).commonAncestorContainer;
+        if (node.nodeType === 3) node = node.parentElement;
+        const block = node.closest('p, div, h1, h2, h3, li');
+        if (block && block !== editor && !block.hasAttribute('contenteditable')) return [block];
+        return Array.from(editor.querySelectorAll('p, h1, h2, h3, li')).filter(el => sel.containsNode(el, true));
+      }
+
+      document.getElementById('lineSpacingSelect').addEventListener('change', (e) => {
+        if (!e.target.value) return;
+        const blocks = getSelectedBlocks();
+        if (blocks.length > 0) blocks.forEach(b => b.style.lineHeight = e.target.value);
+        else editor.style.lineHeight = e.target.value;
+        markDirty(true);
+        e.target.value = '';
+      });
+
+      document.getElementById('paraSpacingSelect').addEventListener('change', (e) => {
+        if (e.target.value === '') return;
+        getSelectedBlocks().forEach(b => { b.style.marginTop = e.target.value + 'px'; b.style.marginBottom = e.target.value + 'px'; });
+        markDirty(true);
+        e.target.value = '';
+      });
+
+      const formatPainterBtn = document.getElementById('formatPainterBtn');
+      formatPainterBtn.addEventListener('click', () => {
+        if (state.formatPainterStyles) { state.formatPainterStyles = null; formatPainterBtn.classList.remove('active'); editor.classList.remove('format-painter-active'); return; }
+        const sel = window.getSelection();
+        if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
+        let el = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+        const computed = window.getComputedStyle(el);
+        state.formatPainterStyles = { fontFamily: computed.fontFamily, fontSize: computed.fontSize, fontWeight: computed.fontWeight, fontStyle: computed.fontStyle, textDecoration: computed.textDecorationLine, color: computed.color, backgroundColor: computed.backgroundColor };
+        formatPainterBtn.classList.add('active');
+        editor.classList.add('format-painter-active');
+      });
+
+      editor.addEventListener('mouseup', () => {
+        if (!state.formatPainterStyles) return;
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0 && !sel.isCollapsed) {
+          const range = sel.getRangeAt(0);
+          const span = document.createElement('span');
+          Object.assign(span.style, state.formatPainterStyles);
+          try { span.appendChild(range.extractContents()); range.insertNode(span); sel.removeAllRanges(); markDirty(true); } catch (err) {}
+          state.formatPainterStyles = null;
+          formatPainterBtn.classList.remove('active');
+          editor.classList.remove('format-painter-active');
+        }
+      });
+
+      const SPECIAL_SYMBOLS = ['₪', '€', '£', '$', '©', '®', '™', '°', '±', '×', '÷', '≈', '≠', '≤', '≥', '∞', '√', '∑', '∏', 'π', 'α', 'β', 'Ω', 'µ', '←', '→', '↑', '↓', '↔', '⇒', '⇔', '•', '✓', '✕', '★', '☆', '§', '¶', '†', '‡'];
+      const symbolsGrid = document.getElementById('symbolsGrid');
+      SPECIAL_SYMBOLS.forEach(sym => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'symbol-btn';
+        btn.textContent = sym;
+        btn.addEventListener('click', () => { closeAllModals(); restoreSelection(); execCmd('insertText', sym); });
+        symbolsGrid.appendChild(btn);
+      });
+      document.getElementById('insertSymbolBtn').addEventListener('click', () => openModal('symbolsModal'));
+
+      document.getElementById('insertPageBreakBtn').addEventListener('click', () => {
+        editor.focus();
+        const pb = document.createElement('div');
+        pb.className = 'page-break-marker';
+        pb.setAttribute('contenteditable', 'false');
+        pb.setAttribute('data-page-break', 'true');
+        pb.innerHTML = `<span class="page-break-badge">--- מעבר עמוד --- <span class="page-break-del">✕</span></span>`;
+        pb.querySelector('.page-break-del').addEventListener('click', () => { pb.remove(); markDirty(true); });
+        const pAfter = document.createElement('p');
+        pAfter.setAttribute('dir', 'rtl');
+        pAfter.innerHTML = '<br>';
+        const sel = window.getSelection();
+        if (sel && sel.rangeCount > 0 && editor.contains(sel.anchorNode)) {
+          const range = sel.getRangeAt(0);
+          range.deleteContents();
+          range.insertNode(pAfter);
+          range.insertNode(pb);
+        } else { editor.appendChild(pb); editor.appendChild(pAfter); }
+        markDirty(true);
+      });
+
+      document.getElementById('dirRtlBtn').addEventListener('click', () => { getSelectedBlocks().forEach(b => { b.setAttribute('dir', 'rtl'); b.style.textAlign = 'right'; }); markDirty(true); });
+      document.getElementById('dirLtrBtn').addEventListener('click', () => { getSelectedBlocks().forEach(b => { b.setAttribute('dir', 'ltr'); b.style.textAlign = 'left'; }); markDirty(true); });
+
+      function clearActiveCell() {
+        if (state.activeCell) { state.activeCell.classList.remove('active-cell'); state.activeCell = null; }
+        tableFloatingBar.classList.add('hidden');
+      }
+
+      function positionTableToolbar(cell) {
+        const table = cell.closest('table');
+        if (!table) return;
+        const rect = table.getBoundingClientRect();
+        tableFloatingBar.classList.remove('hidden');
+        const barWidth = tableFloatingBar.offsetWidth || 460;
+        tableFloatingBar.style.left = Math.max(12, Math.min(window.innerWidth - barWidth - 12, rect.left + (rect.width - barWidth) / 2)) + 'px';
+        tableFloatingBar.style.top = Math.max(12, rect.top - 44) + 'px';
+      }
+
+      function selectTableCell(cell) {
+        if (state.activeCell && state.activeCell !== cell) state.activeCell.classList.remove('active-cell');
+        state.activeCell = cell;
+        cell.classList.add('active-cell');
+        positionTableToolbar(cell);
+      }
+
+      tableFloatingBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-tbl-action]');
+        if (!btn || !state.activeCell) return;
+        const action = btn.getAttribute('data-tbl-action');
+        const cell = state.activeCell;
+        const row = cell.parentElement;
+        const table = row.closest('table');
+        const colIdx = cell.cellIndex;
+
+        if (action === 'addRowAbove' || action === 'addRowBelow') {
+          const newRow = document.createElement('tr');
+          const totalCols = Array.from(row.cells).reduce((sum, c) => sum + (c.colSpan || 1), 0);
+          for (let i = 0; i < totalCols; i++) { const td = document.createElement('td'); td.innerHTML = '<br>'; newRow.appendChild(td); }
+          row.parentNode.insertBefore(newRow, action === 'addRowAbove' ? row : row.nextSibling);
+        } else if (action === 'addColRight' || action === 'addColLeft') {
+          Array.from(table.rows).forEach(r => {
+            const refCell = r.cells[colIdx] || r.cells[r.cells.length - 1];
+            const newCell = document.createElement(refCell && refCell.tagName === 'TH' ? 'th' : 'td');
+            newCell.innerHTML = '<br>';
+            if (refCell) r.insertBefore(newCell, action === 'addColRight' ? refCell : refCell.nextSibling);
+            else r.appendChild(newCell);
+          });
+        } else if (action === 'mergeRight') {
+          const nextCell = cell.nextElementSibling;
+          if (!nextCell) return;
+          const extraText = nextCell.innerHTML.trim();
+          if (extraText && extraText !== '<br>') cell.innerHTML = cell.innerHTML + ' ' + extraText;
+          cell.colSpan = (cell.colSpan || 1) + (nextCell.colSpan || 1);
+          nextCell.remove();
+        } else if (action === 'delRow') {
+          if (table.rows.length <= 1) table.remove(); else row.remove();
+          clearActiveCell();
+        } else if (action === 'delCol') {
+          Array.from(table.rows).forEach(r => { if (r.cells[colIdx]) r.cells[colIdx].remove(); });
+          if (table.rows.length === 0 || table.rows[0].cells.length === 0) table.remove();
+          clearActiveCell();
+        } else if (action === 'delTable') {
+          table.remove();
+          clearActiveCell();
+        }
+        if (state.activeCell && document.body.contains(state.activeCell)) positionTableToolbar(state.activeCell);
+        markDirty(true);
+      });
+
+      document.getElementById('cellBgColorInput').addEventListener('input', (e) => {
+        if (state.activeCell) { state.activeCell.style.backgroundColor = e.target.value; markDirty(true); }
+      });
+
+      editor.addEventListener('click', (e) => {
+        const img = e.target.closest('img');
+        if (img) { selectImage(img); return; }
+        clearSelectedImage();
+        const cell = e.target.closest('td, th');
+        if (cell && editor.contains(cell)) selectTableCell(cell);
+        else clearActiveCell();
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!editor.contains(e.target) && !tableFloatingBar.contains(e.target) && !imageFloatingBar.contains(e.target) && !imageResizerBox.contains(e.target)) {
+          clearActiveCell();
+          clearSelectedImage();
+        }
+      });
+
+      workspace.addEventListener('scroll', () => { if (state.activeCell) positionTableToolbar(state.activeCell); if (state.selectedImg) updateImageOverlay(); });
+      window.addEventListener('resize', () => { if (state.activeCell) positionTableToolbar(state.activeCell); if (state.selectedImg) updateImageOverlay(); });
+
+      document.getElementById('insertTableBtn').addEventListener('click', () => openModal('tableModal'));
+      document.getElementById('confirmInsertTableBtn').addEventListener('click', () => {
+        const rows = Math.max(1, Math.min(30, parseInt(document.getElementById('tableRowsInput').value, 10) || 3));
+        const cols = Math.max(1, Math.min(15, parseInt(document.getElementById('tableColsInput').value, 10) || 3));
+        const hasHeader = document.getElementById('tableHeaderCheckbox').checked;
+        let html = '<table dir="rtl"><tbody>';
+        for (let r = 0; r < rows; r++) {
+          html += '<tr>';
+          for (let c = 0; c < cols; c++) html += (r === 0 && hasHeader) ? `<th>כותרת ${c + 1}</th>` : '<td><br></td>';
+          html += '</tr>';
+        }
+        html += '</tbody></table><p dir="rtl"><br></p>';
+        closeAllModals();
+        restoreSelection();
+        execCmd('insertHTML', html);
+      });
+
+      document.getElementById('insertLinkBtn').addEventListener('click', () => { const url = prompt('הזן כתובת אינטרנט (URL):', 'https://'); if (url) execCmd('createLink', url); });
+
+      document.getElementById('insertFootnoteBtn').addEventListener('click', () => {
+        const id = 'fn_' + Date.now();
+        state.footnotes.push({ id, text: 'הקלד כאן את תוכן הערת השוליים...' });
+        execCmd('insertHTML', `<sup class="footnote-ref" data-fn-id="${id}">[${state.footnotes.length}]</sup>&nbsp;`);
+        renderFootnotes();
+      });
+
+      function renderFootnotes() {
+        const section = document.getElementById('footnotesSection');
+        const list = document.getElementById('footnotesList');
+        if (state.footnotes.length === 0) { section.classList.add('hidden'); return; }
+        section.classList.remove('hidden');
+        list.innerHTML = '';
+        state.footnotes.forEach((fn, idx) => {
+          const item = document.createElement('div');
+          item.className = 'footnote-item';
+          item.innerHTML = `<span class="footnote-backlink">[${idx + 1}]</span><div class="footnote-text" contenteditable="true">${fn.text}</div>`;
+          item.querySelector('.footnote-text').addEventListener('input', (e) => { fn.text = e.target.innerText; markDirty(true); });
+          list.appendChild(item);
+        });
+      }
+
+      document.getElementById('headerFooterBtn').addEventListener('click', () => openModal('headerFooterModal'));
+      document.getElementById('saveHeaderFooterBtn').addEventListener('click', () => {
+        state.headerText = document.getElementById('headerTextInput').value.trim();
+        state.footerText = document.getElementById('footerTextInput').value.trim();
+        state.pageNumPosition = document.getElementById('pageNumberPosSelect').value;
+        document.getElementById('pageHeaderPreview').classList.toggle('hidden', !state.headerText && state.pageNumPosition !== 'header');
+        document.getElementById('pageFooterPreview').classList.toggle('hidden', !state.footerText && state.pageNumPosition !== 'footer');
+        document.getElementById('headerTextDisplay').textContent = state.headerText;
+        document.getElementById('footerTextDisplay').textContent = state.footerText;
+        document.getElementById('headerPageNumDisplay').textContent = state.pageNumPosition === 'header' ? 'עמוד 1' : '';
+        document.getElementById('footerPageNumDisplay').textContent = state.pageNumPosition === 'footer' ? 'עמוד 1' : '';
+        closeAllModals();
+        markDirty(true);
+      });
+
+      document.getElementById('cleanFormatBtn').addEventListener('click', () => {
+        const clean = editor.getAttribute('data-force-clean') !== 'true';
+        editor.setAttribute('data-force-clean', clean ? 'true' : 'false');
+        document.getElementById('cleanFormatBtn').classList.toggle('active', clean);
+      });
+
+      const TEMPLATES = {
+        letter: `<p dir="rtl" style="text-align: left;">תאריך: ${new Date().toLocaleDateString('he-IL')}</p><h2 dir="rtl">לכבוד: שם הנמען</h2><h3 dir="rtl">הנדון: <u>כותרת המכתב</u></h3><p dir="rtl">שלום רב,</p><p dir="rtl">תוכן המכתב...</p><p dir="rtl">בברכה,<br><strong>החתימה שלך</strong></p>`,
+        protocol: `<h1 dir="rtl" style="text-align: center;">פרוטוקול ישיבה</h1><p dir="rtl"><strong>תאריך:</strong> ${new Date().toLocaleDateString('he-IL')}</p><p dir="rtl"><strong>משתתפים:</strong> שם א', שם ב'</p><h2 dir="rtl">1. נושאי הדיון</h2><p dir="rtl">פירוט הדיון...</p><h2 dir="rtl">2. החלטות שהתקבלו</h2><ol dir="rtl"><li>סעיף החלטה ראשון</li></ol>`,
+        agreement: `<h1 dir="rtl" style="text-align: center;">הסכם התקשרות</h1><p dir="rtl">שנערך ונחתם ביום ${new Date().toLocaleDateString('he-IL')}</p><h2 dir="rtl">פרק א׳ — הצדדים להסכם</h2><p dir="rtl"><strong>בין:</strong> צד א' לבין צד ב'</p><h2 dir="rtl">פרק ב׳ — תנאי ההתקשרות</h2><p dir="rtl">1. הצדדים מסכימים בזאת...</p>`
+      };
+
+      document.getElementById('templatesBtn').addEventListener('click', () => openModal('templatesModal'));
+      document.querySelectorAll('.template-card').forEach(card => card.addEventListener('click', () => { editor.innerHTML = TEMPLATES[card.getAttribute('data-template')]; closeAllModals(); markDirty(true); }));
+
+      document.getElementById('newDocBtn').addEventListener('click', () => {
+        if (!state.isDirty || confirm('ליצור מסמך חדש?')) {
+          editor.innerHTML = '';
+          state.footnotes = [];
+          renderFootnotes();
+          clearActiveCell();
+          clearSelectedImage();
+          clearSearchHighlights();
+          markDirty(false);
+        }
+      });
+
+      document.getElementById('printBtn').addEventListener('click', () => { clearActiveCell(); clearSelectedImage(); clearSearchHighlights(); window.print(); });
+
+      // ========================================================================
+      // 7. Standalone DOCX Exporter WITH Real Binary Image Embedding (<w:drawing>)
+      // ========================================================================
+      const CRC_TABLE = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        CRC_TABLE[i] = c;
+      }
+      function crc32(bytes) {
+        let crc = 0xFFFFFFFF;
+        for (let i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+      }
+
+      function createStoredZip(files) {
+        const encoder = new TextEncoder();
+        const localChunks = [];
+        const centralChunks = [];
+        let offset = 0;
+        for (const file of files) {
+          const nameBytes = encoder.encode(file.name);
+          const dataBytes = typeof file.data === 'string' ? encoder.encode(file.data) : file.data;
+          const crc = crc32(dataBytes);
+          const lh = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(lh.buffer);
+          lv.setUint32(0, 0x04034b50, true); lv.setUint16(4, 20, true);
+          lv.setUint32(14, crc, true); lv.setUint32(18, dataBytes.length, true);
+          lv.setUint32(22, dataBytes.length, true); lv.setUint16(26, nameBytes.length, true);
+          lh.set(nameBytes, 30);
+          localChunks.push(lh, dataBytes);
+
+          const ch = new Uint8Array(46 + nameBytes.length);
+          const cv = new DataView(ch.buffer);
+          cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+          cv.setUint32(16, crc, true); cv.setUint32(20, dataBytes.length, true);
+          cv.setUint32(24, dataBytes.length, true); cv.setUint16(28, nameBytes.length, true);
+          cv.setUint32(42, offset, true);
+          ch.set(nameBytes, 46);
+          centralChunks.push(ch);
+          offset += lh.length + dataBytes.length;
+        }
+        const centralSize = centralChunks.reduce((s, c) => s + c.length, 0);
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(8, files.length, true); ev.setUint16(10, files.length, true);
+        ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true);
+        return new Blob([...localChunks, ...centralChunks, eocd], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+      }
+
+      function escapeXml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function rgbToHex(rgb) {
+        if (!rgb) return '';
+        if (rgb.startsWith('#')) return rgb.slice(1).toUpperCase();
+        const m = rgb.match(/\d+/g);
+        if (!m || m.length < 3) return '';
+        return m.slice(0, 3).map(x => parseInt(x, 10).toString(16).padStart(2, '0')).join('').toUpperCase();
+      }
+
+      // Convert any <img> element (PNG, JPEG, WebP, GIF) into binary PNG bytes for DOCX media
+      function imgElementToPngBytes(imgEl) {
+        const w = imgEl.naturalWidth || imgEl.width || 400;
+        const h = imgEl.naturalHeight || imgEl.height || 300;
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(imgEl, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL('image/png');
+        const b64 = dataUrl.split(',')[1];
+        const binStr = atob(b64);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+        return bytes;
+      }
+
+      function buildDrawingXml(rId, docPrId, widthPx, heightPx, align = 'center') {
+        // 1 pixel = 9525 EMUs in OpenXML
+        const cx = Math.max(95250, Math.round(widthPx * 9525));
+        const cy = Math.max(95250, Math.round(heightPx * 9525));
+        return `<w:p><w:pPr><w:jc w:val="${align}"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${docPrId}" name="Picture ${docPrId}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${docPrId}" name="image${docPrId}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rId}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+      }
+
+      function buildDocxBlob() {
+        let bodyXml = '';
+        const mediaFiles = [];
+        const relsEntries = [];
+        let imgCounter = 0;
+
+        function embedImageNode(imgEl, captionText = '') {
+          try {
+            imgCounter++;
+            const rId = 'rIdImg' + imgCounter;
+            const fileName = `media/image${imgCounter}.png`;
+            const bytes = imgElementToPngBytes(imgEl);
+            mediaFiles.push({ name: 'word/' + fileName, data: bytes });
+            relsEntries.push(`<Relationship Id="${rId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${fileName}"/>`);
+
+            const dispW = imgEl.clientWidth || Math.min(480, imgEl.naturalWidth || 360);
+            const ratio = (imgEl.naturalHeight && imgEl.naturalWidth) ? (imgEl.naturalHeight / imgEl.naturalWidth) : 0.75;
+            const dispH = imgEl.clientHeight || Math.round(dispW * ratio);
+            const parentBox = imgEl.closest('.image-figure-box') || imgEl;
+            const align = parentBox.classList.contains('wrap-right') ? 'right' : (parentBox.classList.contains('wrap-left') ? 'left' : 'center');
+
+            bodyXml += buildDrawingXml(rId, imgCounter, dispW, dispH, align);
+            if (captionText) {
+              bodyXml += `<w:p><w:pPr><w:bidi/><w:jc w:val="${align}"/><w:spacing w:after="160"/></w:pPr><w:r><w:rPr><w:i/><w:sz w:val="20"/><w:szCs w:val="20"/><w:color w:val="475569"/><w:rtl/></w:rPr><w:t xml:space="preserve">${escapeXml(captionText)}</w:t></w:r></w:p>`;
+            }
+          } catch (err) {}
+        }
+
+        editor.childNodes.forEach(node => {
+          if (node.nodeType === 1 && node.getAttribute('data-page-break') === 'true') {
+            bodyXml += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+          } else if (node.nodeType === 1 && node.tagName === 'FIGURE' && node.querySelector('img')) {
+            const img = node.querySelector('img');
+            const cap = node.querySelector('.image-caption-text')?.innerText.trim() || '';
+            embedImageNode(img, cap);
+          } else if (node.nodeType === 1 && node.tagName === 'IMG') {
+            embedImageNode(node);
+          } else if (node.nodeType === 1 && node.getAttribute('data-toc-block') === 'true') {
+            bodyXml += `<w:p><w:pPr><w:bidi/><w:jc w:val="right"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="28"/><w:rtl/></w:rPr><w:t>תוכן עניינים</w:t></w:r></w:p>`;
+            node.querySelectorAll('.toc-entry').forEach(entry => {
+              const txt = entry.querySelector('span')?.innerText || '';
+              bodyXml += `<w:p><w:pPr><w:bidi/><w:jc w:val="right"/></w:pPr><w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve">${escapeXml(txt)}</w:t></w:r></w:p>`;
+            });
+          } else if (node.nodeType === 1 && node.tagName === 'TABLE') {
+            bodyXml += '<w:tbl><w:tblPr><w:bidiVisual/><w:tblBorders><w:top w:val="single" w:sz="4" w:color="888888"/><w:left w:val="single" w:sz="4" w:color="888888"/><w:bottom w:val="single" w:sz="4" w:color="888888"/><w:right w:val="single" w:sz="4" w:color="888888"/><w:insideH w:val="single" w:sz="4" w:color="888888"/><w:insideV w:val="single" w:sz="4" w:color="888888"/></w:tblBorders></w:tblPr>';
+            Array.from(node.rows).forEach(r => {
+              bodyXml += '<w:tr>';
+              Array.from(r.cells).forEach(c => {
+                const spanXml = (c.colSpan && c.colSpan > 1) ? `<w:gridSpan w:val="${c.colSpan}"/>` : '';
+                const bgHex = rgbToHex(c.style.backgroundColor);
+                const shdXml = bgHex ? `<w:shd w:val="clear" w:color="auto" w:fill="${bgHex}"/>` : '';
+                bodyXml += `<w:tc><w:tcPr>${spanXml}${shdXml}</w:tcPr><w:p><w:pPr><w:bidi/></w:pPr><w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve">${escapeXml(c.innerText.trim())}</w:t></w:r></w:p></w:tc>`;
+              });
+              bodyXml += '</w:tr>';
+            });
+            bodyXml += '</w:tbl><w:p><w:pPr><w:bidi/></w:pPr></w:p>';
+          } else {
+            // Also check for inline <img> nested inside a <p> or <div>
+            if (node.nodeType === 1) {
+              node.querySelectorAll('img').forEach(nestedImg => embedImageNode(nestedImg));
+            }
+            const text = (node.textContent || '').trim();
+            if (!text) return;
+            const style = node.nodeType === 1 ? node.style : {};
+            const font = style.fontFamily ? style.fontFamily.replace(/['"]/g, '').split(',')[0] : 'Arial';
+            const align = style.textAlign === 'center' ? 'center' : (style.textAlign === 'left' ? 'left' : 'right');
+            const isRtl = (node.nodeType === 1 && node.getAttribute('dir') === 'ltr') ? false : true;
+            const lineVal = style.lineHeight ? Math.round(parseFloat(style.lineHeight) * 240) : 276;
+            const afterVal = style.marginBottom ? Math.round(parseFloat(style.marginBottom) * 20) : 160;
+            const isHeading = node.nodeType === 1 && /^H[1-3]$/.test(node.tagName);
+            const szVal = node.tagName === 'H1' ? 40 : (node.tagName === 'H2' ? 32 : (node.tagName === 'H3' ? 28 : 24));
+
+            bodyXml += `<w:p><w:pPr>${isRtl ? '<w:bidi/>' : ''}<w:jc w:val="${align}"/><w:spacing w:after="${afterVal}" w:line="${lineVal}" w:lineRule="auto"/></w:pPr>`;
+            bodyXml += `<w:r><w:rPr><w:rFonts w:ascii="${escapeXml(font)}" w:hAnsi="${escapeXml(font)}" w:cs="${escapeXml(font)}"/>${isHeading ? '<w:b/>' : ''}<w:sz w:val="${szVal}"/><w:szCs w:val="${szVal}"/>${isRtl ? '<w:rtl/>' : ''}</w:rPr><w:t xml:space="preserve">${escapeXml(text)}</w:t></w:r></w:p>`;
+          }
+        });
+        if (!bodyXml) bodyXml = '<w:p><w:pPr><w:bidi/></w:pPr></w:p>';
+
+        const rightTwips = Math.round(state.marginRightPx * 15);
+        const leftTwips = Math.round(state.marginLeftPx * 15);
+
+        const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>${bodyXml}<w:sectPr><w:pgMar w:top="1134" w:right="${rightTwips}" w:bottom="1134" w:left="${leftTwips}"/><w:bidi/></w:sectPr></w:body>
+</w:document>`;
+
+        const documentRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${relsEntries.join('\n  ')}
+</Relationships>`;
+
+        const files = [
+          { name: '[Content_Types].xml', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>` },
+          { name: '_rels/.rels', data: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>` },
+          { name: 'word/_rels/document.xml.rels', data: documentRelsXml },
+          { name: 'word/document.xml', data: documentXml },
+          ...mediaFiles
+        ];
+        return createStoredZip(files);
+      }
+
+      function downloadDocx() {
+        clearActiveCell();
+        clearSelectedImage();
+        clearSearchHighlights();
+        const blob = buildDocxBlob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const baseName = (docTitleInput.value.trim() || 'מסמך ללא שם').replace(/\.docx$/i, '');
+        a.href = url;
+        a.download = baseName + '.docx';
+        a.click();
+        URL.revokeObjectURL(url);
+        markDirty(false);
+        showToast('הקובץ נשמר בהצלחה כולל כל התמונות', 'success');
+      }
+
+      document.getElementById('exportDocxBtn').addEventListener('click', downloadDocx);
+      document.getElementById('saveOriginalBtn').addEventListener('click', downloadDocx);
+
+      updateStats();
+    })();
+  </script>
+</body>
+</html>
