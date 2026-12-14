@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>מנהל טריוויה IVR2 - שליטה מלאה</title>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700&family=Courier+Prime&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #1a73e8; --bg: #f8f9fa; --border: #dadce0; --log-bg: #1e1e1e; }
+        body { font-family: 'Assistant', sans-serif; background: var(--bg); margin: 0; padding: 10px; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        .app-wrapper { max-width: 1050px; margin: auto; background: white; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); display: flex; flex-direction: column; max-height: 95vh; width: 100%; }
+        .header { padding: 15px 25px; border-bottom: 2px solid #eee; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .scroll-area { padding: 20px; overflow-y: auto; flex-grow: 1; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; }
+        .full { grid-column: span 3; }
+        .field { display: flex; flex-direction: column; }
+        label { font-weight: 700; font-size: 12px; margin-bottom: 4px; color: #555; }
+        input[type="text"], input[type="password"], input[type="number"], input[type="file"], select { padding: 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; background: #fff; }
+        .btn { padding: 9px 14px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-family: 'Assistant', sans-serif; font-size: 13px; transition: opacity 0.2s; }
+        .btn:hover { opacity: 0.9; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-bulk { background: #e37400; color: white; }
+        .btn-settings { background: #5f6368; color: white; }
+        .btn-success { background: #1e8e3e; color: white; width: 100%; margin-top: 15px; }
+        .sync-toggle { display: flex; align-items: center; gap: 5px; background: #f1f3f4; padding: 7px 10px; border-radius: 6px; font-size: 12px; font-weight: bold; color: #333; cursor: pointer; user-select: none; border: 1px solid #dadce0; }
+        .sync-toggle input { width: 15px; height: 15px; cursor: pointer; margin: 0; }
+        #log-area { background: var(--log-bg); color: #00ff00; font-family: 'Courier Prime', monospace; padding: 12px; height: 150px; overflow-y: auto; font-size: 12px; border-top: 4px solid #333; direction: ltr; text-align: left; }
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-content { background: white; width: 90%; max-width: 800px; border-radius: 12px; padding: 25px; overflow-y: auto; max-height: 90vh; }
+        .section-title { grid-column: span 3; margin-top: 15px; padding: 6px 12px; background: #e8f0fe; color: #1a73e8; font-weight: bold; border-radius: 6px; font-size: 13px; border-right: 4px solid var(--primary); }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+ 
+<div class="app-wrapper">
+    <div class="header">
+        <h2 style="margin:0; font-size: 1.15rem;">מנהל טריוויה IVR2</h2>
+        <div id="action-buttons" class="header-actions hidden">
+            <label class="sync-toggle" title="סמן רק אם ברצונך לדרוס את קובץ ההגדרות ext.ini בזמן העלאת השאלות">
+                <input type="checkbox" id="include-ini-toggle">
+                <span>עדכן גם ext.ini</span>
+            </label>
+            <label class="sync-toggle" title="כאשר עוברים 100 שאלות המערכת עוברת אוטומטית לתיקיות 1, 2, 3. סמן כאן כדי להשתמש במבנה זה גם מתחת ל-100 שאלות.">
+                <input type="checkbox" id="force-super-folders">
+                <span>תיקיות-על (1, 2...) מראש</span>
+            </label>
+            <button class="btn btn-bulk" onclick="document.getElementById('bulk-folder-input').click()">📁 העלאת תיקיית שאלות (אוטומטי)</button>
+            <input type="file" id="bulk-folder-input" webkitdirectory directory multiple class="hidden" onchange="handleBulkFolder(this.files)">
+            <button id="add-btn" class="btn btn-primary" onclick="openModal()">+ שאלה בודדת</button>
+        </div>
+    </div>
+ 
+    <div id="login-screen" class="scroll-area">
+        <div class="grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="field"><label>מספר מערכת</label><input type="text" id="user" value="0772301540"></div>
+            <div class="field"><label>סיסמה</label><input type="password" id="pass" value="29606797"></div>
+            <div class="field full"><label>נתיב שלוחה</label><input type="text" id="path" value="/1"></div>
+            <button class="btn btn-primary full" onclick="doLogin()">התחבר</button>
+        </div>
+    </div>
+ 
+    <div id="manage-screen" class="scroll-area hidden">
+        <div class="grid">
+            <div class="section-title">נתיב שלוחה פעיל</div>
+            <div class="field full"><label>נתיב שלוחת הטריוויה</label><input type="text" id="active-path" value="/1" oninput="document.getElementById('path').value = this.value"></div>
+
+            <div class="section-title">הגדרות ניקוד ונסיונות</div>
+            <div class="field"><label>ניקוד ניסיון 1 (points_1)</label><input type="text" id="trivia_questions_points_1" value="2"></div>
+            <div class="field"><label>ניקוד ניסיון 2 (points_2)</label><input type="text" id="trivia_questions_points_2" value="1"></div>
+            <div class="field"><label>ניסיון אחד בלבד?</label>
+                <select id="trivia_questions_only_once"><option value="no">לא</option><option value="yes">כן (yes)</option></select>
+            </div>
+ 
+            <div class="section-title">הגדרות השמעה וחשיפה</div>
+            <div class="field"><label>ללא חשיפת תשובה?</label>
+                <select id="trivia_questions_without_reveals_answer"><option value="no">לא</option><option value="yes">כן (yes)</option></select>
+            </div>
+            <div class="field"><label>סדר אקראי?</label>
+                <select id="trivia_questions_random"><option value="no">לא</option><option value="yes">כן (yes)</option></select>
+            </div>
+            <div class="field"><label>דילוג על הסבר?</label>
+                <select id="trivia_questions_no_explanation"><option value="no">לא</option><option value="yes">כן (yes)</option></select>
+            </div>
+ 
+            <div class="section-title">ניהול זמנים וסיום</div>
+            <div class="field"><label>זמן למענה (שניות)</label><input type="number" id="trivia_questions_time_to_answer" value="15"></div>
+            <div class="field"><label>כמות שאלות למשחק</label><input type="number" id="trivia_questions_total_questions" value="0"></div>
+            <div class="field"><label>סגירת השלוחה בסיום?</label>
+                <select id="trivia_questions_hangup_at_end"><option value="no">לא</option><option value="yes">כן (yes)</option></select>
+            </div>
+ 
+            <div class="section-title">הגדרות מתקדמות</div>
+            <div class="field"><label>השמעת ניקוד בסיום?</label>
+                <select id="trivia_questions_play_points_at_end"><option value="yes">כן</option><option value="no">לא</option></select>
+            </div>
+            <div class="field"><label>מניעת כפל משחקים?</label>
+                <select id="trivia_questions_once_a_day"><option value="no">לא</option><option value="yes">כן (פעם ביום)</option></select>
+            </div>
+            <div class="field"><label>הקלטת שם מאזין?</label>
+                <select id="trivia_questions_record_name"><option value="no">לא</option><option value="yes">כן</option></select>
+            </div>
+
+            <div class="full" style="margin-top: 10px;">
+                <button class="btn btn-settings" style="width: 100%;" onclick="saveSettingsOnly()">💾 שמור הגדרות שלוחה בלבד (ext.ini)</button>
+            </div>
+        </div>
+    </div>
+ 
+    <div id="log-area"><div style="color:#aaa">> מתחבר אוטומטית למערכת 0772301540...</div></div>
+</div>
+ 
+<div id="qModal" class="modal">
+    <div class="modal-content">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid #eee; padding-bottom:10px;">
+            <h3 style="margin:0">הוספת שאלה (תיקייה בודדת)</h3>
+            <button class="btn" style="background:#eee" onclick="closeModal()">X</button>
+        </div>
+       
+        <div class="grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="field full"><label>מספר שאלה (המערכת תשייך אוטומטית לתיקיית 100 המתאימה אם יש מעל 100 שאלות)</label><input type="text" id="q_folder" placeholder="001"></div>
+            <div class="field full"><label>סוג השאלה</label>
+                <select id="ui_mode" onchange="updateUI()">
+                    <option value="american">אמריקאי (Q, A, B, C, D)</option>
+                    <option value="yes_no">נכון / לא נכון (q_yes / q_no)</option>
+                </select>
+            </div>
+ 
+            <div id="box-american" class="full grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="field full"><label>שאלה (Q.wav)</label><input type="file" id="f_q" accept="audio/*"></div>
+                <div class="field"><label>נכונה (A.wav)</label><input type="file" id="f_a" accept="audio/*"></div>
+                <div class="field"><label>שגויה B (B.wav)</label><input type="file" id="f_b" accept="audio/*"></div>
+                <div class="field"><label>שגויה C (C.wav)</label><input type="file" id="f_c" accept="audio/*"></div>
+                <div class="field"><label>שגויה D (D.wav)</label><input type="file" id="f_d" accept="audio/*"></div>
+            </div>
+ 
+            <div id="box-yesno" class="full hidden grid" style="grid-template-columns: 1fr;">
+                <div class="field"><label>קובץ הקלטה</label><input type="file" id="f_yn" accept="audio/*"></div>
+                <div class="field"><label>התשובה הנכונה</label>
+                    <select id="yn_val">
+                        <option value="q_yes">נכון (1)</option>
+                        <option value="q_no">לא נכון (0)</option>
+                    </select>
+                </div>
+            </div>
+           
+            <button class="btn btn-success full" onclick="startUpload()">המר ל-WAV והעלה שאלה</button>
+        </div>
+    </div>
+</div>
+ 
+<script>
+    let token = '';
+    const API = 'https://www.call2all.co.il/ym/api/';
+ 
+    function addLog(m, color = '#00ff00') {
+        const div = document.createElement('div');
+        div.style.color = color;
+        div.innerText = `[${new Date().toLocaleTimeString()}] ${m}`;
+        document.getElementById('log-area').appendChild(div);
+        document.getElementById('log-area').scrollTop = document.getElementById('log-area').scrollHeight;
+    }
+
+    function formatFolderNum(num) {
+        return String(num).padStart(3, '0');
+    }
+
+    // חישוב תיקיית-העל (1 עבור 001-100, 2 עבור 101-200, 3 עבור 201-300 וכו')
+    function getSuperFolderIndex(questionNum) {
+        return Math.ceil(questionNum / 100);
+    }
+
+    // בניית הנתיב המלא של תיקיית השאלה בהתאם לשאלה האם עובדים עם תיקיות-על (1, 2, 3...) או ישירות בשלוחה
+    function buildQuestionFolderPath(root, questionNum, useSuperFolders) {
+        const qFormatted = formatFolderNum(questionNum);
+        if (useSuperFolders) {
+            const superIdx = getSuperFolderIndex(questionNum);
+            return `${root}/${superIdx}/${qFormatted}`;
+        }
+        return `${root}/${qFormatted}`;
+    }
+
+    // שליפת רשימת תיקיות מנתיב ב-IVR2
+    async function fetchIvrDirs(rawPath) {
+        const cleanRoot = rawPath.startsWith('/') ? rawPath : '/' + rawPath;
+        const ivrPath = 'ivr2:' + cleanRoot.replace(/\/+/g, '/');
+        try {
+            const r = await fetch(`${API}GetIVR2Dir?token=${encodeURIComponent(token)}&path=${encodeURIComponent(ivrPath)}`);
+            const d = await r.json();
+            if (d.responseStatus === 'OK' && Array.isArray(d.dirs)) {
+                return d.dirs.map(dir => typeof dir === 'string' ? dir : (dir.name || '')).filter(Boolean);
+            }
+        } catch (e) {}
+        return [];
+    }
+
+    // ניתוח מבנה השלוחה הקיים: מזהה האם כבר קיימות תיקיות-על (1, 2...) או תיקיות שאלות ישירות (001, 002...)
+    async function analyzeTriviaStructure(root) {
+        const topDirs = await fetchIvrDirs(root);
+        const flatQuestionDirs = []; // תיקיות שאלות ישירות בשלוחה (כמו 001, 002)
+        const superDirs = [];        // תיקיות-על (כמו 1, 2, 3)
+
+        for (const name of topDirs) {
+            if (!/^\d+$/.test(name)) continue;
+            const num = parseInt(name, 10);
+            // תיקיות עם 3 ספרות ומעלה (למשל 001..100) הן תיקיות שאלות ישירות; תיקיות 1..99 הן תיקיות-על
+            if (name.length >= 3 || num > 100) {
+                flatQuestionDirs.push({ name, num });
+            } else {
+                superDirs.push({ name, num });
+            }
+        }
+
+        let maxQuestionNum = 0;
+
+        for (const item of flatQuestionDirs) {
+            if (item.num > maxQuestionNum) maxQuestionNum = item.num;
+        }
+
+        // סריקת תתי-תיקיות בתוך תיקיות-העל (1, 2, 3...)
+        for (const sDir of superDirs) {
+            const innerDirs = await fetchIvrDirs(`${root}/${sDir.name}`);
+            for (const qName of innerDirs) {
+                if (/^\d+$/.test(qName)) {
+                    const qNum = parseInt(qName, 10);
+                    if (qNum > maxQuestionNum) maxQuestionNum = qNum;
+                }
+            }
+        }
+
+        return {
+            hasSuperDirs: superDirs.length > 0,
+            flatQuestionDirs: flatQuestionDirs.sort((a, b) => a.num - b.num),
+            maxQuestionNum,
+            nextQuestionNum: maxQuestionNum + 1
+        };
+    }
+
+    // העברת תיקיות שאלות קיימות מהשלוחה הראשית לתוך תיקיות-על (1, 2...) כשעוברים את ה-100 שאלות
+    async function migrateFlatDirsToSuperFolders(root, flatDirs) {
+        if (!flatDirs || flatDirs.length === 0) return;
+        addLog(`מעביר ${flatDirs.length} תיקיות שאלות קיימות למבנה תיקיות-על (1, 2...) כי סך השאלות עובר את 100...`, '#ffaa00');
+        
+        const cleanRoot = root.startsWith('/') ? root : '/' + root;
+        const normalizedRoot = cleanRoot.replace(/\/+/g, '/');
+
+        for (const item of flatDirs) {
+            const superIdx = getSuperFolderIndex(item.num);
+            const fromPath = `ivr2:${normalizedRoot}/${item.name}`;
+            const toPath = `ivr2:${normalizedRoot}/${superIdx}/${formatFolderNum(item.num)}`;
+            
+            try {
+                const r = await fetch(`${API}MoveFile?token=${encodeURIComponent(token)}&what=${encodeURIComponent(fromPath)}&target=${encodeURIComponent(toPath)}`);
+                const d = await r.json();
+                if (d.responseStatus === 'OK') {
+                    addLog(`הועבר בהצלחה: ${item.name} -> ${superIdx}/${formatFolderNum(item.num)}`, '#66b2ff');
+                } else {
+                    addLog(`שגיאה בהעברת ${item.name}: ${d.message || 'שגיאה'}`, '#ff5555');
+                }
+            } catch (e) {
+                addLog(`שגיאת רשת בהעברת ${item.name}`, '#ff5555');
+            }
+        }
+    }
+ 
+    async function doLogin() {
+        const u = document.getElementById('user').value, p = document.getElementById('pass').value;
+        try {
+            const r = await fetch(`${API}Login?username=${u}&password=${p}`);
+            const d = await r.json();
+            if (d.responseStatus === 'OK') {
+                token = d.token;
+                addLog("חיבור הצליח.");
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('manage-screen').classList.remove('hidden');
+                document.getElementById('action-buttons').classList.remove('hidden');
+                document.getElementById('active-path').value = document.getElementById('path').value;
+            } else { addLog(d.message, '#ff5555'); }
+        } catch (e) { addLog("שגיאת תקשורת/CORS", '#ff5555'); }
+    }
+ 
+    function updateUI() {
+        const mode = document.getElementById('ui_mode').value;
+        document.getElementById('box-american').className = (mode === 'american' ? 'full grid' : 'hidden');
+        document.getElementById('box-yesno').className = (mode === 'yes_no' ? 'full grid' : 'hidden');
+    }
+
+    async function convertToTelephonyWav(file) {
+        const arrayBuffer = await file.arrayBuffer();
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer);
+
+        const targetSampleRate = 8000;
+        const offlineCtx = new OfflineAudioContext(1, Math.ceil(audioBuffer.duration * targetSampleRate), targetSampleRate);
+        const source = offlineCtx.createBufferSource();
+        source.buffer = audioBuffer;
+        source.connect(offlineCtx.destination);
+        source.start(0);
+
+        const renderedBuffer = await offlineCtx.startRendering();
+        const channelData = renderedBuffer.getChannelData(0);
+
+        const buffer = new ArrayBuffer(44 + channelData.length * 2);
+        const view = new DataView(buffer);
+
+        const writeString = (offset, string) => {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        };
+
+        writeString(0, 'RIFF');
+        view.setUint32(4, 36 + channelData.length * 2, true);
+        writeString(8, 'WAVE');
+        writeString(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, targetSampleRate, true);
+        view.setUint32(28, targetSampleRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeString(36, 'data');
+        view.setUint32(40, channelData.length * 2, true);
+
+        let offset = 44;
+        for (let i = 0; i < channelData.length; i++, offset += 2) {
+            let s = Math.max(-1, Math.min(1, channelData[i]));
+            view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+        }
+
+        if (audioCtx.state !== 'closed') await audioCtx.close();
+        return new Blob([view], { type: 'audio/wav' });
+    }
+
+    async function syncExtIni(root) {
+        addLog(`בונה ומעלה ext.ini לשלוחה ${root}...`, '#66b2ff');
+        let ini = `type=trivia_questions\n`;
+        const settings = [
+            'trivia_questions_points_1', 'trivia_questions_points_2', 'trivia_questions_only_once',
+            'trivia_questions_without_reveals_answer', 'trivia_questions_random', 'trivia_questions_no_explanation',
+            'trivia_questions_time_to_answer', 'trivia_questions_total_questions', 'trivia_questions_hangup_at_end',
+            'trivia_questions_play_points_at_end', 'trivia_questions_once_a_day', 'trivia_questions_record_name'
+        ];
+ 
+        settings.forEach(s => {
+            const val = document.getElementById(s).value;
+            if(val !== 'no' && val !== '0') ini += `${s}=${val}\n`;
+        });
+ 
+        await uploadFile(new Blob([ini], {type:'text/plain'}), `${root}/ext.ini`, 'ext.ini');
+    }
+
+    async function saveSettingsOnly() {
+        const root = document.getElementById('path').value.trim();
+        if (!root) return alert("יש להזין נתיב שלוחה תקין");
+        await syncExtIni(root);
+        addLog(`✅ הגדרות השלוחה (${root}/ext.ini) נשמרו בהצלחה.`);
+    }
+
+    async function handleBulkFolder(fileList) {
+        if (!fileList || fileList.length === 0) return;
+
+        const root = document.getElementById('path').value.trim();
+        if (!root) {
+            alert("יש להזין נתיב שלוחה תקין");
+            return;
+        }
+
+        const foldersMap = {};
+        const validBaseNames = {
+            'q': 'Q.wav',
+            'a': 'A.wav',
+            'b': 'B.wav',
+            'c': 'C.wav',
+            'd': 'D.wav',
+            'q_yes': 'q_yes.wav',
+            'q_no': 'q_no.wav'
+        };
+
+        for (let file of fileList) {
+            const parts = file.webkitRelativePath.split('/');
+            if (parts.length < 3) continue;
+
+            const subFolder = parts[parts.length - 2];
+            const originalName = parts[parts.length - 1];
+            const dotIndex = originalName.lastIndexOf('.');
+            if (dotIndex === -1) continue;
+
+            const baseName = originalName.substring(0, dotIndex).toLowerCase();
+            const ext = originalName.substring(dotIndex).toLowerCase();
+
+            if ((ext === '.mp3' || ext === '.wav' || ext === '.ogg' || ext === '.m4a') && validBaseNames[baseName]) {
+                if (!foldersMap[subFolder]) foldersMap[subFolder] = [];
+                
+                foldersMap[subFolder].push({
+                    file: file,
+                    targetName: validBaseNames[baseName]
+                });
+            }
+        }
+
+        const sourceFolderNames = Object.keys(foldersMap).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+        if (sourceFolderNames.length === 0) {
+            addLog("לא נמצאו תיקיות עם קבצי שמע תואמים (Q, A, B, C, D, q_yes, q_no).", '#ffaa00');
+            document.getElementById('bulk-folder-input').value = '';
+            return;
+        }
+
+        addLog(`בודק מצב קיים בשלוחה ${root}...`, '#66b2ff');
+        const state = await analyzeTriviaStructure(root);
+        let currentTargetNum = state.nextQuestionNum;
+        const totalAfterUpload = state.maxQuestionNum + sourceFolderNames.length;
+        const forceSuper = document.getElementById('force-super-folders').checked;
+
+        // שימוש בתיקיות-על (1, 2, 3...) אם כבר קיימות כאלה, או אם סך השאלות עובר את 100, או אם סומן ידנית
+        const useSuperFolders = state.hasSuperDirs || totalAfterUpload > 100 || forceSuper;
+
+        if (useSuperFolders && state.flatQuestionDirs.length > 0) {
+            await migrateFlatDirsToSuperFolders(root, state.flatQuestionDirs);
+        }
+
+        const startFormatted = formatFolderNum(currentTargetNum);
+        const endFormatted = formatFolderNum(currentTargetNum + sourceFolderNames.length - 1);
+
+        if (useSuperFolders) {
+            addLog(`זוהו ${sourceFolderNames.length} תיקיות. סה"כ שאלות מצטבר: ${totalAfterUpload} (>100) -> מחלק לתיקיות-על (1, 2, 3...) מ-${startFormatted} עד ${endFormatted}`, '#66b2ff');
+        } else {
+            addLog(`זוהו ${sourceFolderNames.length} תיקיות. סה"כ שאלות מצטבר: ${totalAfterUpload} (עד 100) -> מעלה ישירות מ-${startFormatted} עד ${endFormatted}`, '#66b2ff');
+        }
+        
+        if (document.getElementById('include-ini-toggle').checked) {
+            await syncExtIni(root);
+        } else {
+            addLog(`מדלג על עדכון ext.ini (מעלה שאלות בלבד).`, '#aaaaaa');
+        }
+
+        for (const srcFolder of sourceFolderNames) {
+            const targetFolderPath = buildQuestionFolderPath(root, currentTargetNum, useSuperFolders);
+            const displayPath = targetFolderPath.replace(root + '/', '');
+            addLog(`--- מעלה תיקיית מקור "${srcFolder}" -> אל "${displayPath}" ---`, '#ffff66');
+            
+            const items = foldersMap[srcFolder];
+            for (const item of items) {
+                try {
+                    addLog(`ממיר ${item.file.name} -> ${displayPath}/${item.targetName}...`, '#cccccc');
+                    const wavBlob = await convertToTelephonyWav(item.file);
+                    await uploadFile(wavBlob, `${targetFolderPath}/${item.targetName}`, item.targetName);
+                } catch (err) {
+                    addLog(`שגיאה בהמרת הקובץ ${item.file.name}: ${err.message}`, '#ff5555');
+                }
+            }
+            currentTargetNum++;
+        }
+
+        addLog(`✅ הסתיים בהצלחה! הועלו ${sourceFolderNames.length} תיקיות (${startFormatted}-${endFormatted}) לשלוחה ${root}.`, '#00ff00');
+        document.getElementById('bulk-folder-input').value = '';
+    }
+ 
+    async function startUpload() {
+        let rawInput = document.getElementById('q_folder').value.trim();
+        const root = document.getElementById('path').value.trim();
+        const mode = document.getElementById('ui_mode').value;
+        
+        const state = await analyzeTriviaStructure(root);
+        let qNum = (/^\d+$/.test(rawInput)) ? parseInt(rawInput, 10) : state.nextQuestionNum;
+        const forceSuper = document.getElementById('force-super-folders').checked;
+        const useSuperFolders = state.hasSuperDirs || qNum > 100 || forceSuper;
+
+        if (useSuperFolders && state.flatQuestionDirs.length > 0) {
+            await migrateFlatDirsToSuperFolders(root, state.flatQuestionDirs);
+        }
+
+        const targetFolderPath = buildQuestionFolderPath(root, qNum, useSuperFolders);
+        const displayPath = targetFolderPath.replace(root + '/', '');
+ 
+        if (document.getElementById('include-ini-toggle').checked) {
+            await syncExtIni(root);
+        } else {
+            addLog(`מדלג על עדכון ext.ini (מעלה שאלה בלבד).`, '#aaaaaa');
+        }
+ 
+        if(mode === 'american') {
+            const map = {'Q.wav': 'f_q', 'A.wav': 'f_a', 'B.wav': 'f_b', 'C.wav': 'f_c', 'D.wav': 'f_d'};
+            for(let [targetName, id] of Object.entries(map)) {
+                const f = document.getElementById(id).files[0];
+                if(f) {
+                    addLog(`ממיר ${f.name} -> ${displayPath}/${targetName}...`, '#cccccc');
+                    const wavBlob = await convertToTelephonyWav(f);
+                    await uploadFile(wavBlob, `${targetFolderPath}/${targetName}`, targetName);
+                }
+            }
+        } else {
+            const f = document.getElementById('f_yn').files[0];
+            if(f) {
+                const targetName = `${document.getElementById('yn_val').value}.wav`;
+                addLog(`ממיר ${f.name} -> ${displayPath}/${targetName}...`, '#cccccc');
+                const wavBlob = await convertToTelephonyWav(f);
+                await uploadFile(wavBlob, `${targetFolderPath}/${targetName}`, targetName);
+            }
+        }
+        addLog(`סיום פעולה בתיקייה ${displayPath}.`);
+        closeModal();
+    }
+ 
+    async function uploadFile(blob, rawPath, customFileName) {
+        const cleanRoot = rawPath.startsWith('/') ? rawPath : '/' + rawPath;
+        const path = 'ivr2:' + cleanRoot.replace(/\/+/g, '/');
+        const fileName = customFileName || path.split('/').pop();
+        
+        const fd = new FormData();
+        fd.append('token', token); 
+        fd.append('path', path); 
+        fd.append('file', blob, fileName);
+        
+        try {
+            const r = await fetch(`${API}UploadFile`, {method: 'POST', body: fd});
+            const d = await r.json();
+            if(d.responseStatus === 'OK') {
+                addLog(`הועלה בהצלחה: ${path}`);
+            } else {
+                addLog(`שגיאה בהעלאת ${path}: ${d.message || 'שגיאה לא ידועה'}`, '#ff5555');
+            }
+        } catch(e) { 
+            addLog(`שגיאת רשת בהעלאת ${path}`, '#ff5555'); 
+        }
+    }
+ 
+    async function openModal() {
+        document.getElementById('qModal').style.display = 'flex';
+        updateUI();
+        const root = document.getElementById('path').value.trim();
+        if (root && token) {
+            document.getElementById('q_folder').value = 'טוען...';
+            const state = await analyzeTriviaStructure(root);
+            document.getElementById('q_folder').value = formatFolderNum(state.nextQuestionNum);
+        }
+    }
+    function closeModal() { document.getElementById('qModal').style.display = 'none'; }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        doLogin();
+    });
+</script>
+</body>
+</html>
