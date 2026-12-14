@@ -99,7 +99,7 @@
                     </button>
                     <button onclick="switchTab('portfolio')" id="nav-portfolio" class="nav-btn px-4 py-2.5 rounded-xl font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
                         <i class="fa-solid fa-laptop-code ml-1.5"></i> עבודות לדוגמה
-                        <span id="portfolio-badge" class="mr-1.5 bg-cyan-500/20 text-cyan-300 text-xs px-2 py-0.5 rounded-full">2</span>
+                        <span id="portfolio-badge" class="mr-1.5 bg-cyan-500/20 text-cyan-300 text-xs px-2 py-0.5 rounded-full">0</span>
                     </button>
                     <button onclick="switchTab('contact')" id="nav-contact" class="nav-btn px-4 py-2.5 rounded-xl font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
                         <i class="fa-solid fa-envelope ml-1.5"></i> צור קשר
@@ -142,7 +142,6 @@
         <!-- לשונית 1: דף הבית ולמה דווקא אנחנו -->
         <!-- ========================================================= -->
         <section id="tab-home" class="tab-section animate-fade-in">
-            <!-- Hero Section -->
             <div class="hero-bg text-white py-20 lg:py-28 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
                 <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
@@ -165,7 +164,6 @@
                             </button>
                         </div>
 
-                        <!-- מדדי אמון מהירים -->
                         <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-800/80 max-w-lg mx-auto lg:mx-0">
                             <div>
                                 <div class="text-2xl sm:text-3xl font-black text-white">100%</div>
@@ -182,7 +180,6 @@
                         </div>
                     </div>
 
-                    <!-- אלמנט ויזואלי של קוד וממשק -->
                     <div class="lg:col-span-5">
                         <div class="bg-slate-900 rounded-3xl border border-slate-700/80 shadow-2xl overflow-hidden">
                             <div class="bg-slate-800/90 px-4 py-3 flex items-center justify-between border-b border-slate-700">
@@ -215,7 +212,6 @@
                 </div>
             </div>
 
-            <!-- חלק "למה דווקא אנחנו?" -->
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
                 <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
                     <span class="text-blue-600 font-bold tracking-wider uppercase text-sm bg-blue-50 px-4 py-1.5 rounded-full">היתרונות שלנו</span>
@@ -226,7 +222,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                    <!-- כרטיס 1 -->
                     <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl border border-slate-100 transition-all duration-300 group">
                         <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                             <i class="fa-solid fa-puzzle-piece"></i>
@@ -237,7 +232,6 @@
                         </p>
                     </div>
 
-                    <!-- כרטיס 2 -->
                     <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl border border-slate-100 transition-all duration-300 group">
                         <div class="w-14 h-14 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-cyan-600 group-hover:text-white transition-colors">
                             <i class="fa-brands fa-html5"></i>
@@ -248,7 +242,6 @@
                         </p>
                     </div>
 
-                    <!-- כרטיס 3 -->
                     <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl border border-slate-100 transition-all duration-300 group">
                         <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
                             <i class="fa-solid fa-shield-halved"></i>
@@ -259,7 +252,6 @@
                         </p>
                     </div>
 
-                    <!-- כרטיס 4 -->
                     <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl border border-slate-100 transition-all duration-300 group">
                         <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
                             <i class="fa-solid fa-handshake-angle"></i>
@@ -271,7 +263,6 @@
                     </div>
                 </div>
 
-                <!-- באנר קריאה לפעולה תחתון -->
                 <div class="mt-20 bg-slate-900 rounded-3xl p-8 sm:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl">
                     <div class="space-y-3 text-center lg:text-right">
                         <h3 class="text-2xl sm:text-3xl font-extrabold">רוצים לראות את היכולות שלנו בפעולה?</h3>
@@ -285,7 +276,7 @@
         </section>
 
         <!-- ========================================================= -->
-        <!-- לשונית 2: עבודות לדוגמה (קטלוג תוכנות וקבצי HTML) -->
+        <!-- לשונית 2: עבודות לדוגמה -->
         <!-- ========================================================= -->
         <section id="tab-portfolio" class="tab-section hidden animate-fade-in">
             <div class="bg-slate-900 text-white py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
@@ -294,7 +285,6 @@
                         <h1 class="text-3xl sm:text-4xl font-black">עבודות לדוגמה ותוכנות</h1>
                         <p class="text-slate-300 mt-2 text-lg">מאגר הפרויקטים, התוכנות להורדה וכלי ה-HTML של <strong>A.E. הפקות</strong></p>
                     </div>
-                    <!-- כפתור הוספה מהיר למנהל מחובר -->
                     <div id="portfolio-admin-bar" class="hidden">
                         <button onclick="openAdminModal()" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold shadow-lg flex items-center gap-2 transition-all">
                             <i class="fa-solid fa-plus"></i> ניהול והוספת עבודות
@@ -306,7 +296,6 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                 <!-- סרגל סינון וחיפוש -->
                 <div class="bg-white p-4 sm:p-6 rounded-3xl shadow-sm border border-slate-200/80 mb-10 flex flex-col lg:flex-row gap-4 justify-between items-center">
-                    <!-- כפתורי קטגוריות -->
                     <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-center lg:justify-start">
                         <button onclick="filterProjects('all')" class="filter-btn active px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-blue-600 text-white" data-category="all">
                             הכל
@@ -322,24 +311,27 @@
                         </button>
                     </div>
 
-                    <!-- שורת חיפוש -->
                     <div class="relative w-full lg:w-80">
                         <input type="text" id="search-input" oninput="renderProjects()" placeholder="חיפוש לפי שם תוכנה או תיאור..." class="w-full pl-4 pr-11 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all text-sm">
                         <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
                     </div>
                 </div>
 
+                <!-- אינדיקטור טעינה מהענן -->
+                <div id="projects-loading" class="text-center py-16 bg-white rounded-3xl border border-slate-200">
+                    <i class="fa-solid fa-circle-notch fa-spin text-4xl text-blue-600 mb-3"></i>
+                    <p class="text-slate-600 font-bold">טוען עבודות מהענן...</p>
+                </div>
+
                 <!-- מצב ריק -->
                 <div id="projects-empty" class="text-center py-16 bg-white rounded-3xl border border-slate-200 hidden">
                     <i class="fa-solid fa-folder-open text-5xl text-slate-300 mb-4"></i>
-                    <h3 class="text-xl font-bold text-slate-700">לא נמצאו עבודות התואמות לחיפוש</h3>
-                    <p class="text-slate-500 mt-1">נסו לשנות את הסינון או לנקות את שורת החיפוש.</p>
+                    <h3 class="text-xl font-bold text-slate-700">לא נמצאו עבודות</h3>
+                    <p class="text-slate-500 mt-1">נסו לשנות את הסינון או להוסיף עבודות חדשות דרך פאנל הניהול.</p>
                 </div>
 
                 <!-- רשת כרטיסי העבודות -->
-                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- הכרטיסים יוזרקו לכאן דינמית על ידי JavaScript -->
-                </div>
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
             </div>
         </section>
 
@@ -356,7 +348,6 @@
 
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-                    <!-- פרטי התקשרות ישירים -->
                     <div class="lg:col-span-5 space-y-6">
                         <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 space-y-6">
                             <h2 class="text-2xl font-bold text-slate-900">דרכי התקשרות</h2>
@@ -396,7 +387,6 @@
                         </div>
                     </div>
 
-                    <!-- טופס שליחת הודעה -->
                     <div class="lg:col-span-7">
                         <div class="bg-white p-8 sm:p-10 rounded-3xl shadow-sm border border-slate-100">
                             <h2 class="text-2xl font-bold text-slate-900 mb-6">שלחו לנו הודעה ישירה</h2>
@@ -432,7 +422,6 @@
                                 </button>
                             </form>
 
-                            <!-- הודעת אישור לאחר שליחה -->
                             <div id="contact-success" class="hidden mt-6 p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-center space-y-2">
                                 <i class="fa-solid fa-circle-check text-4xl text-emerald-500"></i>
                                 <h3 class="text-xl font-bold">הפנייה נשלחה בהצלחה!</h3>
@@ -533,15 +522,14 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- חלון צף (Modal) לגישת מנהל וניהול עבודות לדוגמה -->
+    <!-- חלון צף (Modal) לגישת מנהל וניהול עבודות בענן -->
     <!-- ========================================================= -->
     <div id="admin-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden my-8 border border-slate-200">
-            <!-- כותרת החלון -->
             <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-shield-halved text-cyan-400 text-xl"></i>
-                    <h3 class="font-bold text-lg">פאנל ניהול - A.E. הפקות</h3>
+                    <i class="fa-solid fa-cloud text-cyan-400 text-xl"></i>
+                    <h3 class="font-bold text-lg">ניהול ענן בזמן אמת - A.E. הפקות</h3>
                 </div>
                 <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
@@ -555,7 +543,7 @@
                         <i class="fa-solid fa-lock"></i>
                     </div>
                     <h4 class="text-2xl font-black text-slate-900">כניסת מנהל מערכת</h4>
-                    <p class="text-slate-500 text-sm">הזינו סיסמת מנהל כדי להוסיף, לערוך או להגן בסיסמה על עבודות.</p>
+                    <p class="text-slate-500 text-sm">הזינו סיסמת מנהל כדי להעלות קבצים ולעדכן את האתר מידית.</p>
                 </div>
 
                 <form onsubmit="handleAdminLogin(event)" class="max-w-sm mx-auto space-y-4">
@@ -572,30 +560,24 @@
             <!-- שלב ב': ממשק הניהול לאחר התחברות -->
             <div id="admin-dashboard-view" class="hidden p-6 sm:p-8 space-y-6 max-h-[84vh] overflow-y-auto">
                 
-                <!-- באנר ייצוא קובץ index.html מעודכן ל-GitHub -->
-                <div class="bg-gradient-to-l from-blue-600 to-cyan-600 rounded-2xl p-5 text-white shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div class="space-y-1 text-center sm:text-right">
-                        <div class="font-black text-base flex items-center justify-center sm:justify-start gap-2">
-                            <i class="fa-solid fa-cloud-arrow-up"></i> פרסום שינויים לאתר החי ב-GitHub
+                <!-- סטטוס חיבור לענן -->
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 text-emerald-900">
+                        <i class="fa-solid fa-circle-check text-emerald-600 text-xl"></i>
+                        <div class="text-sm">
+                            <span class="font-bold">מחובר לענן Firebase!</span>
+                            <span class="block text-xs text-emerald-700">כל שמירה או העלאת קובץ מתעדכנת מידית באתר החי לכל הגולשים.</span>
                         </div>
-                        <p class="text-xs text-blue-50 leading-relaxed">
-                            לאחר שהוספת או ערכת עבודות כאן, לחץ על הכפתור להורדת קובץ <strong>index.html</strong> מעודכן והעלה אותו למאגר ב-GitHub כדי שכל הגולשים יראו את השינויים.
-                        </p>
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="downloadUpdatedSiteHTML()" class="px-5 py-3 rounded-xl bg-white hover:bg-blue-50 text-blue-700 font-black text-sm shadow-md transition-all flex items-center gap-2 whitespace-nowrap">
-                            <i class="fa-solid fa-file-arrow-down text-base"></i> הורד index.html מעודכן
-                        </button>
-                        <button onclick="logoutAdmin()" class="px-3.5 py-3 rounded-xl bg-slate-900/40 hover:bg-slate-900/60 text-white text-xs font-bold">
-                            יציאה
-                        </button>
-                    </div>
+                    <button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold shrink-0">
+                        התנתק
+                    </button>
                 </div>
 
                 <!-- טופס הוספת / עריכת עבודה חדשה -->
                 <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
                     <h4 id="admin-form-title" class="text-xl font-black text-slate-900 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-plus-circle text-blue-600"></i> הוספת עבודה / תוכנה חדשה
+                        <i class="fa-solid fa-plus-circle text-blue-600"></i> הוספת עבודה / העלאת קובץ HTML לענן
                     </h4>
                     <form id="project-form" onsubmit="handleSaveProject(event)" class="space-y-4">
                         <input type="hidden" id="edit-project-id" value="">
@@ -603,42 +585,56 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-sm font-bold text-slate-700 mb-1">שם התוכנה / הפרויקט *</label>
-                                <input type="text" id="proj-title" required placeholder="למשל: מערכת ניהול לקוחות Pro" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm">
+                                <input type="text" id="proj-title" required placeholder="למשל: טרויה / מחשבון חכם" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm">
                             </div>
                             <div>
                                 <label class="block text-sm font-bold text-slate-700 mb-1">קטגוריה *</label>
                                 <select id="proj-category" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm">
-                                    <option value="software">תוכנות וכלים</option>
                                     <option value="html">כלי רשת ו-HTML (רץ בדפדפן)</option>
+                                    <option value="software">תוכנות וכלים</option>
                                     <option value="systems">מערכות ניהול</option>
                                 </select>
                             </div>
                         </div>
 
+                        <!-- טעינת קובץ HTML מהמחשב ישירות לענן -->
+                        <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2">
+                            <label class="block text-sm font-bold text-blue-950">
+                                <i class="fa-solid fa-file-code text-blue-600 ml-1"></i> בחר קובץ HTML מהמחשב לטעינה אוטומטית
+                            </label>
+                            <div class="flex flex-col sm:flex-row items-center gap-3">
+                                <input type="file" id="proj-file-upload" accept=".html,.htm,.txt" onchange="handleLocalHtmlFileLoad(event)" class="w-full text-sm text-slate-600 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-500 cursor-pointer">
+                                <span id="upload-status" class="text-xs font-bold text-emerald-700 whitespace-nowrap hidden">
+                                    <i class="fa-solid fa-check ml-1"></i> הקובץ נטען ומוכן לשמירה!
+                                </span>
+                            </div>
+                            <p class="text-[11px] text-slate-500">בחירת קובץ HTML מהמחשב תטען אותו אוטומטית לענן ותאפשר הפעלה חיה והורדה מידית (עד 900KB לקובץ).</p>
+                        </div>
+
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-bold text-slate-700 mb-1">גרסה / תגית</label>
-                                <input type="text" id="proj-meta" placeholder="למשל: Web App • גיליונות חישוב" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm">
+                                <label class="block text-sm font-bold text-slate-700 mb-1">תגית / גרסה</label>
+                                <input type="text" id="proj-meta" placeholder="למשל: Web App • גרסה 1.0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm">
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-slate-700 mb-1">קישור להורדת הקובץ</label>
-                                <input type="text" id="proj-download-url" placeholder="apps/my_app.html" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm" dir="ltr">
+                                <label class="block text-sm font-bold text-slate-700 mb-1">קישור חיצוני להורדה (אופציונלי)</label>
+                                <input type="text" id="proj-download-url" placeholder="https://... (לשימוש בקבצים חיצוניים)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm" dir="ltr">
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-sm font-bold text-slate-700 mb-1">קישור להפעלה חיה בדפדפן (עבור קבצי HTML)</label>
-                            <input type="text" id="proj-preview-url" placeholder="apps/my_app.html" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm" dir="ltr">
+                            <label class="block text-sm font-bold text-slate-700 mb-1">קישור חיצוני להפעלה בדפדפן (אופציונלי)</label>
+                            <input type="text" id="proj-preview-url" placeholder="https://... (לשימוש בקישור חיצוני)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm" dir="ltr">
                         </div>
 
                         <div>
-                            <label class="block text-sm font-bold text-slate-700 mb-1">או הדבק קוד HTML ישיר להרצה מידית (אופציונלי)</label>
-                            <textarea id="proj-html-code" rows="2" placeholder="<html>...</html> (אם אין קישור חיצוני, הקוד ירוץ ישירות בתצוגה המקדימה)" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-xs font-mono" dir="ltr"></textarea>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">תוכן קוד ה-HTML (מתמלא אוטומטית בבחירת קובץ מהמחשב)</label>
+                            <textarea id="proj-html-code" rows="2" placeholder="<html>...</html>" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-xs font-mono" dir="ltr"></textarea>
                         </div>
 
                         <div>
                             <label class="block text-sm font-bold text-slate-700 mb-1">תיאור הפרויקט *</label>
-                            <textarea id="proj-desc" required rows="2" placeholder="תארו בקצרה מה התוכנה עושה ומה היתרונות שלה..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm"></textarea>
+                            <textarea id="proj-desc" required rows="2" placeholder="תארו בקצרה מה התוכנה עושה..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm"></textarea>
                         </div>
 
                         <!-- בחירת הגנת סיסמה לפרויקט הספציפי -->
@@ -650,7 +646,7 @@
                                     </div>
                                     <div>
                                         <div class="font-bold text-slate-900 text-sm">הגן על פרויקט זה בסיסמה</div>
-                                        <div class="text-xs text-slate-500">אם מופעל, גולשים יתבקשו להזין סיסמה לפני הורדה או הפעלה</div>
+                                        <div class="text-xs text-slate-500">גולשים יתבקשו להזין סיסמה לפני הורדה או הפעלה</div>
                                     </div>
                                 </div>
                                 <input type="checkbox" id="proj-require-password" onchange="togglePasswordField()" class="w-5 h-5 accent-blue-600 rounded cursor-pointer">
@@ -658,13 +654,13 @@
 
                             <div id="proj-password-wrapper" class="hidden pt-2 border-t border-slate-200/80">
                                 <label class="block text-xs font-bold text-slate-700 mb-1">הגדר סיסמה לפרויקט זה *</label>
-                                <input type="text" id="proj-password-value" placeholder="למשל: AE2026 או 5588" class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 focus:border-blue-500 outline-none text-sm font-mono">
+                                <input type="text" id="proj-password-value" placeholder="למשל: 123" class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 focus:border-blue-500 outline-none text-sm font-mono">
                             </div>
                         </div>
 
                         <div class="flex items-center gap-3 pt-2">
-                            <button type="submit" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-md transition-all flex items-center gap-2">
-                                <i class="fa-solid fa-check"></i> שמור פרויקט ברשימה
+                            <button type="submit" id="save-project-btn" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-md transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> שמור ופרסם מידית באתר
                             </button>
                             <button type="button" id="cancel-edit-btn" onclick="resetProjectForm()" class="hidden px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
                                 ביטול עריכה
@@ -673,100 +669,164 @@
                     </form>
                 </div>
 
-                <!-- הגדרת סיסמת מנהל ראשית -->
+                <!-- הגדרת סיסמת מנהל בענן -->
                 <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
                     <div class="text-sm">
                         <span class="font-bold text-slate-800">סיסמת כניסה לפאנל המנהל:</span>
-                        <span class="text-slate-500 text-xs block sm:inline mr-1">(תישמר בקובץ כשתוריד index.html מעודכן)</span>
                     </div>
-                    <input type="text" id="settings-admin-password" value="1234" class="w-full sm:w-40 px-3 py-2 rounded-xl bg-white border border-slate-300 text-center font-mono text-sm font-bold">
+                    <div class="flex items-center gap-2 w-full sm:w-auto">
+                        <input type="text" id="settings-admin-password" value="1234" class="w-full sm:w-36 px-3 py-2 rounded-xl bg-white border border-slate-300 text-center font-mono text-sm font-bold">
+                        <button type="button" onclick="saveAdminPasswordToCloud()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold whitespace-nowrap">
+                            עדכן סיסמה
+                        </button>
+                    </div>
                 </div>
 
-                <!-- רשימת עבודות קיימות לניהול ומחיקה -->
+                <!-- רשימת עבודות קיימות בענן -->
                 <div>
                     <div class="flex items-center justify-between mb-3">
-                        <h4 class="text-lg font-bold text-slate-900">ניהול עבודות קיימות (<span id="admin-count">2</span>)</h4>
-                        <button onclick="resetToDefaultProjects()" class="text-xs text-slate-400 hover:text-rose-600 underline">איפוס לברירת מחדל</button>
+                        <h4 class="text-lg font-bold text-slate-900">עבודות שמורות בענן (<span id="admin-count">0</span>)</h4>
                     </div>
-                    <div id="admin-projects-list" class="space-y-2.5">
-                        <!-- רשימה תוזרק דינמית -->
-                    </div>
+                    <div id="admin-projects-list" class="space-y-2.5"></div>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- ========================================================= -->
-    <!-- לוגיקת JavaScript עצמאית מלאה -->
+    <!-- חיבור Firebase Firestore + לוגיקת האתר -->
     <!-- ========================================================= -->
-    <script id="app-data-script">
-        // =========================================================
-        // הגדרות מנהל ורשימת הפרויקטים (עודכן אוטומטית מפאנל הניהול)
-        // =========================================================
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { 
+            getFirestore, collection, doc, setDoc, deleteDoc, getDoc, onSnapshot, query, orderBy 
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDr98eDg567Cjp2rRLc2YXMwKxqoVKk7vg",
+            authDomain: "aeeeeeeeeeee-c0061.firebaseapp.com",
+            databaseURL: "https://aeeeeeeeeeee-c0061-default-rtdb.firebaseio.com",
+            projectId: "aeeeeeeeeeee-c0061",
+            storageBucket: "aeeeeeeeeeee-c0061.firebasestorage.app",
+            messagingSenderId: "619049220486",
+            appId: "1:619049220486:web:69de1f2dc668c68bb59407"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
         let ADMIN_PASSWORD = "1234";
-
-        const INITIAL_PROJECTS = [
-            {
-                "id": "proj-1797265700302",
-                "title": "טרויה",
-                "category": "html",
-                "meta": "",
-                "downloadUrl": "apps/ai.html",
-                "previewUrl": "apps/ai.html",
-                "htmlCode": "",
-                "description": "יוצר שאלות טרויה",
-                "requirePassword": true,
-                "password": "123"
-            },
-            {
-                "id": "proj-excel",
-                "title": "חוברת עבודה בדפדפן – Excel Pro",
-                "category": "software",
-                "meta": "Web App • גיליונות חישוב",
-                "description": "כלי גיליונות אלקטרוניים מתקדם בדפדפן הכולל נוסחאות, עיצוב תאים, חישובים אוטומטיים וייצוא נתונים.",
-                "downloadUrl": "apps/excel_pro.html",
-                "previewUrl": "apps/excel_pro.html",
-                "htmlCode": "",
-                "requirePassword": true,
-                "password": "123123"
-            }
-        ];
-    </script>
-
-    <script>
-        const STORAGE_KEY = 'ae_productions_projects_v4';
         let projects = [];
         let currentCategory = 'all';
         let isAdminLoggedIn = false;
         let pendingProtectedAction = null;
 
-        // טעינת נתונים ראשונית
-        function loadProjects() {
+        async function loadAdminPassword() {
             try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    const parsed = JSON.parse(saved);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        projects = parsed;
-                        return;
-                    }
+                const snap = await getDoc(doc(db, "settings", "admin"));
+                if (snap.exists() && snap.data().password) {
+                    ADMIN_PASSWORD = snap.data().password;
                 }
             } catch (e) {
-                console.warn('LocalStorage unavailable, using embedded INITIAL_PROJECTS');
+                console.warn("Using default admin password until configured in Firestore.");
             }
-            projects = JSON.parse(JSON.stringify(INITIAL_PROJECTS));
         }
 
-        function saveProjectsToLocal() {
+        function listenToProjects() {
+            const q = query(collection(db, "projects"), orderBy("createdAt", "desc"));
+            onSnapshot(q, (snapshot) => {
+                projects = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                document.getElementById('projects-loading').classList.add('hidden');
+                renderProjects();
+                if (isAdminLoggedIn) {
+                    renderAdminProjectsList();
+                }
+            }, (error) => {
+                console.error("Firestore error:", error);
+                document.getElementById('projects-loading').innerHTML = `
+                    <p class="text-rose-600 font-bold">שגיאה בחיבור לענן. ודא שהגדרת Rules ב-Firestore (allow read, write: if true;).</p>
+                `;
+            });
+        }
+
+        // קריאת קובץ HTML מהמחשב וטעינתו אוטומטית לשמירה בענן
+        window.handleLocalHtmlFileLoad = function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            if (file.size > 900 * 1024) {
+                showToast("הקובץ גדול מ-900KB. לקבצים גדולים מאוד השתמש בקישור חיצוני.", "error");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                document.getElementById('proj-html-code').value = event.target.result;
+                if (!document.getElementById('proj-title').value.trim()) {
+                    document.getElementById('proj-title').value = file.name.replace(/\.(html|htm)$/i, '');
+                }
+                document.getElementById('upload-status').classList.remove('hidden');
+                showToast("הקובץ נטען! לחץ 'שמור ופרסם מידית באתר'", "success");
+            };
+            reader.readAsText(file, "UTF-8");
+        };
+
+        window.handleSaveProject = async function(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-project-id').value;
+            const requirePassword = document.getElementById('proj-require-password').checked;
+            const passwordValue = requirePassword ? document.getElementById('proj-password-value').value.trim() : '';
+
+            const projectId = editId || ('proj-' + Date.now());
+            const existing = projects.find(p => p.id === projectId);
+
+            const projectData = {
+                title: document.getElementById('proj-title').value.trim(),
+                category: document.getElementById('proj-category').value,
+                meta: document.getElementById('proj-meta').value.trim(),
+                downloadUrl: document.getElementById('proj-download-url').value.trim(),
+                previewUrl: document.getElementById('proj-preview-url').value.trim(),
+                htmlCode: document.getElementById('proj-html-code').value.trim(),
+                description: document.getElementById('proj-desc').value.trim(),
+                requirePassword: requirePassword && Boolean(passwordValue),
+                password: passwordValue,
+                createdAt: existing ? existing.createdAt : Date.now()
+            };
+
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
-            } catch (e) {
-                console.warn('Could not save to localStorage');
+                await setDoc(doc(db, "projects", projectId), projectData);
+                showToast(editId ? "הפרויקט עודכן בענן!" : "העבודה פורסמה באתר החי!", "success");
+                resetProjectForm();
+            } catch (err) {
+                console.error(err);
+                showToast("שגיאה בשמירה לענן. בדוק את הרשאות ה-Rules ב-Firestore.", "error");
             }
-        }
+        };
 
-        // החלפת לשוניות ניווט
-        function switchTab(tabName) {
+        window.deleteProject = async function(id) {
+            try {
+                await deleteDoc(doc(db, "projects", id));
+                showToast("הפרויקט נמחק מהענן", "info");
+            } catch (err) {
+                console.error(err);
+                showToast("שגיאה במחיקה", "error");
+            }
+        };
+
+        window.saveAdminPasswordToCloud = async function() {
+            const newPass = document.getElementById('settings-admin-password').value.trim();
+            if (!newPass) return;
+            try {
+                await setDoc(doc(db, "settings", "admin"), { password: newPass });
+                ADMIN_PASSWORD = newPass;
+                showToast("סיסמת המנהל עודכנה בענן!", "success");
+            } catch (err) {
+                console.error(err);
+                showToast("שגיאה בעדכון הסיסמה", "error");
+            }
+        };
+
+        window.switchTab = function(tabName) {
             document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
             document.getElementById(`tab-${tabName}`).classList.remove('hidden');
 
@@ -778,14 +838,13 @@
                 activeBtn.className = "nav-btn px-4 py-2.5 rounded-xl font-medium transition-all bg-blue-600 text-white shadow-md shadow-blue-600/20";
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        };
 
-        function toggleMobileMenu() {
+        window.toggleMobileMenu = function() {
             document.getElementById('mobile-menu').classList.toggle('hidden');
-        }
+        };
 
-        // סינון קטגוריות בקטלוג
-        function filterProjects(category) {
+        window.filterProjects = function(category) {
             currentCategory = category;
             document.querySelectorAll('.filter-btn').forEach(btn => {
                 if (btn.dataset.category === category) {
@@ -795,10 +854,9 @@
                 }
             });
             renderProjects();
-        }
+        };
 
-        // רינדור כרטיסי העבודות לדוגמה
-        function renderProjects() {
+        window.renderProjects = function() {
             const grid = document.getElementById('projects-grid');
             const emptyState = document.getElementById('projects-empty');
             const searchTerm = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
@@ -823,12 +881,11 @@
             grid.innerHTML = filtered.map(proj => {
                 const catInfo = getCategoryBadge(proj.category);
                 const hasPreview = Boolean(proj.previewUrl || proj.htmlCode);
-                const hasDownload = Boolean(proj.downloadUrl);
+                const hasDownload = Boolean(proj.downloadUrl || proj.htmlCode);
                 const isLocked = Boolean(proj.requirePassword && proj.password);
 
                 return `
                 <article class="bg-white rounded-3xl border ${isLocked ? 'border-amber-200/90' : 'border-slate-200/80'} shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
-                    <!-- באנר עליון לכרטיס -->
                     <div class="h-36 bg-gradient-to-br ${catInfo.gradient} p-6 flex flex-col justify-between relative overflow-hidden">
                         <div class="flex justify-between items-start gap-2 z-10">
                             <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-950/40 text-white backdrop-blur-sm border border-white/10">
@@ -836,7 +893,7 @@
                             </span>
                             <div class="flex items-center gap-1.5">
                                 ${isLocked ? `
-                                    <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 shadow-sm flex items-center gap-1" title="קובץ זה דורש סיסמה">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 shadow-sm flex items-center gap-1">
                                         <i class="fa-solid fa-lock text-[10px]"></i> מוגן בסיסמה
                                     </span>
                                 ` : ''}
@@ -846,14 +903,12 @@
                         <i class="${catInfo.icon} text-7xl text-white/10 absolute -bottom-3 -left-3 transform group-hover:scale-110 transition-transform"></i>
                     </div>
 
-                    <!-- תוכן הכרטיס -->
                     <div class="p-6 flex-grow flex flex-col justify-between space-y-6">
                         <div>
                             <h3 class="text-xl font-extrabold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">${escapeHTML(proj.title)}</h3>
                             <p class="text-slate-600 text-sm leading-relaxed">${escapeHTML(proj.description)}</p>
                         </div>
 
-                        <!-- כפתורי פעולה -->
                         <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2.5">
                             ${hasPreview ? `
                                 <button onclick="requestProjectAccess('${proj.id}', 'preview')" class="flex-1 py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-sm">
@@ -870,7 +925,7 @@
                 </article>
                 `;
             }).join('');
-        }
+        };
 
         function getCategoryBadge(cat) {
             switch(cat) {
@@ -883,10 +938,7 @@
             }
         }
 
-        // =========================================================
-        // טיפול בגישה לפרויקט (בדיקת סיסמה + הורדה ישירה לקבצים מקומיים)
-        // =========================================================
-        function requestProjectAccess(projectId, actionType) {
+        window.requestProjectAccess = function(projectId, actionType) {
             const proj = projects.find(p => p.id === projectId);
             if (!proj) return;
 
@@ -901,9 +953,9 @@
             }
 
             executeProjectAction(proj, actionType);
-        }
+        };
 
-        function verifyProjectPassword(e) {
+        window.verifyProjectPassword = function(e) {
             e.preventDefault();
             if (!pendingProtectedAction) return;
 
@@ -918,30 +970,40 @@
             } else {
                 document.getElementById('locked-project-error').classList.remove('hidden');
             }
-        }
+        };
 
-        function closeProjectPasswordModal() {
+        window.closeProjectPasswordModal = function() {
             document.getElementById('project-password-modal').classList.add('hidden');
             pendingProtectedAction = null;
-        }
+        };
 
         function executeProjectAction(proj, actionType) {
-            if (actionType === 'download' && proj.downloadUrl) {
-                const a = document.createElement('a');
-                a.href = proj.downloadUrl;
-                const fileName = proj.downloadUrl.split('/').pop() || 'project.html';
-                a.setAttribute('download', fileName);
-                a.target = '_blank';
-                a.rel = 'noopener noreferrer';
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
+            if (actionType === 'download') {
+                if (proj.downloadUrl) {
+                    const a = document.createElement('a');
+                    a.href = proj.downloadUrl;
+                    a.setAttribute('download', proj.title || 'download');
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                } else if (proj.htmlCode) {
+                    const blob = new Blob([proj.htmlCode], { type: "text/html;charset=utf-8" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${proj.title || 'app'}.html`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    URL.revokeObjectURL(url);
+                }
             } else if (actionType === 'preview') {
                 openPreviewModal(proj);
             }
         }
 
-        // פתיחת תצוגה חיה לקבצי HTML
         function openPreviewModal(proj) {
             const modal = document.getElementById('preview-modal');
             const iframe = document.getElementById('preview-iframe');
@@ -958,24 +1020,23 @@
             } else if (proj.htmlCode) {
                 iframe.removeAttribute('src');
                 iframe.srcdoc = proj.htmlCode;
-                extLink.classList.add('hidden');
+                const blob = new Blob([proj.htmlCode], { type: "text/html;charset=utf-8" });
+                extLink.href = URL.createObjectURL(blob);
+                extLink.classList.remove('hidden');
             }
 
             modal.classList.remove('hidden');
         }
 
-        function closePreviewModal() {
+        window.closePreviewModal = function() {
             const modal = document.getElementById('preview-modal');
             const iframe = document.getElementById('preview-iframe');
             modal.classList.add('hidden');
             iframe.src = 'about:blank';
             iframe.removeAttribute('srcdoc');
-        }
+        };
 
-        // =========================================================
-        // ניהול גישת מנהל (Admin Panel)
-        // =========================================================
-        function openAdminModal() {
+        window.openAdminModal = function() {
             document.getElementById('admin-modal').classList.remove('hidden');
             if (isAdminLoggedIn) {
                 document.getElementById('admin-login-view').classList.add('hidden');
@@ -988,13 +1049,13 @@
                 document.getElementById('admin-password-input').value = '';
                 setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
             }
-        }
+        };
 
-        function closeAdminModal() {
+        window.closeAdminModal = function() {
             document.getElementById('admin-modal').classList.add('hidden');
-        }
+        };
 
-        function handleAdminLogin(e) {
+        window.handleAdminLogin = function(e) {
             e.preventDefault();
             const pass = document.getElementById('admin-password-input').value;
             if (pass === ADMIN_PASSWORD) {
@@ -1011,18 +1072,18 @@
             } else {
                 showToast("סיסמת מנהל שגויה, נסו שוב", "error");
             }
-        }
+        };
 
-        function logoutAdmin() {
+        window.logoutAdmin = function() {
             isAdminLoggedIn = false;
             document.getElementById('admin-lock-icon').className = "fa-solid fa-lock text-cyan-400";
             document.getElementById('admin-btn-text').textContent = "גישת מנהל";
             document.getElementById('portfolio-admin-bar').classList.add('hidden');
             closeAdminModal();
             showToast("התנתקת ממצב ניהול", "info");
-        }
+        };
 
-        function togglePasswordField() {
+        window.togglePasswordField = function() {
             const isChecked = document.getElementById('proj-require-password').checked;
             const wrapper = document.getElementById('proj-password-wrapper');
             const input = document.getElementById('proj-password-value');
@@ -1035,53 +1096,15 @@
                 input.required = false;
                 input.value = '';
             }
-        }
+        };
 
-        function handleSaveProject(e) {
-            e.preventDefault();
-            const editId = document.getElementById('edit-project-id').value;
-            const requirePassword = document.getElementById('proj-require-password').checked;
-            const passwordValue = requirePassword ? document.getElementById('proj-password-value').value.trim() : '';
-
-            const projectData = {
-                title: document.getElementById('proj-title').value.trim(),
-                category: document.getElementById('proj-category').value,
-                meta: document.getElementById('proj-meta').value.trim(),
-                downloadUrl: document.getElementById('proj-download-url').value.trim(),
-                previewUrl: document.getElementById('proj-preview-url').value.trim(),
-                htmlCode: document.getElementById('proj-html-code').value.trim(),
-                description: document.getElementById('proj-desc').value.trim(),
-                requirePassword: requirePassword && Boolean(passwordValue),
-                password: passwordValue
-            };
-
-            if (editId) {
-                const idx = projects.findIndex(p => p.id === editId);
-                if (idx !== -1) {
-                    projects[idx] = { ...projects[idx], ...projectData };
-                }
-                showToast("הפרויקט עודכן! זכור להוריד index.html מעודכן להעלאה ל-GitHub", "success");
-            } else {
-                projects.unshift({
-                    id: 'proj-' + Date.now(),
-                    ...projectData
-                });
-                showToast("העבודה נוספה! לחץ למעלה על 'הורד index.html מעודכן' כדי לפרסם", "success");
-            }
-
-            saveProjectsToLocal();
-            renderProjects();
-            renderAdminProjectsList();
-            resetProjectForm();
-        }
-
-        function editProject(id) {
+        window.editProject = function(id) {
             const proj = projects.find(p => p.id === id);
             if (!proj) return;
 
             document.getElementById('edit-project-id').value = proj.id;
             document.getElementById('proj-title').value = proj.title || '';
-            document.getElementById('proj-category').value = proj.category || 'software';
+            document.getElementById('proj-category').value = proj.category || 'html';
             document.getElementById('proj-meta').value = proj.meta || '';
             document.getElementById('proj-download-url').value = proj.downloadUrl || '';
             document.getElementById('proj-preview-url').value = proj.previewUrl || '';
@@ -1096,32 +1119,17 @@
             document.getElementById('admin-form-title').innerHTML = '<i class="fa-solid fa-pen-to-square text-amber-500"></i> עריכת עבודה קיימת';
             document.getElementById('cancel-edit-btn').classList.remove('hidden');
             document.getElementById('admin-dashboard-view').scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        };
 
-        function resetProjectForm() {
+        window.resetProjectForm = function() {
             document.getElementById('project-form').reset();
             document.getElementById('edit-project-id').value = '';
             document.getElementById('proj-require-password').checked = false;
+            document.getElementById('upload-status').classList.add('hidden');
             togglePasswordField();
-            document.getElementById('admin-form-title').innerHTML = '<i class="fa-solid fa-plus-circle text-blue-600"></i> הוספת עבודה / תוכנה חדשה';
+            document.getElementById('admin-form-title').innerHTML = '<i class="fa-solid fa-plus-circle text-blue-600"></i> הוספת עבודה / העלאת קובץ HTML לענן';
             document.getElementById('cancel-edit-btn').classList.add('hidden');
-        }
-
-        function deleteProject(id) {
-            projects = projects.filter(p => p.id !== id);
-            saveProjectsToLocal();
-            renderProjects();
-            renderAdminProjectsList();
-            showToast("הפרויקט הוסר מהרשימה", "info");
-        }
-
-        function resetToDefaultProjects() {
-            localStorage.removeItem(STORAGE_KEY);
-            projects = JSON.parse(JSON.stringify(INITIAL_PROJECTS));
-            renderProjects();
-            renderAdminProjectsList();
-            showToast("הרשימה אופסה לברירת המחדל", "info");
-        }
+        };
 
         function renderAdminProjectsList() {
             const listEl = document.getElementById('admin-projects-list');
@@ -1154,94 +1162,13 @@
             }).join('');
         }
 
-        // =========================================================
-        // יצירת והורדת קובץ index.html מעודכן ונקי מוכן להעלאה ל-GitHub
-        // =========================================================
-        function downloadUpdatedSiteHTML() {
-            const newAdminPass = document.getElementById('settings-admin-password').value.trim();
-            if (newAdminPass) {
-                ADMIN_PASSWORD = newAdminPass;
-            }
-
-            const cloneDoc = document.documentElement.cloneNode(true);
-            
-            // ניקוי סקריפטים ותגיות שמוזרקים אוטומטית על ידי הדפדפן / Tailwind / תוספים
-            cloneDoc.querySelectorAll('style:not(#custom-styles)').forEach(el => el.remove());
-            cloneDoc.querySelectorAll('script[src*="netfree"], script[src*="injection"], iframe, .email-autocomplete-ext, #netfree-popup-window').forEach(el => {
-                if (el.parentElement && el.parentElement.style && el.parentElement.style.left === '-9999px') {
-                    el.parentElement.remove();
-                } else {
-                    el.remove();
-                }
-            });
-
-            const adminModal = cloneDoc.querySelector('#admin-modal');
-            if (adminModal) adminModal.classList.add('hidden');
-            
-            const passModal = cloneDoc.querySelector('#project-password-modal');
-            if (passModal) passModal.classList.add('hidden');
-            
-            const prevModal = cloneDoc.querySelector('#preview-modal');
-            if (prevModal) prevModal.classList.add('hidden');
-
-            const portfolioAdminBar = cloneDoc.querySelector('#portfolio-admin-bar');
-            if (portfolioAdminBar) portfolioAdminBar.classList.add('hidden');
-
-            const adminLockIcon = cloneDoc.querySelector('#admin-lock-icon');
-            if (adminLockIcon) adminLockIcon.className = "fa-solid fa-lock text-cyan-400";
-
-            const adminBtnText = cloneDoc.querySelector('#admin-btn-text');
-            if (adminBtnText) adminBtnText.textContent = "גישת מנהל";
-
-            const toastContainer = cloneDoc.querySelector('#toast-container');
-            if (toastContainer) toastContainer.innerHTML = '';
-
-            const projectsGrid = cloneDoc.querySelector('#projects-grid');
-            if (projectsGrid) projectsGrid.innerHTML = '';
-
-            const adminList = cloneDoc.querySelector('#admin-projects-list');
-            if (adminList) adminList.innerHTML = '';
-
-            cloneDoc.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
-            const homeSec = cloneDoc.querySelector('#tab-home');
-            if (homeSec) homeSec.classList.remove('hidden');
-
-            const dataScript = cloneDoc.querySelector('#app-data-script');
-            if (dataScript) {
-                dataScript.textContent = `
-        // =========================================================
-        // הגדרות מנהל ורשימת הפרויקטים (עודכן אוטומטית מפאנל הניהול)
-        // =========================================================
-        let ADMIN_PASSWORD = ${JSON.stringify(ADMIN_PASSWORD)};
-
-        const INITIAL_PROJECTS = ${JSON.stringify(projects, null, 12)};
-    `;
-            }
-
-            const finalHTML = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
-            const blob = new Blob([finalHTML], { type: "text/html;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = "index.html";
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            URL.revokeObjectURL(url);
-
-            showToast("הקובץ index.html המעודכן הורד! העלה אותו ל-GitHub", "success");
-        }
-
-        // טופס צור קשר
-        function handleContactSubmit(e) {
+        window.handleContactSubmit = function(e) {
             e.preventDefault();
             document.getElementById('contact-form').classList.add('hidden');
             document.getElementById('contact-success').classList.remove('hidden');
             showToast("תודה! פנייתך התקבלה ב-A.E. הפקות", "success");
-        }
+        };
 
-        // הודעות Toast מעוצבות
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const colors = {
@@ -1277,11 +1204,8 @@
                 .replace(/'/g, '&#039;');
         }
 
-        // אתחול בטעינת העמוד
-        window.addEventListener('DOMContentLoaded', () => {
-            loadProjects();
-            renderProjects();
-        });
+        loadAdminPassword();
+        listenToProjects();
     </script>
 </body>
 </html>
