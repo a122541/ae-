@@ -516,7 +516,7 @@
                 </div>
             </div>
             <div class="flex-grow bg-slate-100 relative">
-                <iframe id="preview-iframe" class="w-full h-full border-0" sandbox="allow-scripts allow-forms allow-same-origin allow-popups"></iframe>
+                <iframe id="preview-iframe" class="w-full h-full border-0"></iframe>
             </div>
         </div>
     </div>
@@ -720,6 +720,7 @@
         let currentCategory = 'all';
         let isAdminLoggedIn = false;
         let pendingProtectedAction = null;
+        let currentPreviewBlobUrl = null;
 
         async function loadAdminPassword() {
             try {
@@ -1012,17 +1013,24 @@
 
             titleEl.textContent = proj.title;
 
+            if (currentPreviewBlobUrl) {
+                URL.revokeObjectURL(currentPreviewBlobUrl);
+                currentPreviewBlobUrl = null;
+            }
+
             if (proj.previewUrl) {
-                iframe.removeAttribute('srcdoc');
                 iframe.src = proj.previewUrl;
                 extLink.href = proj.previewUrl;
                 extLink.classList.remove('hidden');
             } else if (proj.htmlCode) {
-                iframe.removeAttribute('src');
-                iframe.srcdoc = proj.htmlCode;
                 const blob = new Blob([proj.htmlCode], { type: "text/html;charset=utf-8" });
-                extLink.href = URL.createObjectURL(blob);
+                currentPreviewBlobUrl = URL.createObjectURL(blob);
+                iframe.src = currentPreviewBlobUrl;
+                extLink.href = currentPreviewBlobUrl;
                 extLink.classList.remove('hidden');
+            } else {
+                showToast("לא נמצא קוד HTML להפעלה בפרויקט זה. ערוך את הפרויקט וטען את הקובץ מחדש.", "error");
+                return;
             }
 
             modal.classList.remove('hidden');
@@ -1033,7 +1041,10 @@
             const iframe = document.getElementById('preview-iframe');
             modal.classList.add('hidden');
             iframe.src = 'about:blank';
-            iframe.removeAttribute('srcdoc');
+            if (currentPreviewBlobUrl) {
+                URL.revokeObjectURL(currentPreviewBlobUrl);
+                currentPreviewBlobUrl = null;
+            }
         };
 
         window.openAdminModal = function() {
