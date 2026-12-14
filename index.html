@@ -501,7 +501,6 @@
         const SITE_BASE_URL = `https://${GITHUB_OWNER}.github.io/${GITHUB_REPO}`;
         const ADMIN_PASSWORD = "1234";
 
-        // קליטה אוטומטית של מפתחות מכתובת ה-URL (?token=... ו-?gemini_key=...)
         (function initKeysFromUrl() {
             const params = new URLSearchParams(window.location.search);
             let changed = false;
@@ -579,32 +578,65 @@
             return await putRes.json();
         }
 
-        // ניתוח קוד ה-HTML בעזרת חילוץ מקומי + Gemini AI עם מעבר אוטומטי בין מודלים
+        // זיהוי אוטומטי של המודלים הפעילים בחשבון + חילוץ מקומי מיידי כגיבוי
+        async function getAvailableGeminiModels(apiKey) {
+            const fallback = ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-3-flash-preview'];
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+                if (!res.ok) return fallback;
+                const data = await res.json();
+                const valid = (data.models || [])
+                    .filter(m => (m.supportedGenerationMethods || []).includes('generateContent') && m.name.includes('gemini'))
+                    .map(m => m.name.replace('models/', ''));
+                // העדפת מודלי flash מהירים וחדשים
+                const sorted = [
+                    ...valid.filter(n => n.includes('3.8-flash') || n.includes('3-flash') || n.includes('2.5-flash')),
+                    ...valid.filter(n => n.includes('flash'))
+                ];
+                return sorted.length > 0 ? [...new Set(sorted)] : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
         window.triggerAiAnalysis = async function() {
             if (!pendingHtmlFile || !pendingHtmlFile.content) return;
 
-            // 1. חילוץ מיידי מתוך קוד ה-HTML עצמו (עובד תמיד ב-0 שניות)
+            // 1. חילוץ חכם מתוך קוד ה-HTML עצמו (עובד תמיד ב-0 שניות)
             try {
                 const parser = new DOMParser();
                 const doc = parser.parseFromString(pendingHtmlFile.content, 'text/html');
-                const htmlTitle = doc.querySelector('title')?.textContent?.trim();
-                const h1Text = doc.querySelector('h1')?.textContent?.trim();
-                const metaDesc = doc.querySelector('meta[name="description"]')?.getAttribute('content')?.trim();
+                const htmlTitle = doc.querySelector('title')?.textContent?.trim() || '';
+                const headings = Array.from(doc.querySelectorAll('h1, h2, h3'))
+                    .map(el => el.textContent.replace(/\s+/g, ' ').trim())
+                    .filter(t => t.length > 2 && t.length < 80);
+                const paragraphs = Array.from(doc.querySelectorAll('p, .subtitle, .desc'))
+                    .map(el => el.textContent.replace(/\s+/g, ' ').trim())
+                    .filter(t => t.length > 10 && t.length < 200);
+                const buttons = Array.from(doc.querySelectorAll('button'))
+                    .map(el => el.textContent.replace(/\s+/g, ' ').trim())
+                    .filter(t => t.length > 2 && t.length < 35);
 
-                if (htmlTitle || h1Text) {
-                    document.getElementById('proj-title').value = htmlTitle || h1Text;
+                const cleanTitle = htmlTitle || headings[0] || '';
+                if (cleanTitle) document.getElementById('proj-title').value = cleanTitle;
+
+                const uniqueHeadings = [...new Set(headings)].slice(0, 4);
+                const uniqueButtons = [...new Set(buttons)].slice(0, 5);
+                let autoDesc = paragraphs[0] || '';
+                if (!autoDesc) {
+                    const parts = [];
+                    if (cleanTitle) parts.push(`מערכת "${cleanTitle}" מבית A.E. הפקות.`);
+                    if (uniqueHeadings.length > 1) parts.push(`כוללת ניהול וצפייה ב: ${uniqueHeadings.slice(1).join(', ')}.`);
+                    if (uniqueButtons.length > 0) parts.push(`פעולות מרכזיות בממשק: ${uniqueButtons.join(', ')}.`);
+                    autoDesc = parts.join(' ');
                 }
-                if (metaDesc || h1Text) {
-                    document.getElementById('proj-desc').value = metaDesc || `יישום רשת אינטראקטיבי: ${h1Text || htmlTitle}`;
-                }
+                if (autoDesc) document.getElementById('proj-desc').value = autoDesc;
+                document.getElementById('proj-meta').value = 'Web App • HTML5';
             } catch (e) {}
 
-            // 2. ניתוח חכם עם Gemini AI
+            // 2. ניתוח ושדרוג עם Gemini AI
             const apiKey = (localStorage.getItem('ae_gemini_key') || '').trim();
-            if (!apiKey) {
-                showToast("חסר מפתח Gemini AI — הזן מפתח AIzaSy למעלה", "info");
-                return;
-            }
+            if (!apiKey) return;
 
             const banner = document.getElementById('ai-analyzing-banner');
             banner.classList.remove('hidden');
@@ -612,54 +644,50 @@
             const codeSample = pendingHtmlFile.content.slice(0, 12000);
             const prompt = `אתה קופירייטר עבור חברת הפיתוח "A.E. הפקות".
 נתח את קוד ה-HTML הבא והחזר אך ורק אובייקט JSON תקין (בלי הסברים מסביב) במבנה הזה:
-{"title":"שם קצר וקליט בעברית","category":"html","meta":"Web App • כלי חכם","description":"תיאור ברור ומושך בן 2 משפטים בעברית על מה שהכלי עושה"}
+{"title":"שם קצר וקליט בעברית","category":"html","meta":"Web App • כלי חכם","description":"תיאור ברור ומושך בן 2-3 משפטים בעברית על מה שהכלי עושה"}
 (הערך של category חייב להיות אחד מאלו: html, software, systems).
 
 הקוד:
 ${codeSample}`;
 
-            const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
-            let lastError = 'לא התקבלה תשובה';
-
             try {
-                for (const model of models) {
+                const models = await getAvailableGeminiModels(apiKey);
+                let lastError = 'לא נמצא מודל זמין';
+
+                for (const model of models.slice(0, 4)) {
                     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
                     const response = await fetch(url, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            contents: [{ parts: [{ text: prompt }] }]
-                        })
+                        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
                     });
 
                     const data = await response.json();
-
                     if (response.ok && data.candidates?.[0]?.content?.parts?.[0]?.text) {
                         const rawText = data.candidates[0].content.parts[0].text;
                         const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-                        if (!jsonMatch) throw new Error("תשובת AI לא תקינה: " + rawText.slice(0, 80));
+                        if (jsonMatch) {
+                            const parsed = JSON.parse(jsonMatch[0]);
+                            if (parsed.title) document.getElementById('proj-title').value = parsed.title;
+                            if (parsed.category && ['html', 'software', 'systems'].includes(parsed.category)) {
+                                document.getElementById('proj-category').value = parsed.category;
+                            }
+                            if (parsed.meta) document.getElementById('proj-meta').value = parsed.meta;
+                            if (parsed.description) document.getElementById('proj-desc').value = parsed.description;
 
-                        const parsed = JSON.parse(jsonMatch[0]);
-                        if (parsed.title) document.getElementById('proj-title').value = parsed.title;
-                        if (parsed.category && ['html', 'software', 'systems'].includes(parsed.category)) {
-                            document.getElementById('proj-category').value = parsed.category;
+                            document.getElementById('regenerate-ai-btn').classList.remove('hidden');
+                            showToast(`ה-AI (${model}) ניסח ומילא את הפרטים בהצלחה!`, "success");
+                            return;
                         }
-                        if (parsed.meta) document.getElementById('proj-meta').value = parsed.meta;
-                        if (parsed.description) document.getElementById('proj-desc').value = parsed.description;
-
-                        document.getElementById('regenerate-ai-btn').classList.remove('hidden');
-                        showToast(`ה-AI (${model}) ניתח ומילא את הפרטים בהצלחה!`, "success");
-                        return;
                     } else {
                         lastError = data.error?.message || `HTTP ${response.status}`;
-                        console.warn(`Model ${model} failed:`, lastError);
                     }
                 }
 
-                throw new Error(lastError);
+                showToast("מולא תיאור מהקובץ (שגיאת AI: " + lastError + ")", "info");
             } catch (err) {
-                console.error("Gemini Full Error:", err);
-                showToast("שגיאת AI: " + err.message, "error");
+                console.error("Gemini Error:", err);
+                showToast("מולא תיאור מהקובץ: " + err.message, "info");
             } finally {
                 banner.classList.add('hidden');
             }
