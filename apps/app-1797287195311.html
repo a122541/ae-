@@ -1,0 +1,38 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>תוכנת איסוף</title><style>
+body{font-family:Arial,sans-serif;margin:16px;background:#fff;color:#111}button,input,select,textarea{font:inherit;padding:6px;margin:3px}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:4px;text-align:right}h2{margin:8px 0}
+.lab{display:inline-block;width:63mm;height:33mm;padding:4mm;box-sizing:border-box;overflow:hidden;vertical-align:top}
+.letter{white-space:pre-wrap;page-break-after:always;font-size:15pt}.pg{page-break-after:always}
+@media print{.np{display:none}body{margin:0}}</style></head><body>
+<div class="np">
+<button onclick="go('rep')">דוחות איסוף</button><button onclick="go('col')">הזנת גבייה</button><button onclick="go('mail')">מכתבים ומדבקות</button><button onclick="go('don')">תורמים</button>
+<hr>טעינת נתונים / גיבוי: <input type="file" accept=".json" onchange="load(this.files[0])"><button onclick="backup()">שמור גיבוי</button> <span id="st"></span>
+<div>מגבית: <input id="camp" value="תשפ״ז"> עיר: <select id="city" onchange="draw()"></select> חיפוש: <input id="q" oninput="draw()"></div><div id="ctl"></div></div>
+<div id="out"></div>
+<script>
+let D={donors:[]},tab='rep';const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const name=d=>[d.title,d.first,d.last,d.suf].filter(Boolean).join(' ');
+const KEYS=['3','2','1','03','02','01','דוח משני'];
+const hh=()=>KEYS.map(k=>`<th>${k}</th>`).join(''),hc=d=>KEYS.map(k=>`<td>${esc((d.hist||{})[k])}</td>`).join('');
+const paid=d=>d.pay.filter(p=>p.c===$('camp').value).reduce((a,p)=>a+p.s,0);
+function save(){try{localStorage.setItem('isuf',JSON.stringify(D));$('st').textContent='נשמר'}catch(e){$('st').textContent='השמירה האוטומטית נכשלה, יש לשמור גיבוי'}}
+function cities(){const v=$('city').value;$('city').innerHTML='<option value="">הכל</option>'+[...new Set(D.donors.map(d=>d.city).filter(Boolean))].sort().map(c=>`<option>${esc(c)}</option>`).join('');$('city').value=v}
+async function load(f){if(!f)return;try{const j=JSON.parse(await f.text());if(!Array.isArray(j.donors))throw 0;if(D.donors.length&&!window.confirm('להחליף את הנתונים הקיימים?'))return;const old=new Map(D.donors.map(d=>[d.id,d]));j.donors.forEach(d=>{const o=old.get(d.id);if(o&&!d.pay.length)d.pay=o.pay});D=j;save();cities();draw()}catch(e){$('st').textContent='קובץ לא תקין'}}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='גיבוי-'+new Date().toISOString().slice(0,10)+'.json';a.click()}
+function list(){const c=$('city').value,q=$('q').value.trim();return D.donors.filter(d=>!d.del&&(!c||d.city===c)&&(!q||(name(d)+' '+d.street+' '+d.phone+' '+d.id).includes(q))).sort((a,b)=>(a.city+a.street).localeCompare(b.city+b.street,'he')||parseInt(a.house||0)-parseInt(b.house||0))}
+function go(t){tab=t;$('ctl').innerHTML=t==='rep'?'<label><input type="checkbox" id="open" onchange="draw()">רק מי שטרם שילם</label><button onclick="print()">הדפסה</button>':t==='mail'?'<select id="kind" onchange="draw()"><option value="l">מכתבים</option><option value="s">מדבקות</option></select><button onclick="print()">הדפסה</button><br><textarea id="txt" rows="6" cols="70" oninput="draw()">לכבוד {שם}\n{כתובת}\n\nשלום רב,\n\nנודה על תרומתכם בסך {סכום} ₪.\n\nבברכה</textarea>':t==='don'?'<button onclick="add()">תורם חדש</button>':'';draw()}
+function draw(){let L=list(),h='';
+if(tab==='rep'){if($('open').checked)L=L.filter(d=>!paid(d));const g={};L.forEach(d=>(g[d.city+' – '+d.street]??=[]).push(d));
+h=Object.entries(g).map(([k,a])=>`<h2>${esc(k)}</h2><table><tr><th>בית</th><th>שם</th><th>טלפון</th><th>נוכחי</th>${hh()}<th>שולם</th><th>נגבה / הערה</th></tr>${a.map(d=>`<tr><td>${esc(d.house)}</td><td>${esc(name(d))}</td><td>${esc(d.phone)}</td><td>${d.amt||''}</td>${hc(d)}<td>${paid(d)||''}</td><td style="width:22%"></td></tr>`).join('')}</table>`).join('')}
+else if(tab==='col'){const sum=D.donors.reduce((a,d)=>a+paid(d),0);h=`<h2>נגבה במגבית: ${sum.toLocaleString()} ₪</h2><table><tr><th>שם</th><th>כתובת</th><th>נוכחי</th>${hh()}<th>שולם</th><th>הוספת תשלום (Enter)</th></tr>${L.slice(0,100).map(d=>`<tr><td>${esc(name(d))}</td><td>${esc(d.street+' '+d.house+', '+d.city)}</td><td>${d.amt||''}</td>${hc(d)}<td>${paid(d)||''}</td><td><input type="number" onkeydown="if(event.key==='Enter')pay('${esc(d.id)}',this.value)"></td></tr>`).join('')}</table><p class="np">מוצגים עד 100. לתיקון טעות מקלידים סכום שלילי.</p>`}
+else if(tab==='mail'){h=$('kind').value==='s'?L.map(d=>`<div class="lab">${esc(name(d))}<br>${esc(d.street+' '+d.house)}<br>${esc(d.city)}</div>`).join(''):L.map(d=>`<div class="letter">${esc($('txt').value).replace(/{שם}/g,()=>esc(name(d))).replace(/{כתובת}/g,()=>esc(d.street+' '+d.house+', '+d.city)).replace(/{סכום}/g,d.amt||'____')}</div>`).join('')}
+else h=`<table><tr><th>שם</th><th>כתובת</th><th>טלפון</th><th></th></tr>${L.slice(0,100).map(d=>`<tr><td>${esc(name(d))}</td><td>${esc(d.street+' '+d.house+', '+d.city)}</td><td>${esc(d.phone)}</td><td><button onclick="edit('${esc(d.id)}')">עריכה</button></td></tr>`).join('')}</table>`;
+$('out').innerHTML=h||'<p>אין נתונים להצגה. יש לטעון את קובץ הנתונים.</p>'}
+function pay(id,v){const s=Number(v);if(!s)return;D.donors.find(d=>d.id===id).pay.push({c:$('camp').value,s,t:Date.now()});save();draw()}
+const F={title:'תואר',first:'שם פרטי',last:'משפחה',suf:'סיומת',street:'רחוב',house:'בית',city:'עיר',phone:'טלפון',amt:'סכום',note:'הערות'};
+function edit(id){const d=D.donors.find(d=>d.id===id);$('out').innerHTML=Object.entries(F).map(([k,l])=>`<div>${l}: <input id="f_${k}" value="${esc(d[k])}"></div>`).join('')+`<table><tr>${hh()}</tr><tr>${hc(d)}</tr></table><label><input type="checkbox" id="f_del" ${d.del?'checked':''}>מחוק</label><br><button onclick="done('${esc(id)}')">שמירה</button><button onclick="draw()">ביטול</button>`}
+function done(id){const d=D.donors.find(d=>d.id===id);for(const k in F)d[k]=$('f_'+k).value;d.amt=Number(d.amt)||0;d.del=$('f_del').checked;save();cities();draw()}
+function add(){const id=String(Math.max(0,...D.donors.map(d=>+d.id||0))+1);D.donors.push({id,title:'',first:'',last:'',suf:'',street:'',house:'',city:'',phone:'',amt:0,note:'',del:false,pay:[]});edit(id)}
+try{D=JSON.parse(localStorage.getItem('isuf'))||D}catch(e){}cities();go('rep');
+</script></body></html>
