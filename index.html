@@ -4,84 +4,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A.E. הפקות | פיתוח תוכנה, מערכות וכלי רשת מתקדמים</title>
-    <!-- טעינת גופנים בעברית: Heebo & Assistant -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: {
-                        sans: ['Heebo', 'Assistant', 'sans-serif'],
-                    },
+                    fontFamily: { sans: ['Heebo', 'Assistant', 'sans-serif'] },
                     colors: {
-                        brand: {
-                            dark: '#0f172a',
-                            navy: '#1e293b',
-                            blue: '#3b82f6',
-                            cyan: '#06b6d4',
-                            light: '#f8fafc'
-                        }
+                        brand: { dark: '#0f172a', navy: '#1e293b', blue: '#3b82f6', cyan: '#06b6d4', light: '#f8fafc' }
                     }
                 }
             }
         }
     </script>
-    <style id="custom-styles">
-        body {
-            font-family: 'Heebo', 'Assistant', sans-serif;
-            scroll-behavior: smooth;
-        }
-        .gradient-text {
-            background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    <style>
+        body { font-family: 'Heebo', 'Assistant', sans-serif; scroll-behavior: smooth; }
+        .gradient-text { background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .hero-bg {
             background-color: #0f172a;
             background-image: 
                 radial-gradient(at 80% 0%, rgba(59, 130, 246, 0.18) 0px, transparent 50%),
                 radial-gradient(at 0% 100%, rgba(6, 182, 212, 0.15) 0px, transparent 50%);
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in {
-            animation: fadeIn 0.35s ease-out forwards;
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #94a3b8;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #64748b;
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.35s ease-out forwards; }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
 
-    <!-- התראה צפה (Toast Notification) -->
     <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- סרגל ניווט עליון (Navbar) -->
+    <!-- סרגל ניווט עליון -->
     <header class="bg-slate-900/95 backdrop-blur-md text-white sticky top-0 z-40 border-b border-slate-800 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <!-- לוגו החברה -->
                 <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
                     <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-500/30">
                         <i class="fa-solid fa-code text-white text-xl"></i>
@@ -92,7 +53,6 @@
                     </div>
                 </div>
 
-                <!-- תפריט ניווט למסכים גדולים -->
                 <nav class="hidden md:flex items-center gap-2">
                     <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-4 py-2.5 rounded-xl font-medium transition-all bg-blue-600 text-white shadow-md shadow-blue-600/20">
                         <i class="fa-solid fa-house ml-1.5"></i> דף הבית ולמה אנחנו
@@ -106,14 +66,11 @@
                     </button>
                 </nav>
 
-                <!-- כפתור גישת מנהל + תפריט מובייל -->
                 <div class="flex items-center gap-3">
-                    <button onclick="openAdminModal()" id="header-admin-btn" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all">
+                    <button onclick="openAdminModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all">
                         <i id="admin-lock-icon" class="fa-solid fa-lock text-cyan-400"></i>
                         <span id="admin-btn-text" class="hidden sm:inline">גישת מנהל</span>
                     </button>
-
-                    <!-- כפתור המבורגר למובייל -->
                     <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700">
                         <i class="fa-solid fa-bars text-xl"></i>
                     </button>
@@ -121,7 +78,6 @@
             </div>
         </div>
 
-        <!-- תפריט נפתח למובייל -->
         <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 pt-3 pb-5 space-y-2">
             <button onclick="switchTab('home'); toggleMobileMenu()" class="w-full text-right px-4 py-3 rounded-xl font-medium text-white bg-slate-800 flex items-center gap-3">
                 <i class="fa-solid fa-house text-cyan-400 w-5"></i> דף הבית ולמה אנחנו
@@ -135,12 +91,8 @@
         </div>
     </header>
 
-    <!-- תוכן ראשי מתחלף לפי לשוניות -->
     <main class="flex-grow">
-
-        <!-- ========================================================= -->
-        <!-- לשונית 1: דף הבית ולמה דווקא אנחנו -->
-        <!-- ========================================================= -->
+        <!-- לשונית 1: דף הבית -->
         <section id="tab-home" class="tab-section animate-fade-in">
             <div class="hero-bg text-white py-20 lg:py-28 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
                 <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -199,11 +151,7 @@
                                 <p class="pl-8 text-slate-300">this.quality = <span class="text-amber-300">100</span>;</p>
                                 <p class="pl-4">}</p>
                                 <p class="pl-4 mt-2"><span class="text-blue-400">buildSolution</span>() {</p>
-                                <p class="pl-8"><span class="text-purple-400">return</span> {</p>
-                                <p class="pl-12 text-slate-300">software: <span class="text-emerald-400">"Custom Desktop & Web"</span>,</p>
-                                <p class="pl-12 text-slate-300">ux: <span class="text-emerald-400">"Clean & Intuitive"</span>,</p>
-                                <p class="pl-12 text-slate-300">support: <span class="text-emerald-400">"Personal & Direct"</span></p>
-                                <p class="pl-8">};</p>
+                                <p class="pl-8"><span class="text-purple-400">return</span> { software: <span class="text-emerald-400">"Custom Desktop & Web"</span>, ux: <span class="text-emerald-400">"Clean & Intuitive"</span> };</p>
                                 <p class="pl-4">}</p>
                                 <p>}</p>
                             </div>
@@ -227,9 +175,7 @@
                             <i class="fa-solid fa-puzzle-piece"></i>
                         </div>
                         <h3 class="text-xl font-bold text-slate-900 mb-3">תוכנות מותאמות אישית</h3>
-                        <p class="text-slate-600 leading-relaxed text-sm">
-                            במקום להתאים את העסק לתוכנת מדף מוגבלת, אנחנו בונים תוכנה שמותאמת ב-100% לתהליכי העבודה ולצרכים הספציפיים שלך.
-                        </p>
+                        <p class="text-slate-600 leading-relaxed text-sm">במקום להתאים את העסק לתוכנת מדף מוגבלת, אנחנו בונים תוכנה שמותאמת ב-100% לתהליכי העבודה ולצרכים הספציפיים שלך.</p>
                     </div>
 
                     <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl border border-slate-100 transition-all duration-300 group">
@@ -237,9 +183,7 @@
                             <i class="fa-brands fa-html5"></i>
                         </div>
                         <h3 class="text-xl font-bold text-slate-900 mb-3">כלי רשת ו-HTML מתקדמים</h3>
-                        <p class="text-slate-600 leading-relaxed text-sm">
-                            פיתוח יישומי דפדפן, מחשבונים, מערכות עבודה וממשקי ניהול קלים ומהירים שעובדים מכל מחשב ומכשיר נייד ללא התקנה.
-                        </p>
+                        <p class="text-slate-600 leading-relaxed text-sm">פיתוח יישומי דפדפן, מחשבונים, מערכות עבודה וממשקי ניהול קלים ומהירים שעובדים מכל מחשב ומכשיר נייד ללא התקנה.</p>
                     </div>
 
                     <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl border border-slate-100 transition-all duration-300 group">
@@ -247,9 +191,7 @@
                             <i class="fa-solid fa-shield-halved"></i>
                         </div>
                         <h3 class="text-xl font-bold text-slate-900 mb-3">ביצועים, אמינות ואבטחה</h3>
-                        <p class="text-slate-600 leading-relaxed text-sm">
-                            כתיבת קוד נקי ויעיל שעובר בדיקות קפדניות כדי להבטיח יציבות מלאה, מהירות תגובה גבוהה ושמירה על המידע.
-                        </p>
+                        <p class="text-slate-600 leading-relaxed text-sm">כתיבת קוד נקי ויעיל שעובר בדיקות קפדניות כדי להבטיח יציבות מלאה, מהירות תגובה גבוהה ושמירה על המידע.</p>
                     </div>
 
                     <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl border border-slate-100 transition-all duration-300 group">
@@ -257,27 +199,13 @@
                             <i class="fa-solid fa-handshake-angle"></i>
                         </div>
                         <h3 class="text-xl font-bold text-slate-900 mb-3">ליווי ושירות אישי</h3>
-                        <p class="text-slate-600 leading-relaxed text-sm">
-                            עבודה ישירה מול המפתח משלב הרעיון והאפיון הראשוני, דרך ההטמעה ועד לשדרוגים ותוספות עתידיות.
-                        </p>
+                        <p class="text-slate-600 leading-relaxed text-sm">עבודה ישירה מול המפתח משלב הרעיון והאפיון הראשוני, דרך ההטמעה ועד לשדרוגים ותוספות עתידיות.</p>
                     </div>
-                </div>
-
-                <div class="mt-20 bg-slate-900 rounded-3xl p-8 sm:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl">
-                    <div class="space-y-3 text-center lg:text-right">
-                        <h3 class="text-2xl sm:text-3xl font-extrabold">רוצים לראות את היכולות שלנו בפעולה?</h3>
-                        <p class="text-slate-300 text-lg">היכנסו למאגר העבודות לדוגמה שלנו, הורידו תוכנות או התנסו בכלי HTML ישירות בדפדפן.</p>
-                    </div>
-                    <button onclick="switchTab('portfolio')" class="px-8 py-4 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-lg whitespace-nowrap shadow-lg shadow-cyan-500/20 transition-all">
-                        מעבר לעבודות לדוגמה <i class="fa-solid fa-arrow-left mr-2"></i>
-                    </button>
                 </div>
             </div>
         </section>
 
-        <!-- ========================================================= -->
         <!-- לשונית 2: עבודות לדוגמה -->
-        <!-- ========================================================= -->
         <section id="tab-portfolio" class="tab-section hidden animate-fade-in">
             <div class="bg-slate-900 text-white py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
                 <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -294,55 +222,41 @@
             </div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-                <!-- סרגל סינון וחיפוש -->
                 <div class="bg-white p-4 sm:p-6 rounded-3xl shadow-sm border border-slate-200/80 mb-10 flex flex-col lg:flex-row gap-4 justify-between items-center">
                     <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-center lg:justify-start">
-                        <button onclick="filterProjects('all')" class="filter-btn active px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-blue-600 text-white" data-category="all">
-                            הכל
-                        </button>
-                        <button onclick="filterProjects('software')" class="filter-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-slate-100 text-slate-700 hover:bg-slate-200" data-category="software">
-                            <i class="fa-solid fa-desktop ml-1"></i> תוכנות וכלים
-                        </button>
-                        <button onclick="filterProjects('html')" class="filter-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-slate-100 text-slate-700 hover:bg-slate-200" data-category="html">
-                            <i class="fa-brands fa-html5 ml-1"></i> כלי רשת ו-HTML
-                        </button>
-                        <button onclick="filterProjects('systems')" class="filter-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-slate-100 text-slate-700 hover:bg-slate-200" data-category="systems">
-                            <i class="fa-solid fa-server ml-1"></i> מערכות ניהול
-                        </button>
+                        <button onclick="filterProjects('all')" class="filter-btn active px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-blue-600 text-white" data-category="all">הכל</button>
+                        <button onclick="filterProjects('software')" class="filter-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-slate-100 text-slate-700 hover:bg-slate-200" data-category="software">תוכנות וכלים</button>
+                        <button onclick="filterProjects('html')" class="filter-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-slate-100 text-slate-700 hover:bg-slate-200" data-category="html">כלי רשת ו-HTML</button>
+                        <button onclick="filterProjects('systems')" class="filter-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-slate-100 text-slate-700 hover:bg-slate-200" data-category="systems">מערכות ניהול</button>
                     </div>
 
                     <div class="relative w-full lg:w-80">
-                        <input type="text" id="search-input" oninput="renderProjects()" placeholder="חיפוש לפי שם תוכנה או תיאור..." class="w-full pl-4 pr-11 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all text-sm">
+                        <input type="text" id="search-input" oninput="renderProjects()" placeholder="חיפוש לפי שם תוכנה או תיאור..." class="w-full pl-4 pr-11 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm">
                         <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
                     </div>
                 </div>
 
-                <!-- אינדיקטור טעינה מהענן -->
                 <div id="projects-loading" class="text-center py-16 bg-white rounded-3xl border border-slate-200">
                     <i class="fa-solid fa-circle-notch fa-spin text-4xl text-blue-600 mb-3"></i>
-                    <p class="text-slate-600 font-bold">טוען עבודות מהענן...</p>
+                    <p class="text-slate-600 font-bold">טוען עבודות מהמאגר...</p>
                 </div>
 
-                <!-- מצב ריק -->
                 <div id="projects-empty" class="text-center py-16 bg-white rounded-3xl border border-slate-200 hidden">
                     <i class="fa-solid fa-folder-open text-5xl text-slate-300 mb-4"></i>
                     <h3 class="text-xl font-bold text-slate-700">לא נמצאו עבודות</h3>
-                    <p class="text-slate-500 mt-1">נסו לשנות את הסינון או להוסיף עבודות חדשות דרך פאנל הניהול.</p>
+                    <p class="text-slate-500 mt-1">הוסיפו עבודות חדשות דרך פאנל הניהול למעלה.</p>
                 </div>
 
-                <!-- רשת כרטיסי העבודות -->
                 <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
             </div>
         </section>
 
-        <!-- ========================================================= -->
         <!-- לשונית 3: צור קשר -->
-        <!-- ========================================================= -->
         <section id="tab-contact" class="tab-section hidden animate-fade-in">
             <div class="bg-slate-900 text-white py-14 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
                 <div class="max-w-7xl mx-auto text-center max-w-2xl">
                     <h1 class="text-3xl sm:text-4xl font-black">צור קשר עם A.E. הפקות</h1>
-                    <p class="text-slate-300 mt-3 text-lg">יש לכם רעיון לתוכנה, אתר או מערכת ניהול? השאירו פרטים ונחזור אליכם בהקדם לייעוץ ראשוני ללא התחייבות.</p>
+                    <p class="text-slate-300 mt-3 text-lg">יש לכם רעיון לתוכנה, אתר או מערכת ניהול? השאירו פרטים ונחזור אליכם בהקדם.</p>
                 </div>
             </div>
 
@@ -351,38 +265,15 @@
                     <div class="lg:col-span-5 space-y-6">
                         <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 space-y-6">
                             <h2 class="text-2xl font-bold text-slate-900">דרכי התקשרות</h2>
-                            <p class="text-slate-600">נשמח לענות על כל שאלה טכנית, הצעת מחיר לפיתוח מותאם אישית או בקשת סיסמה לתוכנות מוגנות.</p>
-
                             <div class="space-y-4">
                                 <a href="mailto:BRHM2044@GMAIL.COM" class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 hover:bg-blue-50/70 transition-colors">
-                                    <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-envelope text-lg"></i>
-                                    </div>
-                                    <div>
-                                        <div class="text-sm text-slate-500">דואר אלקטרוני</div>
-                                        <div class="font-bold text-slate-900" dir="ltr">BRHM2044@GMAIL.COM</div>
-                                    </div>
+                                    <div class="w-11 h-11 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-envelope text-lg"></i></div>
+                                    <div><div class="text-sm text-slate-500">דואר אלקטרוני</div><div class="font-bold text-slate-900" dir="ltr">BRHM2044@GMAIL.COM</div></div>
                                 </a>
-
                                 <a href="tel:0772301540" class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50/70 transition-colors">
-                                    <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-phone text-lg"></i>
-                                    </div>
-                                    <div>
-                                        <div class="text-sm text-slate-500">טלפון</div>
-                                        <div class="font-bold text-slate-900" dir="ltr">077-2301540</div>
-                                    </div>
+                                    <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-phone text-lg"></i></div>
+                                    <div><div class="text-sm text-slate-500">טלפון</div><div class="font-bold text-slate-900" dir="ltr">077-2301540</div></div>
                                 </a>
-
-                                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50">
-                                    <div class="w-11 h-11 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center shrink-0">
-                                        <i class="fa-solid fa-clock text-lg"></i>
-                                    </div>
-                                    <div>
-                                        <div class="text-sm text-slate-500">שעות פעילות</div>
-                                        <div class="font-bold text-slate-900">ימים א'–ה': 09:00 – 19:00</div>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -394,123 +285,69 @@
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                     <div>
                                         <label class="block text-sm font-bold text-slate-700 mb-2">שם מלא *</label>
-                                        <input type="text" required id="contact-name" placeholder="ישראל ישראלי" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all">
+                                        <input type="text" required placeholder="ישראל ישראלי" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 outline-none">
                                     </div>
                                     <div>
                                         <label class="block text-sm font-bold text-slate-700 mb-2">טלפון או אימייל לחזרה *</label>
-                                        <input type="text" required id="contact-info" placeholder="050-1234567 / mail@site.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all">
+                                        <input type="text" required placeholder="050-1234567" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 outline-none">
                                     </div>
                                 </div>
-
-                                <div>
-                                    <label class="block text-sm font-bold text-slate-700 mb-2">נושא הפנייה</label>
-                                    <select id="contact-subject" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all">
-                                        <option value="פיתוח תוכנה מותאמת אישית">פיתוח תוכנה מותאמת אישית</option>
-                                        <option value="בניית אתר / כלי רשת (HTML)">בניית אתר / כלי רשת (HTML)</option>
-                                        <option value="בקשת סיסמה לתוכנה מהמאגר">בקשת סיסמה לתוכנה מהמאגר</option>
-                                        <option value="אחר">פנייה כללית / אחר</option>
-                                    </select>
-                                </div>
-
                                 <div>
                                     <label class="block text-sm font-bold text-slate-700 mb-2">פרטי הפרויקט או ההודעה *</label>
-                                    <textarea required id="contact-message" rows="4" placeholder="ספרו לנו בקצרה מה תרצו שנפתח עבורכם או איזו תוכנה מעניינת אתכם..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all"></textarea>
+                                    <textarea required rows="4" placeholder="ספרו לנו בקצרה מה תרצו שנפתח עבורכם..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 outline-none"></textarea>
                                 </div>
-
-                                <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-l from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold text-lg shadow-lg shadow-blue-600/25 transition-all flex items-center justify-center gap-2">
-                                    <i class="fa-solid fa-paper-plane"></i> שליחת פנייה
-                                </button>
+                                <button type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-l from-blue-600 to-cyan-500 text-white font-bold text-lg shadow-lg">שליחת פנייה</button>
                             </form>
-
-                            <div id="contact-success" class="hidden mt-6 p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-center space-y-2">
-                                <i class="fa-solid fa-circle-check text-4xl text-emerald-500"></i>
+                            <div id="contact-success" class="hidden mt-6 p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-center">
                                 <h3 class="text-xl font-bold">הפנייה נשלחה בהצלחה!</h3>
-                                <p class="text-sm">תודה שפניתם ל-A.E. הפקות. נחזור אליכם בהקדם האפשרי.</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-
     </main>
 
-    <!-- כותרת תחתונה (Footer) -->
     <footer class="bg-slate-950 text-slate-400 py-10 px-4 sm:px-6 lg:px-8 border-t border-slate-800">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
             <div class="flex items-center gap-2">
                 <span class="text-lg font-black text-white">A.E. <span class="text-cyan-400">הפקות</span></span>
                 <span class="text-sm">© כל הזכויות שמורות</span>
             </div>
-            <div class="flex items-center gap-6 text-sm">
-                <button onclick="switchTab('home')" class="hover:text-white transition-colors">דף הבית</button>
-                <button onclick="switchTab('portfolio')" class="hover:text-white transition-colors">עבודות לדוגמה</button>
-                <button onclick="switchTab('contact')" class="hover:text-white transition-colors">צור קשר</button>
-                <button onclick="openAdminModal()" class="text-cyan-400 hover:text-cyan-300 font-medium flex items-center gap-1">
-                    <i class="fa-solid fa-lock text-xs"></i> ניהול אתר
-                </button>
-            </div>
+            <button onclick="openAdminModal()" class="text-cyan-400 hover:text-cyan-300 font-medium flex items-center gap-1 text-sm">
+                <i class="fa-solid fa-lock text-xs"></i> ניהול אתר
+            </button>
         </div>
     </footer>
 
-    <!-- ========================================================= -->
-    <!-- חלון צף (Modal) לבקשת סיסמה עבור תוכנה מוגנת -->
-    <!-- ========================================================= -->
+    <!-- Modal סיסמה לפרויקט -->
     <div id="project-password-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-slate-200 animate-fade-in">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
             <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-lock text-amber-400 text-lg"></i>
-                    <h3 class="font-bold text-lg">קובץ מוגן בסיסמה</h3>
-                </div>
-                <button onclick="closeProjectPasswordModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+                <h3 class="font-bold text-lg"><i class="fa-solid fa-lock text-amber-400 ml-2"></i>קובץ מוגן בסיסמה</h3>
+                <button onclick="closeProjectPasswordModal()" class="w-8 h-8 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div class="p-6 sm:p-8 space-y-5">
-                <div class="text-center space-y-2">
-                    <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-2xl mx-auto border border-amber-200/60">
-                        <i class="fa-solid fa-key"></i>
-                    </div>
-                    <h4 id="locked-project-name" class="text-xl font-black text-slate-900">שם הפרויקט</h4>
-                    <p class="text-slate-600 text-sm">הגישה להורדה או להפעלת קובץ זה מוגנת. אנא הזינו את הסיסמה שקיבלתם מ-A.E. הפקות:</p>
-                </div>
-
+            <div class="p-6 space-y-4 text-center">
+                <h4 id="locked-project-name" class="text-xl font-black text-slate-900"></h4>
                 <form onsubmit="verifyProjectPassword(event)" class="space-y-4">
-                    <div>
-                        <input type="password" id="locked-project-input" required placeholder="הקלידו סיסמה כאן..." class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none text-center text-lg tracking-widest">
-                        <p id="locked-project-error" class="hidden text-rose-600 text-xs font-bold text-center mt-2">
-                            <i class="fa-solid fa-circle-exclamation ml-1"></i> הסיסמה שהוזנה שגויה. נסו שוב.
-                        </p>
-                    </div>
-                    <div class="flex gap-2.5">
-                        <button type="submit" class="flex-1 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-md transition-all flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-unlock"></i> פתח והמשך
-                        </button>
-                        <button type="button" onclick="closeProjectPasswordModal()" class="px-4 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
-                            ביטול
-                        </button>
-                    </div>
+                    <input type="password" id="locked-project-input" required placeholder="הקלידו סיסמה..." class="w-full px-4 py-3.5 rounded-xl bg-slate-50 border border-slate-300 text-center text-lg">
+                    <p id="locked-project-error" class="hidden text-rose-600 text-xs font-bold">הסיסמה שהוזנה שגויה.</p>
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-blue-600 text-white font-bold">פתח והמשך</button>
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- חלון צף (Modal) להפעלת קבצי HTML בדפדפן (Live Preview) -->
-    <!-- ========================================================= -->
+    <!-- Modal תצוגה חיה -->
     <div id="preview-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-6">
         <div class="bg-white w-full max-w-6xl h-[88vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-slate-700">
             <div class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <h3 id="preview-title" class="font-bold text-base sm:text-lg truncate">תצוגה חיה בדפדפן</h3>
-                </div>
+                <h3 id="preview-title" class="font-bold text-base sm:text-lg truncate">תצוגה חיה</h3>
                 <div class="flex items-center gap-2">
                     <a id="preview-external-link" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs sm:text-sm text-cyan-300 flex items-center gap-1.5">
                         <i class="fa-solid fa-up-right-from-square"></i> פתח בלשונית חדשה
                     </a>
-                    <button onclick="closePreviewModal()" class="w-9 h-9 rounded-xl bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-white flex items-center justify-center transition-colors">
+                    <button onclick="closePreviewModal()" class="w-9 h-9 rounded-xl bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-white flex items-center justify-center">
                         <i class="fa-solid fa-xmark text-lg"></i>
                     </button>
                 </div>
@@ -521,324 +358,314 @@
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- חלון צף (Modal) לגישת מנהל וניהול עבודות בענן -->
-    <!-- ========================================================= -->
+    <!-- Modal ניהול GitHub API -->
     <div id="admin-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden my-8 border border-slate-200">
             <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-cloud text-cyan-400 text-xl"></i>
-                    <h3 class="font-bold text-lg">ניהול ענן בזמן אמת - A.E. הפקות</h3>
-                </div>
-                <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+                <h3 class="font-bold text-lg"><i class="fa-brands fa-github text-cyan-400 ml-2"></i>ניהול קבצים ישיר ב-GitHub - A.E. הפקות</h3>
+                <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
-            <!-- שלב א': מסך התחברות למנהל -->
-            <div id="admin-login-view" class="p-8 space-y-6">
+            <!-- התחברות מנהל -->
+            <div id="admin-login-view" class="p-8 space-y-5">
                 <div class="text-center space-y-2">
-                    <div class="w-16 h-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mx-auto">
-                        <i class="fa-solid fa-lock"></i>
-                    </div>
-                    <h4 class="text-2xl font-black text-slate-900">כניסת מנהל מערכת</h4>
-                    <p class="text-slate-500 text-sm">הזינו סיסמת מנהל כדי להעלות קבצים ולעדכן את האתר מידית.</p>
+                    <h4 class="text-2xl font-black text-slate-900">כניסת מנהל</h4>
+                    <p class="text-slate-500 text-sm">הזינו סיסמת מנהל (ברירת מחדל: 1234).</p>
                 </div>
-
                 <form onsubmit="handleAdminLogin(event)" class="max-w-sm mx-auto space-y-4">
-                    <div>
-                        <label class="block text-sm font-bold text-slate-700 mb-1.5">סיסמת מנהל</label>
-                        <input type="password" id="admin-password-input" required placeholder="הזן סיסמה..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 focus:border-blue-500 outline-none text-center text-lg tracking-widest">
-                    </div>
-                    <button type="submit" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg transition-all">
-                        התחבר למערכת הניהול
-                    </button>
+                    <input type="password" id="admin-password-input" required placeholder="סיסמת מנהל..." class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-center text-lg">
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold">התחבר</button>
                 </form>
             </div>
 
-            <!-- שלב ב': ממשק הניהול לאחר התחברות -->
+            <!-- ממשק ניהול -->
             <div id="admin-dashboard-view" class="hidden p-6 sm:p-8 space-y-6 max-h-[84vh] overflow-y-auto">
                 
-                <!-- סטטוס חיבור לענן -->
-                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-center justify-between gap-4">
-                    <div class="flex items-center gap-3 text-emerald-900">
-                        <i class="fa-solid fa-circle-check text-emerald-600 text-xl"></i>
-                        <div class="text-sm">
-                            <span class="font-bold">מחובר לענן Firebase!</span>
-                            <span class="block text-xs text-emerald-700">כל שמירה או העלאת קובץ מתעדכנת מידית באתר החי לכל הגולשים.</span>
-                        </div>
+                <!-- חיבור טוקן GitHub -->
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-emerald-950 text-sm"><i class="fa-solid fa-key text-emerald-600 ml-1"></i> מפתח גישה (GitHub Token):</span>
+                        <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-bold">התנתק</button>
                     </div>
-                    <button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold shrink-0">
-                        התנתק
-                    </button>
+                    <div class="flex gap-2">
+                        <input type="password" id="github-token-input" placeholder="הדבק כאן טוקן ghp_..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-emerald-300 text-sm font-mono" dir="ltr">
+                        <button type="button" onclick="saveGithubToken()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">שמור טוקן</button>
+                    </div>
+                    <p id="token-status-msg" class="text-xs text-emerald-800">הטוקן נשמר בדפדפן שלך ומחבר את האתר ישירות ל-GitHub.</p>
                 </div>
 
-                <!-- טופס הוספת / עריכת עבודה חדשה -->
+                <!-- טופס העלאת קובץ ופרויקט -->
                 <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-                    <h4 id="admin-form-title" class="text-xl font-black text-slate-900 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-plus-circle text-blue-600"></i> הוספת עבודה / העלאת קובץ HTML לענן
-                    </h4>
+                    <h4 id="admin-form-title" class="text-xl font-black text-slate-900 mb-4">הוספת עבודה / העלאת קובץ HTML אמיתי לאתר</h4>
                     <form id="project-form" onsubmit="handleSaveProject(event)" class="space-y-4">
                         <input type="hidden" id="edit-project-id" value="">
                         
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-sm font-bold text-slate-700 mb-1">שם התוכנה / הפרויקט *</label>
-                                <input type="text" id="proj-title" required placeholder="למשל: טרויה / מחשבון חכם" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm">
+                                <input type="text" id="proj-title" required placeholder="למשל: טרויה" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm">
                             </div>
                             <div>
                                 <label class="block text-sm font-bold text-slate-700 mb-1">קטגוריה *</label>
-                                <select id="proj-category" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm">
-                                    <option value="html">כלי רשת ו-HTML (רץ בדפדפן)</option>
+                                <select id="proj-category" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm">
+                                    <option value="html">כלי רשת ו-HTML</option>
                                     <option value="software">תוכנות וכלים</option>
                                     <option value="systems">מערכות ניהול</option>
                                 </select>
                             </div>
                         </div>
 
-                        <!-- טעינת קובץ HTML מהמחשב ישירות לענן -->
                         <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2">
                             <label class="block text-sm font-bold text-blue-950">
-                                <i class="fa-solid fa-file-code text-blue-600 ml-1"></i> בחר קובץ HTML מהמחשב לטעינה אוטומטית
+                                <i class="fa-solid fa-file-code text-blue-600 ml-1"></i> בחר קובץ HTML מהמחשב (יועלה כקובץ אמיתי לאתר)
                             </label>
-                            <div class="flex flex-col sm:flex-row items-center gap-3">
-                                <input type="file" id="proj-file-upload" accept=".html,.htm,.txt" onchange="handleLocalHtmlFileLoad(event)" class="w-full text-sm text-slate-600 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-500 cursor-pointer">
-                                <span id="upload-status" class="text-xs font-bold text-emerald-700 whitespace-nowrap hidden">
-                                    <i class="fa-solid fa-check ml-1"></i> הקובץ נטען ומוכן לשמירה!
-                                </span>
-                            </div>
-                            <p class="text-[11px] text-slate-500">בחירת קובץ HTML מהמחשב תטען אותו אוטומטית לענן ותאפשר הפעלה חיה והורדה מידית (עד 900KB לקובץ).</p>
+                            <input type="file" id="proj-file-upload" accept=".html,.htm" onchange="handleLocalHtmlFileLoad(event)" class="w-full text-sm text-slate-600 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white cursor-pointer">
+                            <span id="upload-status" class="text-xs font-bold text-emerald-700 hidden block">
+                                <i class="fa-solid fa-check ml-1"></i> הקובץ נטען ומוכן להעלאה ל-GitHub!
+                            </span>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-sm font-bold text-slate-700 mb-1">תגית / גרסה</label>
-                                <input type="text" id="proj-meta" placeholder="למשל: Web App • גרסה 1.0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm">
+                                <input type="text" id="proj-meta" placeholder="למשל: Web App • v1.0" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm">
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-slate-700 mb-1">קישור חיצוני להורדה (אופציונלי)</label>
-                                <input type="text" id="proj-download-url" placeholder="https://... (לשימוש בקבצים חיצוניים)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm" dir="ltr">
+                                <label class="block text-sm font-bold text-slate-700 mb-1">קישור להפעלה / תצוגה</label>
+                                <input type="text" id="proj-preview-url" placeholder="https://a122541.github.io/ae-/apps/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm" dir="ltr">
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-sm font-bold text-slate-700 mb-1">קישור חיצוני להפעלה בדפדפן (אופציונלי)</label>
-                            <input type="text" id="proj-preview-url" placeholder="https://... (לשימוש בקישור חיצוני)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm" dir="ltr">
-                        </div>
-
-                        <div>
-                            <label class="block text-sm font-bold text-slate-700 mb-1">תוכן קוד ה-HTML (מתמלא אוטומטית בבחירת קובץ מהמחשב)</label>
-                            <textarea id="proj-html-code" rows="2" placeholder="<html>...</html>" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-xs font-mono" dir="ltr"></textarea>
+                            <label class="block text-sm font-bold text-slate-700 mb-1">קישור להורדה</label>
+                            <input type="text" id="proj-download-url" placeholder="https://a122541.github.io/ae-/apps/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm" dir="ltr">
                         </div>
 
                         <div>
                             <label class="block text-sm font-bold text-slate-700 mb-1">תיאור הפרויקט *</label>
-                            <textarea id="proj-desc" required rows="2" placeholder="תארו בקצרה מה התוכנה עושה..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm"></textarea>
+                            <textarea id="proj-desc" required rows="2" placeholder="תארו בקצרה מה התוכנה עושה..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm"></textarea>
                         </div>
 
-                        <!-- בחירת הגנת סיסמה לפרויקט הספציפי -->
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                            <label class="flex items-center justify-between cursor-pointer select-none">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
-                                        <i class="fa-solid fa-lock"></i>
-                                    </div>
-                                    <div>
-                                        <div class="font-bold text-slate-900 text-sm">הגן על פרויקט זה בסיסמה</div>
-                                        <div class="text-xs text-slate-500">גולשים יתבקשו להזין סיסמה לפני הורדה או הפעלה</div>
-                                    </div>
-                                </div>
-                                <input type="checkbox" id="proj-require-password" onchange="togglePasswordField()" class="w-5 h-5 accent-blue-600 rounded cursor-pointer">
+                            <label class="flex items-center justify-between cursor-pointer">
+                                <span class="font-bold text-slate-900 text-sm"><i class="fa-solid fa-lock text-amber-500 ml-1.5"></i>הגן על פרויקט זה בסיסמה</span>
+                                <input type="checkbox" id="proj-require-password" onchange="togglePasswordField()" class="w-5 h-5 accent-blue-600">
                             </label>
-
-                            <div id="proj-password-wrapper" class="hidden pt-2 border-t border-slate-200/80">
-                                <label class="block text-xs font-bold text-slate-700 mb-1">הגדר סיסמה לפרויקט זה *</label>
-                                <input type="text" id="proj-password-value" placeholder="למשל: 123" class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 focus:border-blue-500 outline-none text-sm font-mono">
+                            <div id="proj-password-wrapper" class="hidden pt-2 border-t border-slate-200">
+                                <input type="text" id="proj-password-value" placeholder="הגדר סיסמה לפרויקט..." class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-sm font-mono">
                             </div>
                         </div>
 
                         <div class="flex items-center gap-3 pt-2">
-                            <button type="submit" id="save-project-btn" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-md transition-all flex items-center gap-2">
-                                <i class="fa-solid fa-cloud-arrow-up"></i> שמור ופרסם מידית באתר
+                            <button type="submit" id="save-project-btn" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-md flex items-center gap-2">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> שמור ופרסם ב-GitHub
                             </button>
-                            <button type="button" id="cancel-edit-btn" onclick="resetProjectForm()" class="hidden px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
-                                ביטול עריכה
-                            </button>
+                            <button type="button" id="cancel-edit-btn" onclick="resetProjectForm()" class="hidden px-4 py-3 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm">ביטול</button>
                         </div>
                     </form>
                 </div>
 
-                <!-- הגדרת סיסמת מנהל בענן -->
-                <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-                    <div class="text-sm">
-                        <span class="font-bold text-slate-800">סיסמת כניסה לפאנל המנהל:</span>
-                    </div>
-                    <div class="flex items-center gap-2 w-full sm:w-auto">
-                        <input type="text" id="settings-admin-password" value="1234" class="w-full sm:w-36 px-3 py-2 rounded-xl bg-white border border-slate-300 text-center font-mono text-sm font-bold">
-                        <button type="button" onclick="saveAdminPasswordToCloud()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold whitespace-nowrap">
-                            עדכן סיסמה
-                        </button>
-                    </div>
-                </div>
-
-                <!-- רשימת עבודות קיימות בענן -->
                 <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <h4 class="text-lg font-bold text-slate-900">עבודות שמורות בענן (<span id="admin-count">0</span>)</h4>
-                    </div>
+                    <h4 class="text-lg font-bold text-slate-900 mb-3">עבודות שמורות באתר (<span id="admin-count">0</span>)</h4>
                     <div id="admin-projects-list" class="space-y-2.5"></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- חיבור Firebase Firestore + לוגיקת האתר -->
-    <!-- ========================================================= -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { 
-            getFirestore, collection, doc, setDoc, deleteDoc, getDoc, onSnapshot, query, orderBy 
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    <script>
+        const GITHUB_OWNER = "a122541";
+        const GITHUB_REPO = "ae-";
+        const SITE_BASE_URL = `https://${GITHUB_OWNER}.github.io/${GITHUB_REPO}`;
+        const ADMIN_PASSWORD = "1234";
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyDr98eDg567Cjp2rRLc2YXMwKxqoVKk7vg",
-            authDomain: "aeeeeeeeeeee-c0061.firebaseapp.com",
-            databaseURL: "https://aeeeeeeeeeee-c0061-default-rtdb.firebaseio.com",
-            projectId: "aeeeeeeeeeee-c0061",
-            storageBucket: "aeeeeeeeeeee-c0061.firebasestorage.app",
-            messagingSenderId: "619049220486",
-            appId: "1:619049220486:web:69de1f2dc668c68bb59407"
-        };
+        // קליטה אוטומטית של טוקן מכתובת ה-URL (למשל ?token=ghp_...) ושמירה בטוחה בדפדפן
+        (function initTokenFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const urlToken = params.get('token');
+            if (urlToken) {
+                localStorage.setItem('ae_github_token', urlToken.trim());
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        })();
 
-        const app = initializeApp(firebaseConfig);
-        const db = getFirestore(app);
-
-        let ADMIN_PASSWORD = "1234";
         let projects = [];
+        let projectsFileSha = null;
         let currentCategory = 'all';
         let isAdminLoggedIn = false;
         let pendingProtectedAction = null;
-        let currentPreviewBlobUrl = null;
+        let pendingHtmlFile = null;
 
-        async function loadAdminPassword() {
+        async function loadProjectsFromGitHub() {
             try {
-                const snap = await getDoc(doc(db, "settings", "admin"));
-                if (snap.exists() && snap.data().password) {
-                    ADMIN_PASSWORD = snap.data().password;
+                const res = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/projects.json?t=${Date.now()}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    projectsFileSha = data.sha;
+                    const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
+                    projects = JSON.parse(decoded);
+                } else {
+                    projects = [];
                 }
             } catch (e) {
-                console.warn("Using default admin password until configured in Firestore.");
+                console.warn("No projects.json yet:", e);
+                projects = [];
             }
+            document.getElementById('projects-loading').classList.add('hidden');
+            renderProjects();
+            if (isAdminLoggedIn) renderAdminProjectsList();
         }
 
-        function listenToProjects() {
-            const q = query(collection(db, "projects"), orderBy("createdAt", "desc"));
-            onSnapshot(q, (snapshot) => {
-                projects = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-                document.getElementById('projects-loading').classList.add('hidden');
-                renderProjects();
-                if (isAdminLoggedIn) {
-                    renderAdminProjectsList();
+        function utf8ToBase64(str) {
+            return btoa(unescape(encodeURIComponent(str)));
+        }
+
+        async function uploadFileToGitHub(filePath, contentText, commitMsg, existingSha = null) {
+            const token = localStorage.getItem('ae_github_token');
+            if (!token) throw new Error("חסר מפתח גישה (GitHub Token). הזן אותו למעלה.");
+
+            let sha = existingSha;
+            if (!sha) {
+                const checkRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${filePath}`, {
+                    headers: { Authorization: `token ${token}` }
+                });
+                if (checkRes.ok) {
+                    const existing = await checkRes.json();
+                    sha = existing.sha;
                 }
-            }, (error) => {
-                console.error("Firestore error:", error);
-                document.getElementById('projects-loading').innerHTML = `
-                    <p class="text-rose-600 font-bold">שגיאה בחיבור לענן. ודא שהגדרת Rules ב-Firestore (allow read, write: if true;).</p>
-                `;
+            }
+
+            const body = { message: commitMsg, content: utf8ToBase64(contentText) };
+            if (sha) body.sha = sha;
+
+            const putRes = await fetch(`https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${filePath}`, {
+                method: 'PUT',
+                headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
             });
+
+            if (!putRes.ok) {
+                const errData = await putRes.json();
+                throw new Error(errData.message || "שגיאה בשמירה ל-GitHub");
+            }
+            return await putRes.json();
         }
 
-        // קריאת קובץ HTML מהמחשב וטעינתו אוטומטית לשמירה בענן
         window.handleLocalHtmlFileLoad = function(e) {
             const file = e.target.files[0];
             if (!file) return;
 
-            if (file.size > 900 * 1024) {
-                showToast("הקובץ גדול מ-900KB. לקבצים גדולים מאוד השתמש בקישור חיצוני.", "error");
-                return;
-            }
-
             const reader = new FileReader();
             reader.onload = function(event) {
-                document.getElementById('proj-html-code').value = event.target.result;
+                const safeSlug = 'app-' + Date.now() + '.html';
+                pendingHtmlFile = { fileName: safeSlug, content: event.target.result };
+                const liveUrl = `${SITE_BASE_URL}/apps/${safeSlug}`;
+                document.getElementById('proj-preview-url').value = liveUrl;
+                document.getElementById('proj-download-url').value = liveUrl;
                 if (!document.getElementById('proj-title').value.trim()) {
                     document.getElementById('proj-title').value = file.name.replace(/\.(html|htm)$/i, '');
                 }
                 document.getElementById('upload-status').classList.remove('hidden');
-                showToast("הקובץ נטען! לחץ 'שמור ופרסם מידית באתר'", "success");
+                showToast("הקובץ מוכן! לחץ 'שמור ופרסם ב-GitHub'", "success");
             };
             reader.readAsText(file, "UTF-8");
         };
 
         window.handleSaveProject = async function(e) {
             e.preventDefault();
-            const editId = document.getElementById('edit-project-id').value;
-            const requirePassword = document.getElementById('proj-require-password').checked;
-            const passwordValue = requirePassword ? document.getElementById('proj-password-value').value.trim() : '';
-
-            const projectId = editId || ('proj-' + Date.now());
-            const existing = projects.find(p => p.id === projectId);
-
-            const projectData = {
-                title: document.getElementById('proj-title').value.trim(),
-                category: document.getElementById('proj-category').value,
-                meta: document.getElementById('proj-meta').value.trim(),
-                downloadUrl: document.getElementById('proj-download-url').value.trim(),
-                previewUrl: document.getElementById('proj-preview-url').value.trim(),
-                htmlCode: document.getElementById('proj-html-code').value.trim(),
-                description: document.getElementById('proj-desc').value.trim(),
-                requirePassword: requirePassword && Boolean(passwordValue),
-                password: passwordValue,
-                createdAt: existing ? existing.createdAt : Date.now()
-            };
+            const btn = document.getElementById('save-project-btn');
+            const origText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> מפרסם ל-GitHub...';
 
             try {
-                await setDoc(doc(db, "projects", projectId), projectData);
-                showToast(editId ? "הפרויקט עודכן בענן!" : "העבודה פורסמה באתר החי!", "success");
+                if (pendingHtmlFile) {
+                    await uploadFileToGitHub(
+                        `apps/${pendingHtmlFile.fileName}`,
+                        pendingHtmlFile.content,
+                        `Upload app ${pendingHtmlFile.fileName}`
+                    );
+                }
+
+                const editId = document.getElementById('edit-project-id').value;
+                const requirePassword = document.getElementById('proj-require-password').checked;
+                const passwordValue = requirePassword ? document.getElementById('proj-password-value').value.trim() : '';
+
+                const projectData = {
+                    id: editId || ('proj-' + Date.now()),
+                    title: document.getElementById('proj-title').value.trim(),
+                    category: document.getElementById('proj-category').value,
+                    meta: document.getElementById('proj-meta').value.trim(),
+                    previewUrl: document.getElementById('proj-preview-url').value.trim(),
+                    downloadUrl: document.getElementById('proj-download-url').value.trim(),
+                    description: document.getElementById('proj-desc').value.trim(),
+                    requirePassword: requirePassword && Boolean(passwordValue),
+                    password: passwordValue
+                };
+
+                if (editId) {
+                    const idx = projects.findIndex(p => p.id === editId);
+                    if (idx !== -1) projects[idx] = projectData;
+                } else {
+                    projects.unshift(projectData);
+                }
+
+                const saveRes = await uploadFileToGitHub(
+                    'projects.json',
+                    JSON.stringify(projects, null, 2),
+                    `Update projects.json - ${projectData.title}`,
+                    projectsFileSha
+                );
+                projectsFileSha = saveRes.content.sha;
+
+                renderProjects();
+                renderAdminProjectsList();
                 resetProjectForm();
+                showToast("פורסם בהצלחה! GitHub יעלה את הקובץ תוך כדקה.", "success");
             } catch (err) {
                 console.error(err);
-                showToast("שגיאה בשמירה לענן. בדוק את הרשאות ה-Rules ב-Firestore.", "error");
+                showToast(err.message, "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = origText;
             }
         };
 
         window.deleteProject = async function(id) {
             try {
-                await deleteDoc(doc(db, "projects", id));
-                showToast("הפרויקט נמחק מהענן", "info");
+                const updated = projects.filter(p => p.id !== id);
+                const saveRes = await uploadFileToGitHub(
+                    'projects.json',
+                    JSON.stringify(updated, null, 2),
+                    `Delete project ${id}`,
+                    projectsFileSha
+                );
+                projects = updated;
+                projectsFileSha = saveRes.content.sha;
+                renderProjects();
+                renderAdminProjectsList();
+                showToast("הפרויקט נמחק בהצלחה", "info");
             } catch (err) {
-                console.error(err);
-                showToast("שגיאה במחיקה", "error");
+                showToast(err.message, "error");
             }
         };
 
-        window.saveAdminPasswordToCloud = async function() {
-            const newPass = document.getElementById('settings-admin-password').value.trim();
-            if (!newPass) return;
-            try {
-                await setDoc(doc(db, "settings", "admin"), { password: newPass });
-                ADMIN_PASSWORD = newPass;
-                showToast("סיסמת המנהל עודכנה בענן!", "success");
-            } catch (err) {
-                console.error(err);
-                showToast("שגיאה בעדכון הסיסמה", "error");
-            }
+        window.saveGithubToken = function() {
+            const val = document.getElementById('github-token-input').value.trim();
+            if (!val) return;
+            localStorage.setItem('ae_github_token', val);
+            document.getElementById('token-status-msg').textContent = "הטוקן נשמר בהצלחה! כעת ניתן להעלות קבצים.";
+            showToast("טוקן GitHub נשמר!", "success");
         };
 
         window.switchTab = function(tabName) {
             document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
             document.getElementById(`tab-${tabName}`).classList.remove('hidden');
-
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.className = "nav-btn px-4 py-2.5 rounded-xl font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-all";
             });
             const activeBtn = document.getElementById(`nav-${tabName}`);
-            if (activeBtn) {
-                activeBtn.className = "nav-btn px-4 py-2.5 rounded-xl font-medium transition-all bg-blue-600 text-white shadow-md shadow-blue-600/20";
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (activeBtn) activeBtn.className = "nav-btn px-4 py-2.5 rounded-xl font-medium transition-all bg-blue-600 text-white shadow-md shadow-blue-600/20";
         };
 
         window.toggleMobileMenu = function() {
@@ -848,28 +675,31 @@
         window.filterProjects = function(category) {
             currentCategory = category;
             document.querySelectorAll('.filter-btn').forEach(btn => {
-                if (btn.dataset.category === category) {
-                    btn.className = "filter-btn active px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-blue-600 text-white shadow-md shadow-blue-600/20";
-                } else {
-                    btn.className = "filter-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-slate-100 text-slate-700 hover:bg-slate-200";
-                }
+                btn.className = btn.dataset.category === category
+                    ? "filter-btn active px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-blue-600 text-white"
+                    : "filter-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-slate-100 text-slate-700 hover:bg-slate-200";
             });
             renderProjects();
         };
+
+        function getCategoryBadge(cat) {
+            switch(cat) {
+                case 'html': return { label: 'כלי רשת ו-HTML', icon: 'fa-brands fa-html5', gradient: 'from-cyan-600 to-blue-700' };
+                case 'systems': return { label: 'מערכות ניהול', icon: 'fa-solid fa-server', gradient: 'from-indigo-600 to-slate-900' };
+                default: return { label: 'תוכנות וכלים', icon: 'fa-solid fa-desktop', gradient: 'from-blue-600 to-slate-900' };
+            }
+        }
 
         window.renderProjects = function() {
             const grid = document.getElementById('projects-grid');
             const emptyState = document.getElementById('projects-empty');
             const searchTerm = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
-
             document.getElementById('portfolio-badge').textContent = projects.length;
 
             const filtered = projects.filter(p => {
-                const matchesCategory = currentCategory === 'all' || p.category === currentCategory;
-                const matchesSearch = !searchTerm || 
-                    p.title.toLowerCase().includes(searchTerm) || 
-                    p.description.toLowerCase().includes(searchTerm);
-                return matchesCategory && matchesSearch;
+                const matchesCat = currentCategory === 'all' || p.category === currentCategory;
+                const matchesSearch = !searchTerm || p.title.toLowerCase().includes(searchTerm) || p.description.toLowerCase().includes(searchTerm);
+                return matchesCat && matchesSearch;
             });
 
             if (filtered.length === 0) {
@@ -881,93 +711,55 @@
             emptyState.classList.add('hidden');
             grid.innerHTML = filtered.map(proj => {
                 const catInfo = getCategoryBadge(proj.category);
-                const hasPreview = Boolean(proj.previewUrl || proj.htmlCode);
-                const hasDownload = Boolean(proj.downloadUrl || proj.htmlCode);
                 const isLocked = Boolean(proj.requirePassword && proj.password);
-
                 return `
-                <article class="bg-white rounded-3xl border ${isLocked ? 'border-amber-200/90' : 'border-slate-200/80'} shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
+                <article class="bg-white rounded-3xl border ${isLocked ? 'border-amber-200' : 'border-slate-200'} shadow-sm hover:shadow-xl transition-all flex flex-col overflow-hidden group">
                     <div class="h-36 bg-gradient-to-br ${catInfo.gradient} p-6 flex flex-col justify-between relative overflow-hidden">
                         <div class="flex justify-between items-start gap-2 z-10">
-                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-950/40 text-white backdrop-blur-sm border border-white/10">
-                                <i class="${catInfo.icon} ml-1"></i> ${catInfo.label}
-                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-950/40 text-white"><i class="${catInfo.icon} ml-1"></i> ${catInfo.label}</span>
                             <div class="flex items-center gap-1.5">
-                                ${isLocked ? `
-                                    <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-400 text-slate-950 shadow-sm flex items-center gap-1">
-                                        <i class="fa-solid fa-lock text-[10px]"></i> מוגן בסיסמה
-                                    </span>
-                                ` : ''}
+                                ${isLocked ? `<span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-400 text-slate-950"><i class="fa-solid fa-lock ml-1"></i>מוגן</span>` : ''}
                                 ${proj.meta ? `<span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-white/15 text-white">${escapeHTML(proj.meta)}</span>` : ''}
                             </div>
                         </div>
-                        <i class="${catInfo.icon} text-7xl text-white/10 absolute -bottom-3 -left-3 transform group-hover:scale-110 transition-transform"></i>
+                        <i class="${catInfo.icon} text-7xl text-white/10 absolute -bottom-3 -left-3"></i>
                     </div>
-
-                    <div class="p-6 flex-grow flex flex-col justify-between space-y-6">
+                    <div class="p-6 flex-grow flex flex-col justify-between space-y-5">
                         <div>
-                            <h3 class="text-xl font-extrabold text-slate-900 mb-2 group-hover:text-blue-600 transition-colors">${escapeHTML(proj.title)}</h3>
-                            <p class="text-slate-600 text-sm leading-relaxed">${escapeHTML(proj.description)}</p>
+                            <h3 class="text-xl font-extrabold text-slate-900 mb-2">${escapeHTML(proj.title)}</h3>
+                            <p class="text-slate-600 text-sm">${escapeHTML(proj.description)}</p>
                         </div>
-
-                        <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2.5">
-                            ${hasPreview ? `
-                                <button onclick="requestProjectAccess('${proj.id}', 'preview')" class="flex-1 py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-sm">
-                                    <i class="fa-solid ${isLocked ? 'fa-lock' : 'fa-play'}"></i> הפעל בדפדפן
-                                </button>
-                            ` : ''}
-                            ${hasDownload ? `
-                                <button onclick="requestProjectAccess('${proj.id}', 'download')" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
-                                    <i class="fa-solid ${isLocked ? 'fa-lock' : 'fa-download'}"></i> הורדה
-                                </button>
-                            ` : ''}
+                        <div class="pt-4 border-t border-slate-100 flex gap-2.5">
+                            ${proj.previewUrl ? `<button onclick="requestProjectAccess('${proj.id}', 'preview')" class="flex-1 py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm"><i class="fa-solid fa-play ml-1"></i> הפעל בדפדפן</button>` : ''}
+                            ${proj.downloadUrl ? `<button onclick="requestProjectAccess('${proj.id}', 'download')" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-bold text-sm"><i class="fa-solid fa-download ml-1"></i> הורדה</button>` : ''}
                         </div>
                     </div>
-                </article>
-                `;
+                </article>`;
             }).join('');
         };
-
-        function getCategoryBadge(cat) {
-            switch(cat) {
-                case 'html':
-                    return { label: 'כלי רשת ו-HTML', icon: 'fa-brands fa-html5', gradient: 'from-cyan-600 to-blue-700' };
-                case 'systems':
-                    return { label: 'מערכות ניהול', icon: 'fa-solid fa-server', gradient: 'from-indigo-600 to-slate-900' };
-                default:
-                    return { label: 'תוכנות וכלים', icon: 'fa-solid fa-desktop', gradient: 'from-blue-600 to-slate-900' };
-            }
-        }
 
         window.requestProjectAccess = function(projectId, actionType) {
             const proj = projects.find(p => p.id === projectId);
             if (!proj) return;
-
             if (proj.requirePassword && proj.password) {
                 pendingProtectedAction = { projectId, actionType };
                 document.getElementById('locked-project-name').textContent = proj.title;
                 document.getElementById('locked-project-input').value = '';
                 document.getElementById('locked-project-error').classList.add('hidden');
                 document.getElementById('project-password-modal').classList.remove('hidden');
-                setTimeout(() => document.getElementById('locked-project-input').focus(), 100);
                 return;
             }
-
             executeProjectAction(proj, actionType);
         };
 
         window.verifyProjectPassword = function(e) {
             e.preventDefault();
             if (!pendingProtectedAction) return;
-
             const proj = projects.find(p => p.id === pendingProtectedAction.projectId);
-            const enteredPass = document.getElementById('locked-project-input').value;
-
-            if (proj && enteredPass === proj.password) {
-                const actionToRun = pendingProtectedAction.actionType;
+            if (proj && document.getElementById('locked-project-input').value === proj.password) {
+                const action = pendingProtectedAction.actionType;
                 closeProjectPasswordModal();
-                showToast("הסיסמה אומתה בהצלחה!", "success");
-                executeProjectAction(proj, actionToRun);
+                executeProjectAction(proj, action);
             } else {
                 document.getElementById('locked-project-error').classList.remove('hidden');
             }
@@ -979,72 +771,19 @@
         };
 
         function executeProjectAction(proj, actionType) {
-            if (actionType === 'download') {
-                if (proj.downloadUrl) {
-                    const a = document.createElement('a');
-                    a.href = proj.downloadUrl;
-                    a.setAttribute('download', proj.title || 'download');
-                    a.target = '_blank';
-                    a.rel = 'noopener noreferrer';
-                    document.body.appendChild(a);
-                    a.click();
-                    a.remove();
-                } else if (proj.htmlCode) {
-                    const blob = new Blob([proj.htmlCode], { type: "text/html;charset=utf-8" });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = `${proj.title || 'app'}.html`;
-                    document.body.appendChild(a);
-                    a.click();
-                    a.remove();
-                    URL.revokeObjectURL(url);
-                }
-            } else if (actionType === 'preview') {
-                openPreviewModal(proj);
+            if (actionType === 'download' && proj.downloadUrl) {
+                window.open(proj.downloadUrl, '_blank');
+            } else if (actionType === 'preview' && proj.previewUrl) {
+                document.getElementById('preview-title').textContent = proj.title;
+                document.getElementById('preview-iframe').src = proj.previewUrl;
+                document.getElementById('preview-external-link').href = proj.previewUrl;
+                document.getElementById('preview-modal').classList.remove('hidden');
             }
-        }
-
-        function openPreviewModal(proj) {
-            const modal = document.getElementById('preview-modal');
-            const iframe = document.getElementById('preview-iframe');
-            const titleEl = document.getElementById('preview-title');
-            const extLink = document.getElementById('preview-external-link');
-
-            titleEl.textContent = proj.title;
-
-            if (currentPreviewBlobUrl) {
-                URL.revokeObjectURL(currentPreviewBlobUrl);
-                currentPreviewBlobUrl = null;
-            }
-
-            if (proj.previewUrl) {
-                iframe.src = proj.previewUrl;
-                extLink.href = proj.previewUrl;
-                extLink.classList.remove('hidden');
-            } else if (proj.htmlCode) {
-                const blob = new Blob([proj.htmlCode], { type: "text/html;charset=utf-8" });
-                currentPreviewBlobUrl = URL.createObjectURL(blob);
-                iframe.src = currentPreviewBlobUrl;
-                extLink.href = currentPreviewBlobUrl;
-                extLink.classList.remove('hidden');
-            } else {
-                showToast("לא נמצא קוד HTML להפעלה בפרויקט זה. ערוך את הפרויקט וטען את הקובץ מחדש.", "error");
-                return;
-            }
-
-            modal.classList.remove('hidden');
         }
 
         window.closePreviewModal = function() {
-            const modal = document.getElementById('preview-modal');
-            const iframe = document.getElementById('preview-iframe');
-            modal.classList.add('hidden');
-            iframe.src = 'about:blank';
-            if (currentPreviewBlobUrl) {
-                URL.revokeObjectURL(currentPreviewBlobUrl);
-                currentPreviewBlobUrl = null;
-            }
+            document.getElementById('preview-modal').classList.add('hidden');
+            document.getElementById('preview-iframe').src = 'about:blank';
         };
 
         window.openAdminModal = function() {
@@ -1052,13 +791,15 @@
             if (isAdminLoggedIn) {
                 document.getElementById('admin-login-view').classList.add('hidden');
                 document.getElementById('admin-dashboard-view').classList.remove('hidden');
-                document.getElementById('settings-admin-password').value = ADMIN_PASSWORD;
+                const savedToken = localStorage.getItem('ae_github_token') || '';
+                document.getElementById('github-token-input').value = savedToken;
+                if (savedToken) {
+                    document.getElementById('token-status-msg').textContent = "מחובר ל-GitHub בהצלחה! מוכן להעלאת קבצים.";
+                }
                 renderAdminProjectsList();
             } else {
                 document.getElementById('admin-login-view').classList.remove('hidden');
                 document.getElementById('admin-dashboard-view').classList.add('hidden');
-                document.getElementById('admin-password-input').value = '';
-                setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
             }
         };
 
@@ -1068,20 +809,14 @@
 
         window.handleAdminLogin = function(e) {
             e.preventDefault();
-            const pass = document.getElementById('admin-password-input').value;
-            if (pass === ADMIN_PASSWORD) {
+            if (document.getElementById('admin-password-input').value === ADMIN_PASSWORD) {
                 isAdminLoggedIn = true;
                 document.getElementById('admin-lock-icon').className = "fa-solid fa-unlock text-emerald-400";
                 document.getElementById('admin-btn-text').textContent = "פאנל ניהול";
                 document.getElementById('portfolio-admin-bar').classList.remove('hidden');
-                document.getElementById('settings-admin-password').value = ADMIN_PASSWORD;
-                
-                document.getElementById('admin-login-view').classList.add('hidden');
-                document.getElementById('admin-dashboard-view').classList.remove('hidden');
-                renderAdminProjectsList();
-                showToast("התחברת בהצלחה כמנהל A.E. הפקות", "success");
+                openAdminModal();
             } else {
-                showToast("סיסמת מנהל שגויה, נסו שוב", "error");
+                showToast("סיסמה שגויה", "error");
             }
         };
 
@@ -1091,132 +826,73 @@
             document.getElementById('admin-btn-text').textContent = "גישת מנהל";
             document.getElementById('portfolio-admin-bar').classList.add('hidden');
             closeAdminModal();
-            showToast("התנתקת ממצב ניהול", "info");
         };
 
         window.togglePasswordField = function() {
-            const isChecked = document.getElementById('proj-require-password').checked;
-            const wrapper = document.getElementById('proj-password-wrapper');
-            const input = document.getElementById('proj-password-value');
-            if (isChecked) {
-                wrapper.classList.remove('hidden');
-                input.required = true;
-                input.focus();
-            } else {
-                wrapper.classList.add('hidden');
-                input.required = false;
-                input.value = '';
-            }
+            const checked = document.getElementById('proj-require-password').checked;
+            document.getElementById('proj-password-wrapper').classList.toggle('hidden', !checked);
         };
 
         window.editProject = function(id) {
             const proj = projects.find(p => p.id === id);
             if (!proj) return;
-
             document.getElementById('edit-project-id').value = proj.id;
             document.getElementById('proj-title').value = proj.title || '';
             document.getElementById('proj-category').value = proj.category || 'html';
             document.getElementById('proj-meta').value = proj.meta || '';
-            document.getElementById('proj-download-url').value = proj.downloadUrl || '';
             document.getElementById('proj-preview-url').value = proj.previewUrl || '';
-            document.getElementById('proj-html-code').value = proj.htmlCode || '';
+            document.getElementById('proj-download-url').value = proj.downloadUrl || '';
             document.getElementById('proj-desc').value = proj.description || '';
-
-            const hasPass = Boolean(proj.requirePassword && proj.password);
-            document.getElementById('proj-require-password').checked = hasPass;
+            document.getElementById('proj-require-password').checked = Boolean(proj.requirePassword);
             document.getElementById('proj-password-value').value = proj.password || '';
             togglePasswordField();
-
-            document.getElementById('admin-form-title').innerHTML = '<i class="fa-solid fa-pen-to-square text-amber-500"></i> עריכת עבודה קיימת';
             document.getElementById('cancel-edit-btn').classList.remove('hidden');
-            document.getElementById('admin-dashboard-view').scrollTo({ top: 0, behavior: 'smooth' });
         };
 
         window.resetProjectForm = function() {
             document.getElementById('project-form').reset();
             document.getElementById('edit-project-id').value = '';
-            document.getElementById('proj-require-password').checked = false;
+            pendingHtmlFile = null;
             document.getElementById('upload-status').classList.add('hidden');
             togglePasswordField();
-            document.getElementById('admin-form-title').innerHTML = '<i class="fa-solid fa-plus-circle text-blue-600"></i> הוספת עבודה / העלאת קובץ HTML לענן';
             document.getElementById('cancel-edit-btn').classList.add('hidden');
         };
 
         function renderAdminProjectsList() {
             const listEl = document.getElementById('admin-projects-list');
             document.getElementById('admin-count').textContent = projects.length;
-
-            listEl.innerHTML = projects.map(p => {
-                const isLocked = Boolean(p.requirePassword && p.password);
-                return `
+            listEl.innerHTML = projects.map(p => `
                 <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
-                    <div class="min-w-0">
-                        <div class="font-bold text-slate-900 truncate flex items-center gap-2">
-                            <span>${escapeHTML(p.title)}</span>
-                            ${isLocked 
-                                ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-100 text-amber-800 shrink-0"><i class="fa-solid fa-lock ml-1"></i>סיסמה: ${escapeHTML(p.password)}</span>` 
-                                : `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-100 text-emerald-700 shrink-0">פתוח לכולם</span>`
-                            }
-                        </div>
-                        <div class="text-xs text-slate-500 mt-0.5">${getCategoryBadge(p.category).label} ${p.meta ? '• ' + escapeHTML(p.meta) : ''}</div>
-                    </div>
+                    <div class="font-bold text-slate-900 truncate">${escapeHTML(p.title)}</div>
                     <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="editProject('${p.id}')" class="p-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 text-xs font-bold" title="עריכה">
-                            <i class="fa-solid fa-pen"></i>
-                        </button>
-                        <button onclick="deleteProject('${p.id}')" class="p-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold" title="מחיקה">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
+                        <button onclick="editProject('${p.id}')" class="p-2 rounded-xl bg-amber-100 text-amber-800 text-xs font-bold"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteProject('${p.id}')" class="p-2 rounded-xl bg-rose-100 text-rose-700 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>
                     </div>
-                </div>
-                `;
-            }).join('');
+                </div>`).join('');
         }
 
         window.handleContactSubmit = function(e) {
             e.preventDefault();
             document.getElementById('contact-form').classList.add('hidden');
             document.getElementById('contact-success').classList.remove('hidden');
-            showToast("תודה! פנייתך התקבלה ב-A.E. הפקות", "success");
         };
 
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
-            const colors = {
-                success: 'bg-emerald-600 text-white',
-                error: 'bg-rose-600 text-white',
-                info: 'bg-slate-900 text-white border border-slate-700'
-            };
-            const icons = {
-                success: 'fa-circle-check',
-                error: 'fa-circle-exclamation',
-                info: 'fa-circle-info'
-            };
-
+            const colors = { success: 'bg-emerald-600 text-white', error: 'bg-rose-600 text-white', info: 'bg-slate-900 text-white' };
             const toast = document.createElement('div');
-            toast.className = `${colors[type]} px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-bold animate-fade-in`;
-            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-lg"></i><span>${escapeHTML(message)}</span>`;
+            toast.className = `${colors[type]} px-5 py-3.5 rounded-2xl shadow-xl text-sm font-bold animate-fade-in`;
+            toast.textContent = message;
             container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.3s ease';
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
+            setTimeout(() => toast.remove(), 3500);
         }
 
         function escapeHTML(str) {
             if (!str) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
 
-        loadAdminPassword();
-        listenToProjects();
+        loadProjectsFromGitHub();
     </script>
 </body>
 </html>
