@@ -1,5 +1,16 @@
 [
   {
+    "id": "proj-1797287186311",
+    "title": "מנהל טריוויה IVR2 - שליטה מלאה",
+    "category": "html",
+    "meta": "Web App • HTML5",
+    "previewUrl": "https://a122541.github.io/ae-/apps/app-1797287172451.html",
+    "downloadUrl": "https://a122541.github.io/ae-/apps/app-1797287172451.html",
+    "description": "מערכת \"מנהל טריוויה IVR2 - שליטה מלאה\" מבית A.E. הפקות. כוללת ניהול וצפייה ב: הוספת שאלה (תיקייה בודדת). פעולות מרכזיות בממשק: 📁 העלאת תיקיית שאלות (אוטומטי), + שאלה בודדת, התחבר, המר ל-WAV והעלה שאלה.",
+    "requirePassword": false,
+    "password": ""
+  },
+  {
     "id": "proj-1797287160036",
     "title": "עורך מסמכי Word בדפדפן (RTL)",
     "category": "html",
