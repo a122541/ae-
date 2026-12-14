@@ -99,7 +99,7 @@
                     </button>
                     <button onclick="switchTab('portfolio')" id="nav-portfolio" class="nav-btn px-4 py-2.5 rounded-xl font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
                         <i class="fa-solid fa-laptop-code ml-1.5"></i> עבודות לדוגמה
-                        <span id="portfolio-badge" class="mr-1.5 bg-cyan-500/20 text-cyan-300 text-xs px-2 py-0.5 rounded-full">0</span>
+                        <span id="portfolio-badge" class="mr-1.5 bg-cyan-500/20 text-cyan-300 text-xs px-2 py-0.5 rounded-full">12</span>
                     </button>
                     <button onclick="switchTab('contact')" id="nav-contact" class="nav-btn px-4 py-2.5 rounded-xl font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-all">
                         <i class="fa-solid fa-envelope ml-1.5"></i> צור קשר
@@ -292,7 +292,7 @@
                 <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div>
                         <h1 class="text-3xl sm:text-4xl font-black">עבודות לדוגמה ותוכנות</h1>
-                        <p class="text-slate-300 mt-2 text-lg">מאגר הפרויקטים, התוכנות להורדה וכלי ה-HTML של <strong>A.E. הפקות</strong></p>
+                        <p class="text-slate-300 mt-2 text-lg">מאגר הפרויקטים, המשחקים וכלי ה-HTML של <strong>A.E. הפקות</strong></p>
                     </div>
                     <!-- כפתור הוספה מהיר למנהל מחובר -->
                     <div id="portfolio-admin-bar" class="hidden">
@@ -311,20 +311,20 @@
                         <button onclick="filterProjects('all')" class="filter-btn active px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-blue-600 text-white" data-category="all">
                             הכל
                         </button>
-                        <button onclick="filterProjects('software')" class="filter-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-slate-100 text-slate-700 hover:bg-slate-200" data-category="software">
-                            <i class="fa-solid fa-desktop ml-1"></i> תוכנות להורדה
-                        </button>
                         <button onclick="filterProjects('html')" class="filter-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-slate-100 text-slate-700 hover:bg-slate-200" data-category="html">
-                            <i class="fa-brands fa-html5 ml-1"></i> כלי רשת ו-HTML
+                            <i class="fa-brands fa-html5 ml-1"></i> משחקים וכלי HTML
                         </button>
                         <button onclick="filterProjects('systems')" class="filter-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-slate-100 text-slate-700 hover:bg-slate-200" data-category="systems">
-                            <i class="fa-solid fa-server ml-1"></i> מערכות ניהול
+                            <i class="fa-solid fa-server ml-1"></i> מערכות וסימולציות
+                        </button>
+                        <button onclick="filterProjects('software')" class="filter-btn px-4 py-2.5 rounded-xl font-bold text-sm transition-all bg-slate-100 text-slate-700 hover:bg-slate-200" data-category="software">
+                            <i class="fa-solid fa-desktop ml-1"></i> תוכנות וכלים
                         </button>
                     </div>
 
                     <!-- שורת חיפוש -->
                     <div class="relative w-full lg:w-80">
-                        <input type="text" id="search-input" oninput="renderProjects()" placeholder="חיפוש לפי שם תוכנה או תיאור..." class="w-full pl-4 pr-11 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all text-sm">
+                        <input type="text" id="search-input" oninput="renderProjects()" placeholder="חיפוש לפי שם פרויקט או תיאור..." class="w-full pl-4 pr-11 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all text-sm">
                         <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
                     </div>
                 </div>
@@ -408,7 +408,7 @@
                                     </div>
                                     <div>
                                         <label class="block text-sm font-bold text-slate-700 mb-2">טלפון או אימייל לחזרה *</label>
-                                        <input type="text" required id="contact-info" placeholder="053-4141671 / אברימי@מייל.קום" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all">
+                                        <input type="text" required id="contact-info" placeholder="050-1234567 / mail@site.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-all">
                                     </div>
                                 </div>
 
@@ -608,27 +608,27 @@
                             <div>
                                 <label class="block text-sm font-bold text-slate-700 mb-1">קטגוריה *</label>
                                 <select id="proj-category" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm">
-                                    <option value="software">תוכנות להורדה (EXE / ZIP)</option>
                                     <option value="html">כלי רשת ו-HTML (רץ בדפדפן)</option>
-                                    <option value="systems">מערכות ניהול</option>
+                                    <option value="systems">מערכות ניהול וסימולציות</option>
+                                    <option value="software">תוכנות להורדה (EXE / ZIP)</option>
                                 </select>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-bold text-slate-700 mb-1">גרסה / גודל קובץ</label>
-                                <input type="text" id="proj-meta" placeholder="למשל: v2.4 • 38MB או HTML5" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm">
+                                <label class="block text-sm font-bold text-slate-700 mb-1">גרסה / תגית</label>
+                                <input type="text" id="proj-meta" placeholder="למשל: HTML5 • משחק דפדפן" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm">
                             </div>
                             <div>
-                                <label class="block text-sm font-bold text-slate-700 mb-1">קישור להורדת הקובץ (GitHub Releases)</label>
-                                <input type="url" id="proj-download-url" placeholder="https://github.com/a122541/ae-/releases/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm" dir="ltr">
+                                <label class="block text-sm font-bold text-slate-700 mb-1">קישור להורדת הקובץ</label>
+                                <input type="text" id="proj-download-url" placeholder="apps/my_app.html" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm" dir="ltr">
                             </div>
                         </div>
 
                         <div>
                             <label class="block text-sm font-bold text-slate-700 mb-1">קישור להפעלה חיה בדפדפן (עבור קבצי HTML)</label>
-                            <input type="url" id="proj-preview-url" placeholder="https://a122541.github.io/ae-/your-app.html" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm" dir="ltr">
+                            <input type="text" id="proj-preview-url" placeholder="apps/my_app.html" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-blue-500 outline-none text-sm" dir="ltr">
                         </div>
 
                         <div>
@@ -697,7 +697,7 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- לוגיקת JavaScript עצמאית מלאה (ללא תלות בשרת חיצוני) -->
+    <!-- לוגיקת JavaScript עצמאית מלאה (כולל 12 הפרויקטים) -->
     <!-- ========================================================= -->
     <script id="app-data-script">
         // =========================================================
@@ -708,37 +708,145 @@
         const INITIAL_PROJECTS = [
             {
                 id: "proj-1",
-                title: "A.E. TaskFlow - מערכת ניהול פרויקטים ומשימות",
-                category: "systems",
-                meta: "v3.2 • מערכת ניהול",
-                description: "מערכת מתקדמת לניהול משימות, מעקב זמנים, תיעוד לקוחות והפקת דוחות ביצוע בזמן אמת עבור צוותים ועסקים.",
-                downloadUrl: "https://github.com/a122541/ae-/releases",
-                previewUrl: "",
-                htmlCode: "<!DOCTYPE html><html lang='he' dir='rtl'><head><meta charset='UTF-8'><style>body{font-family:sans-serif;background:#0f172a;color:#fff;padding:30px;text-align:center}.card{background:#1e293b;padding:24px;border-radius:16px;max-width:480px;margin:20px auto;border:1px solid #334155}button{background:#06b6d4;color:#0f172a;border:none;padding:10px 20px;border-radius:8px;font-weight:bold;cursor:pointer}</style></head><body><h1>A.E. TaskFlow - תצוגה חיה</h1><div class='card'><h3>לוח משימות פעיל</h3><p>זוהי הדגמה חיה של ממשק מערכת הניהול של A.E. הפקות.</p><button onclick=\"this.innerText='המשימה הושלמה ✓'\">סמן משימה כהושלמה</button></div></body></html>",
+                title: "קטאן – מדינת הקטאן",
+                category: "html",
+                meta: "HTML5 • משחק אסטרטגיה",
+                description: "גרסת דפדפן אינטראקטיבית של משחק האסטרטגיה והמסחר הקלאסי קטאן, כולל לוח משאבים, בנייה והחלפות.",
+                downloadUrl: "apps/catan.html",
+                previewUrl: "apps/catan.html",
+                htmlCode: "",
                 requirePassword: false,
                 password: ""
             },
             {
                 id: "proj-2",
-                title: "SmartFile Batcher Pro - תוכנת אוטומציה ועיבוד קבצים",
-                category: "software",
-                meta: "v1.8 • 24MB (Windows)",
-                description: "תוכנה שולחנית מקצועית לשינוי שמות קבצים באצווה, מיון אוטומטי לתיקיות והמרת פורמטים. גרסה מוגנת ללקוחות מורשים.",
-                downloadUrl: "https://github.com/a122541/ae-/releases",
-                previewUrl: "",
+                title: "לבבות – Hearts",
+                category: "html",
+                meta: "HTML5 • משחק קלפים",
+                description: "משחק הקלפים האהוב לבבות (Hearts) בממשק רשת חלק ומהיר עם יריבי מחשב חכמים.",
+                downloadUrl: "apps/hearts.html",
+                previewUrl: "apps/hearts.html",
                 htmlCode: "",
-                requirePassword: true,
-                password: "1234"
+                requirePassword: false,
+                password: ""
             },
             {
                 id: "proj-3",
-                title: "מחשבון הצעות מחיר וחשבוניות HTML5",
+                title: "המלך והסריות / כתר הבלוף",
                 category: "html",
-                meta: "HTML5 • רץ ישירות בדפדפן",
-                description: "כלי רשת קל ומהיר שנבנה ב-HTML ו-JavaScript טהור לחישוב הצעות מחיר, מע\"מ והנחות עם תצוגה מידית.",
-                downloadUrl: "",
-                previewUrl: "",
-                htmlCode: "<!DOCTYPE html><html lang='he' dir='rtl'><head><meta charset='UTF-8'><style>body{font-family:sans-serif;background:#f8fafc;color:#1e293b;padding:30px}.box{max-width:450px;margin:auto;background:#fff;padding:25px;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,0.08)}input{width:100%;padding:10px;margin:8px 0 16px;border:1px solid #cbd5e1;border-radius:8px;box-sizing:border-box}.res{background:#eff6ff;padding:15px;border-radius:12px;font-weight:bold;color:#1d4ed8;font-size:1.15rem}</style></head><body><div class='box'><h2>מחשבון הצעת מחיר - A.E. הפקות</h2><label>סכום בסיס (₪):</label><input type='number' id='base' value='1000' oninput='calc()'><label>אחוז הנחה (%):</label><input type='number' id='disc' value='10' oninput='calc()'><div class='res' id='out'>סה\"כ לתשלום כולל מע\"מ: 1,062.00 ₪</div></div><script>function calc(){let b=+document.getElementById('base').value||0;let d=+document.getElementById('disc').value||0;let net=b*(1-d/100);let tot=(net*1.18).toFixed(2);document.getElementById('out').innerText='סה\"כ לתשלום כולל מע\"מ: '+tot+' ₪';}<\/script></body></html>",
+                meta: "HTML5 • משחק קלפים",
+                description: "משחק חשיבה, אסטרטגיה ובלוף מותח עם ממשק מעוצב ומהלכים מהירים ישירות בדפדפן.",
+                downloadUrl: "apps/bluff_king.html",
+                previewUrl: "apps/bluff_king.html",
+                htmlCode: "",
+                requirePassword: false,
+                password: ""
+            },
+            {
+                id: "proj-4",
+                title: "ממלכת הסוכריות",
+                category: "html",
+                meta: "HTML5 • משחק פאזל",
+                description: "משחק התאמת סוכריות צבעוני וממכר עם שלבים, אפקטים קוליים וניקוד גבוה.",
+                downloadUrl: "apps/candy_kingdom.html",
+                previewUrl: "apps/candy_kingdom.html",
+                htmlCode: "",
+                requirePassword: false,
+                password: ""
+            },
+            {
+                id: "proj-5",
+                title: "משחק 2048",
+                category: "html",
+                meta: "HTML5 • משחק חשיבה",
+                description: "משחק המספרים הקלאסי 2048 בגרסה מלוטשת ומהירה התומכת במקלדת ובמסכי מגע.",
+                downloadUrl: "apps/game_2048.html",
+                previewUrl: "apps/game_2048.html",
+                htmlCode: "",
+                requirePassword: false,
+                password: ""
+            },
+            {
+                id: "proj-6",
+                title: "שחמט – משחק מלא",
+                category: "html",
+                meta: "HTML5 • מנוע שחמט",
+                description: "משחק שחמט מלא כולל חוקיות מלאה, הצרחה, הכאה דרך הילוכו ומשחק מול המחשב או בזוגות.",
+                downloadUrl: "apps/chess.html",
+                previewUrl: "apps/chess.html",
+                htmlCode: "",
+                requirePassword: false,
+                password: ""
+            },
+            {
+                id: "proj-7",
+                title: "שחמט + חידות שחמט",
+                category: "html",
+                meta: "HTML5 • אימון וחידות",
+                description: "מערכת תרגול שחמט המשלבת משחק חופשי לצד אוסף חידות טקטיות לשיפור הראייה על הלוח.",
+                downloadUrl: "apps/chess_puzzles.html",
+                previewUrl: "apps/chess_puzzles.html",
+                htmlCode: "",
+                requirePassword: false,
+                password: ""
+            },
+            {
+                id: "proj-8",
+                title: "שולה המוקשים PRO",
+                category: "html",
+                meta: "HTML5 • גרסת PRO",
+                description: "המשחק הקלאסי שולה המוקשים בגרסת PRO משודרגת עם רמות קושי שונות, טיימר וסימון דגלים.",
+                downloadUrl: "apps/minesweeper.html",
+                previewUrl: "apps/minesweeper.html",
+                htmlCode: "",
+                requirePassword: false,
+                password: ""
+            },
+            {
+                id: "proj-9",
+                title: "סימולטור חנית מכוניות",
+                category: "systems",
+                meta: "HTML5 • סימולציה",
+                description: "סימולטור נהיגה וחניה מדויק עם שליטה מלאה בהיגוי, זוויות חניה ומכשולים.",
+                downloadUrl: "apps/car_parking.html",
+                previewUrl: "apps/car_parking.html",
+                htmlCode: "",
+                requirePassword: false,
+                password: ""
+            },
+            {
+                id: "proj-10",
+                title: "Iron Dome – מערכת ירוט טילים V6",
+                category: "systems",
+                meta: "V6 • מערכת מכ\"ם ויירוט",
+                description: "מערכת הדמיית מכ\"ם ויירוט אווירי מתקדמת (גרסה 6) עם חישוב מסלולים, שיגור מיירטים וזמן אמת.",
+                downloadUrl: "apps/iron_dome.html",
+                previewUrl: "apps/iron_dome.html",
+                htmlCode: "",
+                requirePassword: false,
+                password: ""
+            },
+            {
+                id: "proj-11",
+                title: "סיכון – משחק הכיבושים העולמי",
+                category: "html",
+                meta: "HTML5 • אסטרטגיה עולמית",
+                description: "משחק האסטרטגיה והכיבושים העולמי Risk על מפת העולם, כולל ניהול צבאות, קרבות וכיבוש יבשות.",
+                downloadUrl: "apps/risk.html",
+                previewUrl: "apps/risk.html",
+                htmlCode: "",
+                requirePassword: false,
+                password: ""
+            },
+            {
+                id: "proj-12",
+                title: "חוברת עבודה בדפדפן – Excel Pro",
+                category: "software",
+                meta: "Web App • גיליונות חישוב",
+                description: "כלי גיליונות אלקטרוניים מתקדם בדפדפן הכולל נוסחאות, עיצוב תאים, חישובים אוטומטיים וייצוא נתונים.",
+                downloadUrl: "apps/excel_pro.html",
+                previewUrl: "apps/excel_pro.html",
+                htmlCode: "",
                 requirePassword: false,
                 password: ""
             }
@@ -746,13 +854,13 @@
     </script>
 
     <script>
-        const STORAGE_KEY = 'ae_productions_projects_v2';
+        const STORAGE_KEY = 'ae_productions_projects_v3';
         let projects = [];
         let currentCategory = 'all';
         let isAdminLoggedIn = false;
-        let pendingProtectedAction = null; // שומר את הפעולה הממתינה לאימות סיסמה (הורדה או הפעלה)
+        let pendingProtectedAction = null;
 
-        // טעינת נתונים ראשונית (מ-localStorage לבדיקה מקומית או מ-INITIAL_PROJECTS)
+        // טעינת נתונים ראשונית
         function loadProjects() {
             try {
                 const saved = localStorage.getItem(STORAGE_KEY);
@@ -887,22 +995,21 @@
         function getCategoryBadge(cat) {
             switch(cat) {
                 case 'html':
-                    return { label: 'כלי רשת ו-HTML', icon: 'fa-brands fa-html5', gradient: 'from-cyan-600 to-blue-700' };
+                    return { label: 'משחקים וכלי HTML', icon: 'fa-brands fa-html5', gradient: 'from-cyan-600 to-blue-700' };
                 case 'systems':
-                    return { label: 'מערכת ניהול', icon: 'fa-solid fa-server', gradient: 'from-indigo-600 to-slate-900' };
+                    return { label: 'מערכות וסימולציות', icon: 'fa-solid fa-server', gradient: 'from-indigo-600 to-slate-900' };
                 default:
-                    return { label: 'תוכנה להורדה', icon: 'fa-solid fa-desktop', gradient: 'from-blue-600 to-slate-900' };
+                    return { label: 'תוכנות וכלים', icon: 'fa-solid fa-desktop', gradient: 'from-blue-600 to-slate-900' };
             }
         }
 
         // =========================================================
-        // טיפול בגישה לפרויקט (בדיקת סיסמה אם הפרויקט מוגן)
+        // טיפול בגישה לפרויקט (בדיקת סיסמה + הורדה ישירה לקבצים מקומיים)
         // =========================================================
         function requestProjectAccess(projectId, actionType) {
             const proj = projects.find(p => p.id === projectId);
             if (!proj) return;
 
-            // אם הפרויקט דורש סיסמה - פותחים חלון אימות
             if (proj.requirePassword && proj.password) {
                 pendingProtectedAction = { projectId, actionType };
                 document.getElementById('locked-project-name').textContent = proj.title;
@@ -913,7 +1020,6 @@
                 return;
             }
 
-            // אחרת מבצעים מיד
             executeProjectAction(proj, actionType);
         }
 
@@ -941,7 +1047,15 @@
 
         function executeProjectAction(proj, actionType) {
             if (actionType === 'download' && proj.downloadUrl) {
-                window.open(proj.downloadUrl, '_blank', 'noopener,noreferrer');
+                const a = document.createElement('a');
+                a.href = proj.downloadUrl;
+                const fileName = proj.downloadUrl.split('/').pop() || 'project.html';
+                a.setAttribute('download', fileName);
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
             } else if (actionType === 'preview') {
                 openPreviewModal(proj);
             }
@@ -1028,7 +1142,6 @@
             showToast("התנתקת ממצב ניהול", "info");
         }
 
-        // הצגה/הסתרה של שדה הסיסמה בטופס הוספת פרויקט
         function togglePasswordField() {
             const isChecked = document.getElementById('proj-require-password').checked;
             const wrapper = document.getElementById('proj-password-wrapper');
@@ -1044,7 +1157,6 @@
             }
         }
 
-        // שמירה / עריכה של פרויקט
         function handleSaveProject(e) {
             e.preventDefault();
             const editId = document.getElementById('edit-project-id').value;
@@ -1083,14 +1195,13 @@
             resetProjectForm();
         }
 
-        // מילוי טופס לעריכת פרויקט קיים
         function editProject(id) {
             const proj = projects.find(p => p.id === id);
             if (!proj) return;
 
             document.getElementById('edit-project-id').value = proj.id;
             document.getElementById('proj-title').value = proj.title || '';
-            document.getElementById('proj-category').value = proj.category || 'software';
+            document.getElementById('proj-category').value = proj.category || 'html';
             document.getElementById('proj-meta').value = proj.meta || '';
             document.getElementById('proj-download-url').value = proj.downloadUrl || '';
             document.getElementById('proj-preview-url').value = proj.previewUrl || '';
@@ -1132,7 +1243,6 @@
             showToast("הרשימה אופסה לברירת המחדל", "info");
         }
 
-        // רינדור רשימת הניהול בתוך פאנל המנהל
         function renderAdminProjectsList() {
             const listEl = document.getElementById('admin-projects-list');
             document.getElementById('admin-count').textContent = projects.length;
@@ -1168,16 +1278,13 @@
         // יצירת והורדת קובץ index.html מעודכן מוכן להעלאה ל-GitHub
         // =========================================================
         function downloadUpdatedSiteHTML() {
-            // עדכון סיסמת המנהל אם שונתה בשדה ההגדרות
             const newAdminPass = document.getElementById('settings-admin-password').value.trim();
             if (newAdminPass) {
                 ADMIN_PASSWORD = newAdminPass;
             }
 
-            // שכפול ה-DOM הנוכחי וניקוי מצבי מודאל פתוחים כדי שהקובץ המיוצא ייפתח נקי לגולשים
             const cloneDoc = document.documentElement.cloneNode(true);
             
-            // סגירת חלונות צפים ואיפוס מצב התצוגה ללשונית הבית
             const adminModal = cloneDoc.querySelector('#admin-modal');
             if (adminModal) adminModal.classList.add('hidden');
             
@@ -1199,12 +1306,10 @@
             const toastContainer = cloneDoc.querySelector('#toast-container');
             if (toastContainer) toastContainer.innerHTML = '';
 
-            // איפוס לשוניות ללשונית דף הבית
             cloneDoc.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
             const homeSec = cloneDoc.querySelector('#tab-home');
             if (homeSec) homeSec.classList.remove('hidden');
 
-            // הזרקת מערך הפרויקטים המעודכן וסיסמת המנהל לתוך תגית הסקריפט
             const dataScript = cloneDoc.querySelector('#app-data-script');
             if (dataScript) {
                 dataScript.textContent = `
