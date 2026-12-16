@@ -18,8 +18,8 @@
     "previewUrl": "https://a122541.github.io/ae-/apps/app-1797287195311.html",
     "downloadUrl": "https://a122541.github.io/ae-/apps/app-1797287195311.html",
     "description": "מערכת \"תוכנת איסוף\" מבית A.E. הפקות. פעולות מרכזיות בממשק: דוחות איסוף, הזנת גבייה, מכתבים ומדבקות, תורמים, שמור גיבוי.",
-    "requirePassword": false,
-    "password": ""
+    "requirePassword": true,
+    "password": "123"
   },
   {
     "id": "proj-1797287186311",
