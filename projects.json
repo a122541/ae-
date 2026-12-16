@@ -7,8 +7,8 @@
     "previewUrl": "https://a122541.github.io/ae-/apps/app-1797287429168.html",
     "downloadUrl": "https://a122541.github.io/ae-/apps/app-1797287429168.html",
     "description": "מערכת \"Excel Pro - חוברת עבודה\" מבית A.E. הפקות. פעולות מרכזיות בממשק: 💾 שמור, 🖨️ הדפסה, קובץ, בית, הוספה.",
-    "requirePassword": false,
-    "password": ""
+    "requirePassword": true,
+    "password": "123"
   },
   {
     "id": "proj-1797287200332",
